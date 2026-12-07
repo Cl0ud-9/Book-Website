@@ -108,6 +108,20 @@
    }
   ]
  },
+ "a-discourse-upon-the-origin-and-the-foundation-of-the-inequality-among-mankind": {
+  "free": true,
+  "people": [
+   {
+    "died": 1778,
+    "free": true,
+    "name": "Jean-Jacques Rousseau",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "a-dolls-house": {
   "free": true,
   "people": [
@@ -491,6 +505,20 @@
    }
   ]
  },
+ "adventures-of-a-young-naturalist": {
+  "free": true,
+  "people": [
+   {
+    "died": 1897,
+    "free": true,
+    "name": "Lucien Biart",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "agamemnon": {
   "free": true,
   "people": [
@@ -746,6 +774,20 @@
      "cover painting"
     ],
     "wikidata": "Q560792"
+   }
+  ]
+ },
+ "an-essay-on-the-principle-of-population": {
+  "free": true,
+  "people": [
+   {
+    "died": 1834,
+    "free": true,
+    "name": "T. Thomas Robert Malthus",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -1292,6 +1334,20 @@
    }
   ]
  },
+ "bacons-essays-and-wisdom-of-the-ancients": {
+  "free": true,
+  "people": [
+   {
+    "died": 1626,
+    "free": true,
+    "name": "Francis Bacon",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "bambi": {
   "free": true,
   "people": [
@@ -1443,6 +1499,20 @@
      "cover painting"
     ],
     "wikidata": "Q1359864"
+   }
+  ]
+ },
+ "beauty-and-the-beast": {
+  "free": true,
+  "people": [
+   {
+    "died": 1780,
+    "free": true,
+    "name": "Jeanne-Marie Leprince de Beaumont",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -1878,6 +1948,20 @@
    }
   ]
  },
+ "children-of-the-tenements": {
+  "free": true,
+  "people": [
+   {
+    "died": 1914,
+    "free": true,
+    "name": "Jacob Jacob August Riis",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "childrens-stories": {
   "free": true,
   "people": [
@@ -2148,6 +2232,29 @@
    }
   ]
  },
+ "creative-evolution": {
+  "free": true,
+  "people": [
+   {
+    "died": 1941,
+    "free": true,
+    "name": "Henri Bergson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1953,
+    "free": true,
+    "name": "Arthur Mitchell",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "crime-and-punishment": {
   "free": true,
   "people": [
@@ -2189,6 +2296,20 @@
     "died": 1963,
     "free": true,
     "name": "H. Henry Burgess Drake",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "daisy-miller-a-study": {
+  "free": true,
+  "people": [
+   {
+    "died": 1916,
+    "free": true,
+    "name": "Henry James",
     "roles": [
      "author"
     ],
@@ -2316,6 +2437,20 @@
    }
   ]
  },
+ "demonology-and-devil-lore": {
+  "free": true,
+  "people": [
+   {
+    "died": 1907,
+    "free": true,
+    "name": "Moncure Daniel Conway",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "demons": {
   "free": true,
   "people": [
@@ -2347,6 +2482,34 @@
      "cover painting"
     ],
     "wikidata": "Q310715"
+   }
+  ]
+ },
+ "devotions-upon-emergent-occasions": {
+  "free": true,
+  "people": [
+   {
+    "died": 1631,
+    "free": true,
+    "name": "John Donne",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "dialogues-concerning-natural-religion": {
+  "free": true,
+  "people": [
+   {
+    "died": 1776,
+    "free": true,
+    "name": "David Hume",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -2828,6 +2991,29 @@
    }
   ]
  },
+ "essays-of-schopenhauer": {
+  "free": true,
+  "people": [
+   {
+    "died": 1860,
+    "free": true,
+    "name": "Arthur Schopenhauer",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1942,
+    "free": true,
+    "name": "Sara Hay Goddard Dircks",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "ethan-frome": {
   "free": true,
   "people": [
@@ -2950,6 +3136,20 @@
      "cover painting"
     ],
     "wikidata": "Q29231"
+   }
+  ]
+ },
+ "false-face": {
+  "free": true,
+  "people": [
+   {
+    "died": 1950,
+    "free": true,
+    "name": "Ernest Haycox",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -3917,6 +4117,34 @@
    }
   ]
  },
+ "how-it-works-dealing-in-simple-language-with-steam-electricity-light-heat-sound-hydraulics-optics-etc-and-with-their-applications-to-apparatus-in-common-use": {
+  "free": true,
+  "people": [
+   {
+    "died": 1934,
+    "free": true,
+    "name": "Archibald Williams",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "human-nature-and-conduct-an-introduction-to-social-psychology": {
+  "free": true,
+  "people": [
+   {
+    "died": 1952,
+    "free": true,
+    "name": "John Dewey",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "hypatia": {
   "free": true,
   "people": [
@@ -3985,6 +4213,20 @@
      "cover painting"
     ],
     "wikidata": "Q715909"
+   }
+  ]
+ },
+ "impressions-of-south-africa": {
+  "free": true,
+  "people": [
+   {
+    "died": 1922,
+    "free": true,
+    "name": "James Bryce Bryce",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -4242,6 +4484,20 @@
    }
   ]
  },
+ "jesus-the-christ-a-study-of-the-messiah-and-his-mission-according-to-holy": {
+  "free": true,
+  "people": [
+   {
+    "died": 1933,
+    "free": true,
+    "name": "James James Edward Talmage",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "jesus-the-son-of-man": {
   "free": true,
   "people": [
@@ -4496,6 +4752,20 @@
    }
   ]
  },
+ "kants-prolegomena-to-any-future-metaphysics": {
+  "free": true,
+  "people": [
+   {
+    "died": 1804,
+    "free": true,
+    "name": "Immanuel Kant",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "karl-grier-b-the-strange-story-of-a-man-with-a-sixth-sense": {
   "free": true,
   "people": [
@@ -4729,6 +4999,38 @@
    }
   ]
  },
+ "laughter-an-essay-on-the-meaning-of-the-comic": {
+  "free": true,
+  "people": [
+   {
+    "died": 1941,
+    "free": true,
+    "name": "Henri Bergson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1937,
+    "free": true,
+    "name": "Cloudesley Brereton",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1934,
+    "free": true,
+    "name": "Fred Rothwell",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "le-morte-darthur": {
   "free": true,
   "people": [
@@ -4881,6 +5183,20 @@
      "notes"
     ],
     "why": "a volunteer, whose work is given to the public domain"
+   }
+  ]
+ },
+ "lillians-vow-b": {
+  "free": true,
+  "people": [
+   {
+    "died": 1902,
+    "free": true,
+    "name": "E. Burke Collins",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -5413,6 +5729,20 @@
    }
   ]
  },
+ "memoirs-of-the-court-of-queen-elizabeth": {
+  "free": true,
+  "people": [
+   {
+    "died": 1864,
+    "free": true,
+    "name": "Lucy Aikin",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "meno": {
   "free": true,
   "people": [
@@ -5727,6 +6057,20 @@
      "cover painting"
     ],
     "wikidata": "Q171344"
+   }
+  ]
+ },
+ "moon-of-madness": {
+  "free": true,
+  "people": [
+   {
+    "died": 1959,
+    "free": true,
+    "name": "Sax Rohmer",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -6539,6 +6883,20 @@
      "cover painting"
     ],
     "wikidata": "Q1671969"
+   }
+  ]
+ },
+ "pamela": {
+  "free": true,
+  "people": [
+   {
+    "died": 1761,
+    "free": true,
+    "name": "Samuel Richardson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -7430,6 +7788,20 @@
    }
   ]
  },
+ "scenes-in-the-life-of-harriet-tubman": {
+  "free": true,
+  "people": [
+   {
+    "died": 1912,
+    "free": true,
+    "name": "Sarah Sarah Hopkins Bradford",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "second-treatise-of-government": {
   "free": true,
   "people": [
@@ -7888,6 +8260,20 @@
    }
   ]
  },
+ "spoon-river-anthology": {
+  "free": true,
+  "people": [
+   {
+    "died": 1950,
+    "free": true,
+    "name": "Edgar Lee Masters",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "stray-birds": {
   "free": true,
   "people": [
@@ -8276,6 +8662,29 @@
    }
   ]
  },
+ "the-aeneid-of-virgil": {
+  "free": true,
+  "people": [
+   {
+    "died": -19,
+    "free": true,
+    "name": "Virgil",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1945,
+    "free": true,
+    "name": "J. John William Mackail",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-age-of-innocence": {
   "free": true,
   "people": [
@@ -8409,6 +8818,20 @@
      "notes"
     ],
     "why": "a volunteer, whose work is given to the public domain"
+   }
+  ]
+ },
+ "the-angel-in-the-house": {
+  "free": true,
+  "people": [
+   {
+    "died": 1896,
+    "free": true,
+    "name": "Coventry Patmore",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -8869,6 +9292,20 @@
    }
   ]
  },
+ "the-book-of-tea-2": {
+  "free": true,
+  "people": [
+   {
+    "died": 1913,
+    "free": true,
+    "name": "Kakuzo Okakura",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-book-of-the-courtier": {
   "free": true,
   "people": [
@@ -8887,6 +9324,20 @@
     "name": "Leonard Eckstein Opdycke",
     "roles": [
      "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-book-of-the-sword": {
+  "free": true,
+  "people": [
+   {
+    "died": 1890,
+    "free": true,
+    "name": "Richard Francis Burton",
+    "roles": [
+     "author"
     ],
     "why": "Project Gutenberg's catalogue"
    }
@@ -9269,6 +9720,20 @@
    }
   ]
  },
+ "the-common-law": {
+  "free": true,
+  "people": [
+   {
+    "died": 1935,
+    "free": true,
+    "name": "Oliver Wendell Holmes",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-communist-manifesto": {
   "free": true,
   "people": [
@@ -9398,6 +9863,20 @@
    }
   ]
  },
+ "the-copper-house-b-a-detective-story": {
+  "free": true,
+  "people": [
+   {
+    "died": 1925,
+    "free": true,
+    "name": "Julius Regis",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-corbin-necklace": {
   "free": true,
   "people": [
@@ -9448,6 +9927,20 @@
      "cover painting"
     ],
     "why": "not used: the book has its own cover"
+   }
+  ]
+ },
+ "the-country-of-the-blind-and-other-stories": {
+  "free": true,
+  "people": [
+   {
+    "died": 1946,
+    "free": true,
+    "name": "H. Herbert George Wells",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -9698,6 +10191,20 @@
      "editor"
     ],
     "wikidata": "Q1066447"
+   }
+  ]
+ },
+ "the-economic-consequences-of-the-peace": {
+  "free": true,
+  "people": [
+   {
+    "died": 1946,
+    "free": true,
+    "name": "John Maynard Keynes",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -9966,6 +10473,20 @@
    }
   ]
  },
+ "the-first-blast-of-the-trumpet-against-the-monstrous-regiment-of-women": {
+  "free": true,
+  "people": [
+   {
+    "died": 1572,
+    "free": true,
+    "name": "John Knox",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-first-men-in-the-moon": {
   "free": true,
   "people": [
@@ -10161,6 +10682,20 @@
    }
   ]
  },
+ "the-girl-philippa": {
+  "free": true,
+  "people": [
+   {
+    "died": 1933,
+    "free": true,
+    "name": "Robert Robert William Chambers",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-gods-of-pegana": {
   "free": true,
   "people": [
@@ -10289,6 +10824,20 @@
      "cover painting"
     ],
     "wikidata": "Q1339934"
+   }
+  ]
+ },
+ "the-governments-of-europe": {
+  "free": true,
+  "people": [
+   {
+    "died": 1951,
+    "free": true,
+    "name": "Frederic Austin Ogg",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -11516,6 +12065,20 @@
    }
   ]
  },
+ "the-man-who-did-the-right-thing-a-romance": {
+  "free": true,
+  "people": [
+   {
+    "died": 1927,
+    "free": true,
+    "name": "Harry Johnston",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-man-who-mastered-time": {
   "free": true,
   "people": [
@@ -11549,6 +12112,29 @@
      "cover painting"
     ],
     "why": "not used: the book has its own cover"
+   }
+  ]
+ },
+ "the-mantle-and-other-stories": {
+  "free": true,
+  "people": [
+   {
+    "died": 1852,
+    "free": true,
+    "name": "Nikolai Vasilevich Gogol",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1941,
+    "free": true,
+    "name": "Claud Field",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -12184,6 +12770,38 @@
    }
   ]
  },
+ "the-odyssey-of-homer": {
+  "free": true,
+  "people": [
+   {
+    "died": -650,
+    "free": true,
+    "name": "Homer",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1912,
+    "free": true,
+    "name": "Andrew Lang",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1910,
+    "free": true,
+    "name": "S. Samuel Henry Butcher",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-old-curiosity-shop": {
   "free": true,
   "people": [
@@ -12263,6 +12881,20 @@
      "notes"
     ],
     "why": "a volunteer, whose work is given to the public domain"
+   }
+  ]
+ },
+ "the-papers-and-writings-of-abraham-lincoln": {
+  "free": true,
+  "people": [
+   {
+    "died": 1865,
+    "free": true,
+    "name": "Abraham Lincoln",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -12459,6 +13091,20 @@
    }
   ]
  },
+ "the-pilgrims-progress-by-john-bunyan-every-child-can-read": {
+  "free": true,
+  "people": [
+   {
+    "died": 1688,
+    "free": true,
+    "name": "John Bunyan",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-place-called-dagon": {
   "free": true,
   "people": [
@@ -12479,6 +13125,34 @@
      "cover painting"
     ],
     "wikidata": "Q104884"
+   }
+  ]
+ },
+ "the-poems-of-felicia-hemans": {
+  "free": true,
+  "people": [
+   {
+    "died": 1835,
+    "free": true,
+    "name": "Mrs. Hemans",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-porcelain-mask-b-a-detective-story": {
+  "free": true,
+  "people": [
+   {
+    "died": 1950,
+    "free": true,
+    "name": "John Jay Chichester",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -13237,6 +13911,20 @@
     "died": 1927,
     "free": true,
     "name": "Gaston Leroux",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-seven-lamps-of-architecture": {
+  "free": true,
+  "people": [
+   {
+    "died": 1900,
+    "free": true,
+    "name": "John Ruskin",
     "roles": [
      "author"
     ],
@@ -14775,6 +15463,29 @@
    }
   ]
  },
+ "thought-forms": {
+  "free": true,
+  "people": [
+   {
+    "died": 1933,
+    "free": true,
+    "name": "Annie Besant",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1934,
+    "free": true,
+    "name": "C. Charles Webster Leadbeater",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "thoughts-of-marcus-aurelius-antoninus": {
   "free": true,
   "people": [
@@ -15029,6 +15740,20 @@
    }
   ]
  },
+ "tremendous-trifles": {
+  "free": true,
+  "people": [
+   {
+    "died": 1936,
+    "free": true,
+    "name": "G. Gilbert Keith Chesterton",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "trents-last-case": {
   "free": true,
   "people": [
@@ -15211,6 +15936,20 @@
    }
   ]
  },
+ "twice-told-tales": {
+  "free": true,
+  "people": [
+   {
+    "died": 1864,
+    "free": true,
+    "name": "Nathaniel Hawthorne",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "two-treatises-of-government": {
   "free": true,
   "people": [
@@ -15384,6 +16123,20 @@
    }
   ]
  },
+ "undine": {
+  "free": true,
+  "people": [
+   {
+    "died": 1843,
+    "free": true,
+    "name": "Friedrich Heinrich Karl La Motte-Fouqué",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "up-from-slavery": {
   "free": true,
   "people": [
@@ -15531,6 +16284,20 @@
      "cover painting"
     ],
     "wikidata": "Q193064"
+   }
+  ]
+ },
+ "walking": {
+  "free": true,
+  "people": [
+   {
+    "died": 1862,
+    "free": true,
+    "name": "Henry David Thoreau",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -15825,6 +16592,20 @@
     "died": 1957,
     "free": true,
     "name": "Dorothy Dorothy Leigh Sayers",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "william-blake-poems": {
+  "free": true,
+  "people": [
+   {
+    "died": 1827,
+    "free": true,
+    "name": "William Blake",
     "roles": [
      "author"
     ],
