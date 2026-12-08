@@ -1111,6 +1111,29 @@
    }
   ]
  },
+ "aristotle-on-the-art-of-poetry": {
+  "free": true,
+  "people": [
+   {
+    "died": -322,
+    "free": true,
+    "name": "Aristotle",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1914,
+    "free": true,
+    "name": "Ingram Bywater",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "around-the-world-in-eighty-days": {
   "free": true,
   "people": [
@@ -1614,6 +1637,20 @@
    }
   ]
  },
+ "bibliomania-in-the-middle-ages": {
+  "free": true,
+  "people": [
+   {
+    "died": 1900,
+    "free": true,
+    "name": "F. Somner (Frederick Somner) Merryweather",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "black-beauty": {
   "free": true,
   "people": [
@@ -1985,6 +2022,20 @@
    }
   ]
  },
+ "china-revolutionized": {
+  "free": true,
+  "people": [
+   {
+    "died": 1950,
+    "free": true,
+    "name": "John Stuart Thomson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "claribel-b": {
   "free": true,
   "people": [
@@ -2187,6 +2238,20 @@
    }
   ]
  },
+ "correspondence-and-report-from-his-majestys-consul-at-boma-respecting-the-administration-of-the-independent-state-of-the-congo-and-further-correspondence": {
+  "free": true,
+  "people": [
+   {
+    "died": 1916,
+    "free": true,
+    "name": "Roger Casement",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "craig-kennedy-stories": {
   "free": true,
   "people": [
@@ -2296,6 +2361,20 @@
     "died": 1963,
     "free": true,
     "name": "H. Henry Burgess Drake",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "daddy-long-legs": {
+  "free": true,
+  "people": [
+   {
+    "died": 1916,
+    "free": true,
+    "name": "Jean Webster",
     "roles": [
      "author"
     ],
@@ -2482,6 +2561,20 @@
      "cover painting"
     ],
     "wikidata": "Q310715"
+   }
+  ]
+ },
+ "desperate-remedies": {
+  "free": true,
+  "people": [
+   {
+    "died": 1928,
+    "free": true,
+    "name": "Thomas Hardy",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -2739,6 +2832,29 @@
      "cover painting"
     ],
     "wikidata": "Q7965751"
+   }
+  ]
+ },
+ "east-of-the-sun-and-west-of-the-moon-old-tales-from-the-north": {
+  "free": true,
+  "people": [
+   {
+    "died": 1885,
+    "free": true,
+    "name": "Peter Christen Asbjørnsen",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1882,
+    "free": true,
+    "name": "Jørgen Engebretsen Moe",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -3139,6 +3255,20 @@
    }
   ]
  },
+ "facts-about-champagne-and-other-sparkling-wines": {
+  "free": true,
+  "people": [
+   {
+    "died": 1894,
+    "free": true,
+    "name": "Henry Vizetelly",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "false-face": {
   "free": true,
   "people": [
@@ -3250,6 +3380,20 @@
    }
   ]
  },
+ "fishing-from-the-earliest-times": {
+  "free": true,
+  "people": [
+   {
+    "died": 1938,
+    "free": true,
+    "name": "William Radcliffe",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "five-children-and-it": {
   "free": true,
   "people": [
@@ -3296,6 +3440,20 @@
      "cover painting"
     ],
     "wikidata": "Q1294022"
+   }
+  ]
+ },
+ "folk-stories-from-southern-nigeria-west-africa": {
+  "free": true,
+  "people": [
+   {
+    "died": 1917,
+    "free": true,
+    "name": "Elphinstone Dayrell",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -3664,6 +3822,20 @@
     "died": 1745,
     "free": true,
     "name": "Jonathan Swift",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "gypsy-sorcery-and-fortune-telling-illustrated-by-numerous-incantations-specimens-of-medical-magic-anecdotes-and-tales": {
+  "free": true,
+  "people": [
+   {
+    "died": 1903,
+    "free": true,
+    "name": "Charles Godfrey Leland",
     "roles": [
      "author"
     ],
@@ -4085,6 +4257,48 @@
    }
   ]
  },
+ "history-of-circumcision-from-the-earliest-times-to-the-present-b-moral-and-physical-reasons-for-its-performance-with-a-history-of-eunuchism-hermaphrodism-etc-and-of-the-different-operations-practiced-upon-the-prepuce": {
+  "free": true,
+  "people": [
+   {
+    "died": 1926,
+    "free": true,
+    "name": "P. Peter Charles Remondino",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "history-of-indian-and-eastern-architecture": {
+  "free": true,
+  "people": [
+   {
+    "died": 1886,
+    "free": true,
+    "name": "James Fergusson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "history-of-phoenicia": {
+  "free": true,
+  "people": [
+   {
+    "died": 1902,
+    "free": true,
+    "name": "George Rawlinson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "history-of-the-peloponnesian-war": {
   "free": true,
   "people": [
@@ -4223,6 +4437,20 @@
     "died": 1922,
     "free": true,
     "name": "James Bryce Bryce",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "in-our-town": {
+  "free": true,
+  "people": [
+   {
+    "died": 1944,
+    "free": true,
+    "name": "William Allen White",
     "roles": [
      "author"
     ],
@@ -4481,6 +4709,20 @@
      "notes"
     ],
     "why": "a volunteer, whose work is given to the public domain"
+   }
+  ]
+ },
+ "jefferson-and-hamilton-b-the-struggle-for-democracy-in-america": {
+  "free": true,
+  "people": [
+   {
+    "died": 1958,
+    "free": true,
+    "name": "Claude Claude Gernade Bowers",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -4903,6 +5145,20 @@
      "cover painting"
     ],
     "wikidata": "Q156386"
+   }
+  ]
+ },
+ "labrador-days-tales-of-the-sea-toilers": {
+  "free": true,
+  "people": [
+   {
+    "died": 1940,
+    "free": true,
+    "name": "Wilfred Thomason Grenfell",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -6728,6 +6984,34 @@
    }
   ]
  },
+ "on-the-economy-of-machinery-and-manufactures": {
+  "free": true,
+  "people": [
+   {
+    "died": 1871,
+    "free": true,
+    "name": "Charles Babbage",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "on-the-origin-of-species-by-means-of-natural-selection": {
+  "free": true,
+  "people": [
+   {
+    "died": 1882,
+    "free": true,
+    "name": "Charles Darwin",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "orlando": {
   "free": true,
   "people": [
@@ -6854,6 +7138,20 @@
     "died": 1950,
     "free": true,
     "name": "Edgar Rice Burroughs",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "outlines-of-greek-and-roman-medicine": {
+  "free": true,
+  "people": [
+   {
+    "died": 1959,
+    "free": true,
+    "name": "James Elliott",
     "roles": [
      "author"
     ],
@@ -7258,6 +7556,20 @@
      "cover painting"
     ],
     "wikidata": "Q41264"
+   }
+  ]
+ },
+ "prairie-flowers": {
+  "free": true,
+  "people": [
+   {
+    "died": 1963,
+    "free": true,
+    "name": "James James Beardsley Hendryx",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -8116,6 +8428,20 @@
    }
   ]
  },
+ "sir-walter-ralegh-a-biography": {
+  "free": true,
+  "people": [
+   {
+    "died": 1926,
+    "free": true,
+    "name": "William Stebbing",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "sister-carrie": {
   "free": true,
   "people": [
@@ -8160,6 +8486,20 @@
     "died": 1948,
     "free": true,
     "name": "Albert Albert McKune Treynor",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "society-and-solitude-twelve-chapters": {
+  "free": true,
+  "people": [
+   {
+    "died": 1882,
+    "free": true,
+    "name": "Ralph Waldo Emerson",
     "roles": [
      "author"
     ],
@@ -8475,6 +8815,20 @@
      "cover painting"
     ],
     "wikidata": "Q156386"
+   }
+  ]
+ },
+ "ten-thousand-miles-with-a-dog-sled-a-narrative-of-winter-travel-in-interior-alaska": {
+  "free": true,
+  "people": [
+   {
+    "died": 1920,
+    "free": true,
+    "name": "Hudson Stuck",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -8835,6 +9189,20 @@
    }
   ]
  },
+ "the-approach-to-philosophy": {
+  "free": true,
+  "people": [
+   {
+    "died": 1957,
+    "free": true,
+    "name": "Ralph Barton Perry",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-art-of-illustration": {
   "free": true,
   "people": [
@@ -8906,6 +9274,20 @@
      "preface"
     ],
     "wikidata": "Q59188"
+   }
+  ]
+ },
+ "the-astral-plane-its-scenery-inhabitants-and-phenomena": {
+  "free": true,
+  "people": [
+   {
+    "died": 1934,
+    "free": true,
+    "name": "C. Charles Webster Leadbeater",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -9400,6 +9782,20 @@
    }
   ]
  },
+ "the-burgess-animal-book-for-children": {
+  "free": true,
+  "people": [
+   {
+    "died": 1965,
+    "free": true,
+    "name": "Thornton Thornton Waldo Burgess",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-call-of-cthulhu": {
   "free": true,
   "people": [
@@ -9548,6 +9944,29 @@
      "cover painting"
     ],
     "wikidata": "Q61987"
+   }
+  ]
+ },
+ "the-categories": {
+  "free": true,
+  "people": [
+   {
+    "died": -322,
+    "free": true,
+    "name": "Aristotle",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1964,
+    "free": true,
+    "name": "E. Ella Mary Edghill",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -9944,6 +10363,20 @@
    }
   ]
  },
+ "the-criminal-prosecution-and-capital-punishment-of-animals": {
+  "free": true,
+  "people": [
+   {
+    "died": 1917,
+    "free": true,
+    "name": "E. Edward Payson Evans",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-crimson-circle": {
   "free": true,
   "people": [
@@ -9978,6 +10411,20 @@
      "cover painting"
     ],
     "wikidata": "Q948598"
+   }
+  ]
+ },
+ "the-curlytops-and-their-playmates": {
+  "free": true,
+  "people": [
+   {
+    "died": 1962,
+    "free": true,
+    "name": "Howard Roger Garis",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -10139,6 +10586,20 @@
      "cover painting"
     ],
     "wikidata": "Q130531"
+   }
+  ]
+ },
+ "the-door-in-the-wall-and-other-stories": {
+  "free": true,
+  "people": [
+   {
+    "died": 1946,
+    "free": true,
+    "name": "H. Herbert George Wells",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -10318,6 +10779,29 @@
     "died": 1928,
     "free": true,
     "name": "T. Bailey (Thomas Bailey) Saunders",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-essence-of-christianity-translated-from-the-second-german-edition": {
+  "free": true,
+  "people": [
+   {
+    "died": 1872,
+    "free": true,
+    "name": "Ludwig Feuerbach",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1880,
+    "free": true,
+    "name": "George Eliot",
     "roles": [
      "translator"
     ],
@@ -10841,6 +11325,20 @@
    }
   ]
  },
+ "the-grand-babylon-hotel": {
+  "free": true,
+  "people": [
+   {
+    "died": 1931,
+    "free": true,
+    "name": "Arnold Bennett",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-great-gatsby": {
   "free": true,
   "people": [
@@ -11052,6 +11550,20 @@
      "cover painting"
     ],
     "wikidata": "Q194402"
+   }
+  ]
+ },
+ "the-house-of-souls": {
+  "free": true,
+  "people": [
+   {
+    "died": 1947,
+    "free": true,
+    "name": "Arthur Machen",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -12079,6 +12591,20 @@
    }
   ]
  },
+ "the-man-who-laughs-a-romance-of-english-history": {
+  "free": true,
+  "people": [
+   {
+    "died": 1885,
+    "free": true,
+    "name": "Victor Hugo",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-man-who-mastered-time": {
   "free": true,
   "people": [
@@ -12172,6 +12698,20 @@
      "cover painting"
     ],
     "wikidata": "Q1373022"
+   }
+  ]
+ },
+ "the-marching-morons": {
+  "free": true,
+  "people": [
+   {
+    "died": 1958,
+    "free": true,
+    "name": "C. Cyril M. Kornbluth",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -12713,6 +13253,20 @@
    }
   ]
  },
+ "the-nigger-of-the-narcissus-b-a-tale-of-the-forecastle": {
+  "free": true,
+  "people": [
+   {
+    "died": 1924,
+    "free": true,
+    "name": "Joseph Conrad",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-night-land": {
   "free": true,
   "people": [
@@ -13105,6 +13659,29 @@
    }
   ]
  },
+ "the-pirates-of-the-new-england-coast-1630-1730": {
+  "free": true,
+  "people": [
+   {
+    "died": 1936,
+    "free": true,
+    "name": "George Francis Dow",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1929,
+    "free": true,
+    "name": "John Henry Edmonds",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-place-called-dagon": {
   "free": true,
   "people": [
@@ -13383,6 +13960,20 @@
    }
   ]
  },
+ "the-public-and-its-problems": {
+  "free": true,
+  "people": [
+   {
+    "died": 1952,
+    "free": true,
+    "name": "John Dewey",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-pursuit-of-god": {
   "free": true,
   "people": [
@@ -13532,6 +14123,29 @@
     "died": 1893,
     "free": true,
     "name": "Benjamin Jowett",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-republic-of-cicero-translated-from-the-latin": {
+  "free": true,
+  "people": [
+   {
+    "died": -43,
+    "free": true,
+    "name": "Marcus Tullius Cicero",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1866,
+    "free": true,
+    "name": "George William Featherstonhaugh",
     "roles": [
      "translator"
     ],
@@ -13779,6 +14393,20 @@
    }
   ]
  },
+ "the-scarlet-plague": {
+  "free": true,
+  "people": [
+   {
+    "died": 1916,
+    "free": true,
+    "name": "Jack London",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-sea-wolf": {
   "free": true,
   "people": [
@@ -13925,6 +14553,20 @@
     "died": 1900,
     "free": true,
     "name": "John Ruskin",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-shirley-letters-from-california-mines-in-1851-52": {
+  "free": true,
+  "people": [
+   {
+    "died": 1906,
+    "free": true,
+    "name": "Dame Shirley",
     "roles": [
      "author"
     ],
@@ -14199,6 +14841,20 @@
    }
   ]
  },
+ "the-story-of-my-life-recollections-and-reflections": {
+  "free": true,
+  "people": [
+   {
+    "died": 1928,
+    "free": true,
+    "name": "Ellen Terry",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-story-of-nelson": {
   "free": true,
   "people": [
@@ -14317,6 +14973,20 @@
      "cover painting"
     ],
     "wikidata": "Q460198"
+   }
+  ]
+ },
+ "the-swiss-family-robinson": {
+  "free": true,
+  "people": [
+   {
+    "died": 1818,
+    "free": true,
+    "name": "Johann David Wyss",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -14779,6 +15449,20 @@
      "cover painting"
     ],
     "wikidata": "Q8006911"
+   }
+  ]
+ },
+ "the-virginian-a-horseman-of-the-plains": {
+  "free": true,
+  "people": [
+   {
+    "died": 1938,
+    "free": true,
+    "name": "Owen Wister",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -15509,6 +16193,20 @@
    }
   ]
  },
+ "three-dialogues-between-hylas-and-philonous-in-opposition-to-sceptics-and-atheists": {
+  "free": true,
+  "people": [
+   {
+    "died": 1753,
+    "free": true,
+    "name": "George Berkeley",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "three-men-in-a-boat": {
   "free": true,
   "people": [
@@ -15660,6 +16358,29 @@
    }
   ]
  },
+ "time-and-free-will-an-essay-on-the-immediate-data-of-consciousness": {
+  "free": true,
+  "people": [
+   {
+    "died": 1941,
+    "free": true,
+    "name": "Henri Bergson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1910,
+    "free": true,
+    "name": "Frank Lubecki Pogson",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "to-the-lighthouse": {
   "free": true,
   "people": [
@@ -15713,6 +16434,20 @@
      "cover painting"
     ],
     "wikidata": "Q310025"
+   }
+  ]
+ },
+ "travels-with-a-donkey-in-the-cevennes": {
+  "free": true,
+  "people": [
+   {
+    "died": 1894,
+    "free": true,
+    "name": "Robert Louis Stevenson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -16067,6 +16802,20 @@
    }
   ]
  },
+ "unbeaten-tracks-in-japan": {
+  "free": true,
+  "people": [
+   {
+    "died": 1904,
+    "free": true,
+    "name": "Isabella Isabella Lucy Bird",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "uncle-toms-cabin": {
   "free": true,
   "people": [
@@ -16168,6 +16917,20 @@
      "cover painting"
     ],
     "wikidata": "Q45431"
+   }
+  ]
+ },
+ "up-the-orinoco-and-down-the-magdalena": {
+  "free": true,
+  "people": [
+   {
+    "died": 1921,
+    "free": true,
+    "name": "J. John Augustine Zahm",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
