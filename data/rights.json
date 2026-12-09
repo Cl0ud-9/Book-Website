@@ -1,4 +1,18 @@
 {
+ "a-bid-for-fortune": {
+  "free": true,
+  "people": [
+   {
+    "died": 1905,
+    "free": true,
+    "name": "Guy Boothby",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "a-childs-garden-of-verses": {
   "free": true,
   "people": [
@@ -174,6 +188,29 @@
      "cover painting"
     ],
     "wikidata": "Q8002183"
+   }
+  ]
+ },
+ "a-hungarian-nabob": {
+  "free": true,
+  "people": [
+   {
+    "died": 1904,
+    "free": true,
+    "name": "Mór Jókai",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1909,
+    "free": true,
+    "name": "R. Nisbet (Robert Nisbet) Bain",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -878,6 +915,20 @@
     "name": "Edmund Gosse",
     "roles": [
      "introduction"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "ancient-society-b": {
+  "free": true,
+  "people": [
+   {
+    "died": 1881,
+    "free": true,
+    "name": "Lewis Henry Morgan",
+    "roles": [
+     "author"
     ],
     "why": "Project Gutenberg's catalogue"
    }
@@ -1810,6 +1861,20 @@
    }
   ]
  },
+ "byzantine-constantinople-the-walls-of-the-city-and-adjoining-historical-sites": {
+  "free": true,
+  "people": [
+   {
+    "died": 1915,
+    "free": true,
+    "name": "Alexander Van Millingen",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "c-s-lewis-poetry": {
   "free": true,
   "people": [
@@ -1985,6 +2050,20 @@
    }
   ]
  },
+ "charlotte-temple": {
+  "free": true,
+  "people": [
+   {
+    "died": 1824,
+    "free": true,
+    "name": "Mrs. Rowson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "children-of-the-tenements": {
   "free": true,
   "people": [
@@ -1992,6 +2071,29 @@
     "died": 1914,
     "free": true,
     "name": "Jacob Jacob August Riis",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "childrens-literature-a-textbook-of-sources-for-teachers-and-teacher-training-classes": {
+  "free": true,
+  "people": [
+   {
+    "died": 1944,
+    "free": true,
+    "name": "Charles Madison Curry",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1939,
+    "free": true,
+    "name": "Erle Elsworth Clippinger",
     "roles": [
      "author"
     ],
@@ -2789,6 +2891,20 @@
    }
   ]
  },
+ "dorothys-travels": {
+  "free": true,
+  "people": [
+   {
+    "died": 1910,
+    "free": true,
+    "name": "Evelyn Raymond",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "dracula": {
   "free": true,
   "people": [
@@ -2832,6 +2948,20 @@
      "cover painting"
     ],
     "wikidata": "Q7965751"
+   }
+  ]
+ },
+ "east-of-eden": {
+  "free": true,
+  "people": [
+   {
+    "died": 1951,
+    "free": true,
+    "name": "Isa Glenn",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -2966,6 +3096,20 @@
    }
   ]
  },
+ "emily-bronte": {
+  "free": true,
+  "people": [
+   {
+    "died": 1944,
+    "free": true,
+    "name": "A. Mary Agnes Mary Frances Robinson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "emily-of-new-moon": {
   "free": true,
   "people": [
@@ -3009,6 +3153,29 @@
      "cover painting"
     ],
     "wikidata": "Q720073"
+   }
+  ]
+ },
+ "english-wayfaring-life-in-the-middle-ages-xivth-century": {
+  "free": true,
+  "people": [
+   {
+    "died": 1932,
+    "free": true,
+    "name": "J. Jean Jules Jusserand",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1911,
+    "free": true,
+    "name": "Lucy Toulmin Smith",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -3107,6 +3274,20 @@
    }
   ]
  },
+ "essays-in-the-art-of-writing": {
+  "free": true,
+  "people": [
+   {
+    "died": 1894,
+    "free": true,
+    "name": "Robert Louis Stevenson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "essays-of-schopenhauer": {
   "free": true,
   "people": [
@@ -3172,6 +3353,20 @@
     "name": "R. H. Robert Harvey Monro Elwes",
     "roles": [
      "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "every-day-life-in-the-massachusetts-bay-colony": {
+  "free": true,
+  "people": [
+   {
+    "died": 1936,
+    "free": true,
+    "name": "George Francis Dow",
+    "roles": [
+     "author"
     ],
     "why": "Project Gutenberg's catalogue"
    }
@@ -3502,6 +3697,20 @@
      "cover painting"
     ],
     "wikidata": "Q7751"
+   }
+  ]
+ },
+ "from-sail-to-steam-recollections-of-naval-life": {
+  "free": true,
+  "people": [
+   {
+    "died": 1914,
+    "free": true,
+    "name": "A. Alfred Thayer Mahan",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -5903,6 +6112,48 @@
    }
   ]
  },
+ "mcguffeys-second-eclectic-reader": {
+  "free": true,
+  "people": [
+   {
+    "died": 1873,
+    "free": true,
+    "name": "William Holmes McGuffey",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "mcguffeys-third-eclectic-reader": {
+  "free": true,
+  "people": [
+   {
+    "died": 1873,
+    "free": true,
+    "name": "William Holmes McGuffey",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "mcteague-a-story-of-san-francisco": {
+  "free": true,
+  "people": [
+   {
+    "died": 1902,
+    "free": true,
+    "name": "Frank Norris",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "measure-for-measure": {
   "free": true,
   "people": [
@@ -6330,6 +6581,20 @@
    }
   ]
  },
+ "moral-principles-in-education": {
+  "free": true,
+  "people": [
+   {
+    "died": 1952,
+    "free": true,
+    "name": "John Dewey",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "mr-standfast": {
   "free": true,
   "people": [
@@ -6488,6 +6753,29 @@
    }
   ]
  },
+ "my-recollections-of-lord-byron": {
+  "free": true,
+  "people": [
+   {
+    "died": 1873,
+    "free": true,
+    "name": "Teresa Guiccioli",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1914,
+    "free": true,
+    "name": "Hubert E. Hubert Edward Henry Jerningham",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "my-reminiscences": {
   "free": true,
   "people": [
@@ -6518,6 +6806,34 @@
      "cover painting"
     ],
     "wikidata": "Q3735411"
+   }
+  ]
+ },
+ "myths-and-legends-of-our-own-land": {
+  "free": true,
+  "people": [
+   {
+    "died": 1907,
+    "free": true,
+    "name": "Charles Charles Montgomery Skinner",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "myths-of-china-and-japan-with-illustrations-in-colour-monochrome-after-paintings-and-photographs": {
+  "free": true,
+  "people": [
+   {
+    "died": 1936,
+    "free": true,
+    "name": "Donald Donald Alexander Mackenzie",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -7198,6 +7514,29 @@
    }
   ]
  },
+ "pan-tadeusz": {
+  "free": true,
+  "people": [
+   {
+    "died": 1855,
+    "free": true,
+    "name": "Adam Mickiewicz",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1952,
+    "free": true,
+    "name": "George Rapall Noyes",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "paradise-lost": {
   "free": true,
   "people": [
@@ -7573,6 +7912,20 @@
    }
   ]
  },
+ "preface-to-shakespeare": {
+  "free": true,
+  "people": [
+   {
+    "died": 1784,
+    "free": true,
+    "name": "Samuel Johnson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "pride-and-prejudice": {
   "free": true,
   "people": [
@@ -7719,6 +8072,20 @@
    }
   ]
  },
+ "rainbow-valley": {
+  "free": true,
+  "people": [
+   {
+    "died": 1942,
+    "free": true,
+    "name": "L. Lucy Maud Montgomery",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "ralph-waldo-emerson-essays": {
   "free": true,
   "people": [
@@ -7826,6 +8193,20 @@
      "cover painting"
     ],
     "wikidata": "Q235903"
+   }
+  ]
+ },
+ "representative-men-seven-lectures": {
+  "free": true,
+  "people": [
+   {
+    "died": 1882,
+    "free": true,
+    "name": "Ralph Waldo Emerson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -8193,6 +8574,20 @@
    }
   ]
  },
+ "shakespeares-family": {
+  "free": true,
+  "people": [
+   {
+    "died": 1929,
+    "free": true,
+    "name": "C. Charlotte Carmichael Stopes",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "shakuntala-and-other-works": {
   "free": true,
   "people": [
@@ -8521,6 +8916,29 @@
    }
   ]
  },
+ "songs-of-kabir": {
+  "free": true,
+  "people": [
+   {
+    "died": 1518,
+    "free": true,
+    "name": "Kabir",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1941,
+    "free": true,
+    "name": "Rabindranath Tagore",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "sonnets-from-the-portuguese": {
   "free": true,
   "people": [
@@ -8652,6 +9070,20 @@
    }
   ]
  },
+ "summer": {
+  "free": true,
+  "people": [
+   {
+    "died": 1937,
+    "free": true,
+    "name": "Edith Wharton",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "suspense": {
   "free": true,
   "people": [
@@ -8718,6 +9150,34 @@
      "cover painting"
     ],
     "why": "not used: the book has its own cover"
+   }
+  ]
+ },
+ "tales-of-a-traveller": {
+  "free": true,
+  "people": [
+   {
+    "died": 1859,
+    "free": true,
+    "name": "Washington Irving",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "tales-of-old-japan": {
+  "free": true,
+  "people": [
+   {
+    "died": 1916,
+    "free": true,
+    "name": "Algernon Bertram Freeman-Mitford Redesdale",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -8870,6 +9330,20 @@
    }
   ]
  },
+ "that-girl-montana": {
+  "free": true,
+  "people": [
+   {
+    "died": 1934,
+    "free": true,
+    "name": "Marah Ellis Ryan",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-adventures-of-ferdinand-count-fathom": {
   "free": true,
   "people": [
@@ -8905,6 +9379,38 @@
      "cover painting"
     ],
     "wikidata": "Q983349"
+   }
+  ]
+ },
+ "the-adventures-of-maya-the-bee": {
+  "free": true,
+  "people": [
+   {
+    "died": 1952,
+    "free": true,
+    "name": "Waldemar Bonsels",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1940,
+    "free": true,
+    "name": "Adele Szold Seltzer",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1943,
+    "free": true,
+    "name": "Arthur Guiterman",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -9643,6 +10149,20 @@
    }
   ]
  },
+ "the-book-of-nature-myths": {
+  "free": true,
+  "people": [
+   {
+    "died": 1932,
+    "free": true,
+    "name": "Florence Holbrook",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-book-of-tea": {
   "free": true,
   "people": [
@@ -9706,6 +10226,20 @@
     "name": "Leonard Eckstein Opdycke",
     "roles": [
      "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-book-of-the-damned": {
+  "free": true,
+  "people": [
+   {
+    "died": 1932,
+    "free": true,
+    "name": "Charles Fort",
+    "roles": [
+     "author"
     ],
     "why": "Project Gutenberg's catalogue"
    }
@@ -10456,6 +10990,20 @@
    }
   ]
  },
+ "the-dash-for-khartoum-a-tale-of-the-nile-expedition": {
+  "free": true,
+  "people": [
+   {
+    "died": 1902,
+    "free": true,
+    "name": "G. George Alfred Henty",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-decameron": {
   "free": true,
   "people": [
@@ -10885,6 +11433,29 @@
     "name": "William Hone",
     "roles": [
      "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-excavations-at-babylon": {
+  "free": true,
+  "people": [
+   {
+    "died": 1925,
+    "free": true,
+    "name": "Robert Koldewey",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1949,
+    "free": true,
+    "name": "A. Agnes Sophia Johns",
+    "roles": [
+     "translator"
     ],
     "why": "Project Gutenberg's catalogue"
    }
@@ -11384,6 +11955,20 @@
    }
   ]
  },
+ "the-handbook-to-english-heraldry": {
+  "free": true,
+  "people": [
+   {
+    "died": 1877,
+    "free": true,
+    "name": "Charles Boutell",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-happiness-of-hazelbrook": {
   "free": true,
   "people": [
@@ -11711,6 +12296,29 @@
      "cover painting"
     ],
     "wikidata": "Q83155"
+   }
+  ]
+ },
+ "the-iliads-of-homer-translated-according-to-the-greek": {
+  "free": true,
+  "people": [
+   {
+    "died": -650,
+    "free": true,
+    "name": "Homer",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1634,
+    "free": true,
+    "name": "George Chapman",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -12671,6 +13279,20 @@
     "died": 1888,
     "free": true,
     "name": "Asa Gray",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-map-of-life-conduct-and-character": {
+  "free": true,
+  "people": [
+   {
+    "died": 1903,
+    "free": true,
+    "name": "William Edward Hartpole Lecky",
     "roles": [
      "author"
     ],
@@ -14107,6 +14729,20 @@
    }
   ]
  },
+ "the-religious-experience-of-the-roman-people-from-the-earliest-times-to-the-age-of-augustus": {
+  "free": true,
+  "people": [
+   {
+    "died": 1921,
+    "free": true,
+    "name": "W. Warde (William Warde) Fowler",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-republic": {
   "free": true,
   "people": [
@@ -14407,6 +15043,34 @@
    }
   ]
  },
+ "the-sceptical-chymist": {
+  "free": true,
+  "people": [
+   {
+    "died": 1691,
+    "free": true,
+    "name": "Robert Boyle",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-school-for-scandal": {
+  "free": true,
+  "people": [
+   {
+    "died": 1816,
+    "free": true,
+    "name": "Richard Brinsley Sheridan",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-sea-wolf": {
   "free": true,
   "people": [
@@ -14560,6 +15224,20 @@
    }
   ]
  },
+ "the-ship-of-ishtar": {
+  "free": true,
+  "people": [
+   {
+    "died": 1943,
+    "free": true,
+    "name": "Abraham Merritt",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-shirley-letters-from-california-mines-in-1851-52": {
   "free": true,
   "people": [
@@ -14594,6 +15272,20 @@
      "cover painting"
     ],
     "wikidata": "Q733002"
+   }
+  ]
+ },
+ "the-sign-of-the-spider": {
+  "free": true,
+  "people": [
+   {
+    "died": 1914,
+    "free": true,
+    "name": "Bertram Mitford",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -15037,6 +15729,20 @@
    }
   ]
  },
+ "the-task-and-other-poems": {
+  "free": true,
+  "people": [
+   {
+    "died": 1800,
+    "free": true,
+    "name": "William Cowper",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-tempest": {
   "free": true,
   "people": [
@@ -15175,6 +15881,29 @@
      "cover painting"
     ],
     "why": "Scottish painter, 1836 to 1921"
+   }
+  ]
+ },
+ "the-thoughts-of-blaise-pascal": {
+  "free": true,
+  "people": [
+   {
+    "died": 1662,
+    "free": true,
+    "name": "Blaise Pascal",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1902,
+    "free": true,
+    "name": "C. Kegan (Charles Kegan) Paul",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -15813,6 +16542,20 @@
    }
   ]
  },
+ "the-wind-bloweth": {
+  "free": true,
+  "people": [
+   {
+    "died": 1928,
+    "free": true,
+    "name": "Donn Byrne",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-wind-in-the-willows": {
   "free": true,
   "people": [
@@ -16279,6 +17022,20 @@
    }
   ]
  },
+ "three-years-in-the-sixth-corps-b-a-concise-narrative-of-events-in-the-army-of-the-potomac-from-1861-to-the-close-of-the-rebellion-april-1865": {
+  "free": true,
+  "people": [
+   {
+    "died": 1921,
+    "free": true,
+    "name": "George George Thomas Stevens",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "through-the-looking-glass": {
   "free": true,
   "people": [
@@ -16401,6 +17158,34 @@
      "cover painting"
     ],
     "wikidata": "Q34013"
+   }
+  ]
+ },
+ "tom-browns-school-days": {
+  "free": true,
+  "people": [
+   {
+    "died": 1896,
+    "free": true,
+    "name": "Thomas Hughes",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "toronto-of-old-collections-and-recollections-illustrative-of-the-early-settlement-and-social-life-of-the-capital-of-ontario": {
+  "free": true,
+  "people": [
+   {
+    "died": 1901,
+    "free": true,
+    "name": "Henry Scadding",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -17404,6 +18189,20 @@
      "notes"
     ],
     "why": "a volunteer, whose work is given to the public domain"
+   }
+  ]
+ },
+ "william-the-conqueror-makers-of-history": {
+  "free": true,
+  "people": [
+   {
+    "died": 1879,
+    "free": true,
+    "name": "Jacob Abbott",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
