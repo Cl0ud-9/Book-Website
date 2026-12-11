@@ -90,6 +90,7 @@ LATIN = re.compile(r"^[\u0000-ɏ‘’“”–—…•· ]*$")
 
 
 SLUG_WORDS = 100  # most characters of a title that go into a book's address
+BUDGET = 35 * 60  # seconds a run may take: past that it stops and keeps what it has (a slow Gutendex or Gutenberg must not run the job to its limit, losing everything)
 
 
 def pause():
@@ -305,6 +306,8 @@ def main():
     queue = ROOT / "pipeline" / "queue.json"  # the hand-chosen books still to come from Standard Ebooks: those editions are better
     have_titles |= {pair_of_path(e["path"]) for e in (json.loads(queue.read_text(encoding="utf-8")) if queue.exists() else [])}
     added, unreachable, scanned, failures, halted = [], 0, 0, 0, False
+    started = time.monotonic()
+    late = lambda: time.monotonic() - started > BUDGET
     (ROOT / ".assets" / "books").mkdir(parents=True, exist_ok=True)
     (ROOT / ".assets" / "image" / "covers").mkdir(parents=True, exist_ok=True)
 
@@ -312,7 +315,7 @@ def main():
     with sync_playwright() as p:
         browser = None
         number = cursor["page"]
-        while len(added) < wanted and number < 400 and not halted:
+        while len(added) < wanted and number < 400 and not halted and not late():
             results = page_of(number)
             if results is None:
                 unreachable += 1
@@ -324,6 +327,10 @@ def main():
                 break
             for rank, book in enumerate(results, (number - 1) * PER_PAGE + 1):
                 if len(added) >= wanted:
+                    break
+                if late():
+                    print(f"{BUDGET // 60} minutes are up: the run stops here and keeps the {len(added)} it has", flush=True)
+                    halted = True
                     break
                 if book["id"] in have_ids:
                     continue
