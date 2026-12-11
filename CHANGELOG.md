@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and the versi
 - Deleting an account no longer leaves a half-deleted one behind: the sign-in is checked first, and the login goes last.
 - An account no longer stops keeping its reading after 50 devices or browsers: the oldest are added into one total.
 - Names such as Shital, Nazir, Nazia and Faggiano are no longer refused: the list of words not allowed matches whole words only.
+- The daily run no longer crashes on a book with a very long title (one Gutenberg title made a file name past what the disk allows):
+  a new book's address uses the first words of its title. This was what stopped every run since 7 December.
 - The scheduled run no longer stops on a slow or dropped connection to Wikipedia, Wikidata or Project Gutenberg: it asks again.
 
 ### Changed

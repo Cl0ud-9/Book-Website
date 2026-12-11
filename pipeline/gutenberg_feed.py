@@ -89,6 +89,9 @@ DENY = ("erotic", "pornograph", "sexual", "sexology", "prostitut", "occult", "wi
 LATIN = re.compile(r"^[\u0000-ɏ‘’“”–—…•· ]*$")
 
 
+SLUG_WORDS = 100  # most characters of a title that go into a book's address
+
+
 def pause():
     time.sleep(PAUSE)
 
@@ -368,6 +371,10 @@ def main():
                     have_ids.add(book["id"])
                     continue
                 name = f"{author} {title}" if title in GENERIC else title
+                # A very long title ("Letters from a Self-Made Merchant to His Son: Being the Letters Written by...") would make a file name
+                # past what the disk allows (255 characters, with "-360.webp" after it): the address uses the first words
+                if len(name) > SLUG_WORDS:
+                    name = name[:SLUG_WORDS].rsplit(" ", 1)[0]
                 slug = L.slug_of(name, taken)
                 if browser is None:
                     browser = p.chromium.launch(channel="chrome")
