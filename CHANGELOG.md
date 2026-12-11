@@ -5,6 +5,21 @@ What changed in each version of The Bookshelf.
 The format follows [Keep a Changelog](https://keepachangelog.com), and the versions follow
 [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Fixed
+
+- Deleting an account no longer leaves a half-deleted one behind: the sign-in is checked first, and the login goes last.
+- An account no longer stops keeping its reading after 50 devices or browsers: the oldest are added into one total.
+- Names such as Shital, Nazir, Nazia and Faggiano are no longer refused: the list of words not allowed matches whole words only.
+- The scheduled run no longer stops on a slow or dropped connection to Wikipedia, Wikidata or Project Gutenberg: it asks again.
+
+### Changed
+
+- The database rules keep a username to the account that names it, and check colours, marks and reading time on reader pages.
+- Accounts are for readers aged 18 and over (a parent or guardian can make one for a younger reader): said when signing up and on
+  the privacy page, which also no longer promises a clean-up of old accounts that nothing carries out.
+
 ## [4.5.1] - 2026-11-20
 
 ### Changed

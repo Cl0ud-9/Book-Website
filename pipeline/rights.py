@@ -11,10 +11,12 @@ usage: python pipeline/rights.py [books/a.epub ...]    prints every book that is
        data/rights.json (each book: free or not, and who was checked). With files given, checks only those.
 """
 import datetime
+import http.client
 import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -64,14 +66,20 @@ def get(url):
     if file.exists():
         return json.loads(file.read_text(encoding="utf-8"))
     request = urllib.request.Request(url, headers={"User-Agent": AGENT})
-    for attempt in range(3):
+    # Wikipedia and Wikidata sometimes answer 429 or 5xx, or drop the connection: ask again, waiting longer each time
+    for attempt in range(5):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 data = json.loads(response.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as error:
-            if error.code == 429 and attempt < 2:
-                time.sleep(10)
+            if (error.code == 429 or error.code >= 500) and attempt < 4:
+                time.sleep(10 * (attempt + 1))
+                continue
+            raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException, json.JSONDecodeError):
+            if attempt < 4:
+                time.sleep(10 * (attempt + 1))
                 continue
             raise
     file.write_text(json.dumps(data), encoding="utf-8")

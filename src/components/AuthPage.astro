@@ -52,7 +52,7 @@ const GOOGLE_G = '<svg class="acct__g" viewBox="0 0 48 48" aria-hidden="true"><p
       </form>
       <p class="acct__message" role="status" aria-live="polite" data-acct-message></p>
       <p class="auth__switch">{up ? <>Already have an account? <a href="login">Sign in</a></> : <>New here? <a href="signup">Create a free account</a></>}</p>
-      <p class="acct__small">Your email is used only to sign you in. <a href="privacy">What an account keeps</a>.</p>
+      <p class="acct__small">Your email is used only to sign you in. <a href="privacy">What an account keeps</a>.{up && " Accounts are for readers aged 18 and over; younger readers need a parent or guardian to make one with them."}</p>
     </div>
     <AccountParts part="setup" class="auth__step" />
     <AccountParts part="merge" class="auth__step" />

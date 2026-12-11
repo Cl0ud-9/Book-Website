@@ -165,7 +165,7 @@ jobs:
               {
                 grep 'waiting in the queue' grow.log | tail -1
                 echo
-                echo "Ask Claude to refill pipeline/queue.json: the next of Standard Ebooks' most read books, each with genres, moods, a suggested age and notes, in the queue's format."
+                echo "Refill pipeline/queue.json: the next of Standard Ebooks' most read books, each with genres, moods, a suggested age and notes, in the queue's format."
                 echo "Books set aside, with the reason, are in pipeline/queue-skipped.json."
               } > issue.md
               gh issue create --title "The book queue is low" --body-file issue.md

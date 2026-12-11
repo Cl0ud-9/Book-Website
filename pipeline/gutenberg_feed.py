@@ -20,6 +20,7 @@ usage: python pipeline/gutenberg_feed.py [N]    adds up to N books (default 10),
        Run pipeline/library.py --keep next: it turns the entries added here into books.json.
 """
 import hashlib
+import http.client
 import io
 import json
 import re
@@ -347,7 +348,7 @@ def main():
                 else:
                     try:
                         data = get(MIRROR.format(id=book["id"]), binary=True, timeout=60)
-                    except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+                    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as error:
                         print(f"#{book['id']} {title}: {error}", flush=True)
                         unreachable += 1
                         failures += 1

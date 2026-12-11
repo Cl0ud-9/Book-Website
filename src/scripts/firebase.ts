@@ -10,5 +10,5 @@ export {
 } from "firebase/auth";
 export {
   getFirestore, connectFirestoreEmulator, doc, getDoc, getDocs, setDoc, deleteDoc, writeBatch, runTransaction, collection,
-  query, where, serverTimestamp, Timestamp,
+  query, where, serverTimestamp, Timestamp, deleteField,
 } from "firebase/firestore/lite";

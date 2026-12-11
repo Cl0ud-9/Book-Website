@@ -8,17 +8,20 @@ service cloud.firestore {
 
     function signedIn() { return request.auth != null; }
     function me(uid) { return signedIn() && request.auth.uid == uid; }
+    // Whole words only, as in src/scripts/account.js: "Shital", "Nazir" and "Faggiano" are names, not words to refuse
     function goodHandle(h) {
       return h is string && h.matches('^[a-z0-9_]{3,20}$')
         && !(h in ['admin', 'administrator', 'bookshelf', 'thebookshelf', 'support', 'help', 'moderator', 'mod', 'root',
                    'system', 'null', 'undefined', 'anonymous', 'official', 'staff', 'team', 'cloud9', 'cl0ud9', 'me', 'you',
                    'account', 'reader'])
-        && !h.matches('.*(fuck|shit|cunt|nigg|fagg|whore|slut|bitch|nazi|hitler|retard|porn|rapist).*');
+        && !h.replace('_', ' ').matches('(?i).*\\b(\\w*fuck\\w*|cunts?|shit(s|ty|head)?|whores?|sluts?|bitch\\w*|nigg(a|er)\\w*|fagg?ots?|nazis?|hitler|retard(s|ed)?|porn\\w*|rapists?)\\b.*');
     }
     function goodName(n) {
       return n is string && n.size() >= 1 && n.size() <= 40
-        && !n.lower().matches('.*(fuck|shit|cunt|nigg|fagg|whore|slut|bitch|nazi|hitler|retard|porn|rapist).*');
+        && !n.matches('(?i).*\\b(\\w*fuck\\w*|cunts?|shit(s|ty|head)?|whores?|sluts?|bitch\\w*|nigg(a|er)\\w*|fagg?ots?|nazis?|hitler|retard(s|ed)?|porn\\w*|rapists?)\\b.*');
     }
+    function goodColour(c) { return c in ['', 'yellow', 'orange', 'magenta', 'cyan', 'violet', 'periwinkle', 'pale-green', 'olive']; }
+    function goodMark(m) { return m in ['', 'book', 'star', 'moon', 'sun', 'leaf', 'feather', 'coffee', 'cat']; }
     function owns(handle) {
       return getAfter(/databases/$(database)/documents/handles/$(handle)).data.uid == request.auth.uid;
     }
@@ -27,6 +30,7 @@ service cloud.firestore {
     match /handles/{handle} {
       allow get: if true;
       allow create: if signedIn() && goodHandle(handle)
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('handle', '') == handle
         && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
@@ -40,6 +44,8 @@ service cloud.firestore {
         && (!('handle' in request.resource.data) || (goodHandle(request.resource.data.handle) && owns(request.resource.data.handle)))
         && (!('name' in request.resource.data) || goodName(request.resource.data.name))
         && (!('public' in request.resource.data) || request.resource.data.public is bool)
+        && (!('colour' in request.resource.data) || goodColour(request.resource.data.colour))
+        && (!('mark' in request.resource.data) || goodMark(request.resource.data.mark))
         && (!('places' in request.resource.data) || request.resource.data.places is map)
         && (!('prefs' in request.resource.data) || (request.resource.data.prefs is map && request.resource.data.prefs.size() <= 4))
         && (!('devices' in request.resource.data) || (request.resource.data.devices is map && request.resource.data.devices.size() <= 50));
@@ -66,6 +72,8 @@ service cloud.firestore {
         && request.resource.data.handle == handle && goodName(request.resource.data.name)
         && request.resource.data.keys().hasOnly(['uid', 'handle', 'name', 'colour', 'mark', 'since', 'seconds', 'reading',
                                                    'finished', 'lines', 'updated'])
+        && goodColour(request.resource.data.get('colour', '')) && goodMark(request.resource.data.get('mark', ''))
+        && request.resource.data.get('seconds', 0) is number
         && request.resource.data.reading is list && request.resource.data.reading.size() <= 12
         && request.resource.data.finished is list && request.resource.data.finished.size() <= 200
         && request.resource.data.lines is list && request.resource.data.lines.size() <= 12;

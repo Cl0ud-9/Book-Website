@@ -37,21 +37,24 @@
   // The same rules are checked again by the database (firebase/firestore.rules).
   const RESERVED = new Set(["admin", "administrator", "bookshelf", "thebookshelf", "support", "help", "moderator", "mod", "root",
     "system", "null", "undefined", "anonymous", "official", "staff", "team", "cloud9", "cl0ud9", "me", "you", "account", "reader"]);
-  const BLOCKED = /fuck|shit|cunt|nigg|fagg|whore|slut|bitch|nazi|hitler|retard|porn|rapist/i;
+  // Whole words only: "Shital", "Nazir", "Nazia" and "Faggiano" are names. (An underscore counts as a space, so a_rude_word is caught.)
+  // The same list is in firebase/firestore.rules.
+  const BLOCKED_WORDS = /\b(\w*fuck\w*|cunts?|shit(s|ty|head)?|whores?|sluts?|bitch\w*|nigg(a|er)\w*|fagg?ots?|nazis?|hitler|retard(s|ed)?|porn\w*|rapists?)\b/i;
+  const blocked = (text) => BLOCKED_WORDS.test(text.replace(/_/g, " "));
 
   function checkHandle(handle) {
     if (!handle) return "Choose a username.";
     if (handle.length < 3) return "Use at least 3 characters.";
     if (handle.length > 20) return "Use 20 characters or fewer.";
     if (!/^[a-z0-9_]+$/.test(handle)) return "Use small letters, numbers and _ only.";
-    if (RESERVED.has(handle) || BLOCKED.test(handle)) return "That username isn’t available. Try another.";
+    if (RESERVED.has(handle) || blocked(handle)) return "That username isn’t available. Try another.";
     return "";
   }
   function checkName(name) {
     if (!name) return "Enter the name to show on your reader page.";
     if (name.length > 40) return "Use 40 characters or fewer.";
     if (!/^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(name)) return "Use letters, spaces, apostrophes, dots and hyphens.";
-    if (BLOCKED.test(name)) return "Try a different name.";
+    if (blocked(name)) return "Try a different name.";
     return "";
   }
   // a username suggested from a name or an email address
@@ -289,6 +292,10 @@
   async function deleteAccount() {
     await sdk();
     const uid = user.uid;
+    // Prove it is the owner first (throws requires-recent-login if the sign-in is old), so a refusal never leaves an
+    // account whose data is already gone: the login is removed last, and only after what it keeps.
+    const last = Date.parse((await auth.currentUser.getIdTokenResult()).authTime || "") || 0;
+    if (Date.now() - last > 4 * 60 * 1000) throw Object.assign(new Error("sign in again"), { code: "auth/requires-recent-login" });
     const notes = await fb.getDocs(fb.collection(db, "users", uid, "notes"));
     for (let i = 0; i < notes.docs.length; i += 400) {
       const batch = fb.writeBatch(db);
@@ -303,7 +310,7 @@
     }
     batch.delete(fb.doc(db, "users", uid));
     await batch.commit();
-    await fb.deleteUser(auth.currentUser);
+    await fb.deleteUser(auth.currentUser); // (a sign-in this recent is accepted)
     forgetDevice(false);
     drop(KEYS.owner); // what stays on the device is nobody's account's now
   }
@@ -414,13 +421,23 @@
         ...up.map((n) => (b) => b.set(fb.doc(db, "users", uid, "notes", n.id), { ...n, synced: fb.serverTimestamp() })),
         ...removed.map(([id, at]) => (b) => b.set(fb.doc(db, "users", uid, "notes", id), { deleted: true, updated: at, synced: fb.serverTimestamp() })),
       ];
+      // A new device (or a cleared browser) is a new entry, and the database allows 50: when there are many, the oldest are
+      // added into one "old" total, so reading time is kept and the account never reaches the limit
+      const ids = Object.keys(remote.devices || {}).filter((id) => id !== me && id !== "old");
+      let fold = {};
+      if (ids.length > 40) {
+        const oldest = ids.sort((a, b) => (remote.devices[a].at || 0) - (remote.devices[b].at || 0)).slice(0, ids.length - 30);
+        const total = addStats({ days: {}, books: {} }, remote.devices.old);
+        oldest.forEach((id) => addStats(total, remote.devices[id]));
+        fold = { old: { days: total.days, books: total.books, at: 0 }, ...Object.fromEntries(oldest.map((id) => [id, fb.deleteField()])) };
+      }
       const placesChanged = stable(places) !== stable(remote.places || {});
       const theirsOfMine = remote.devices?.[me];
       const statsChanged = stable({ days: mine.days || {}, books: mine.books || {} }) !== stable(theirsOfMine ? { days: theirsOfMine.days || {}, books: theirsOfMine.books || {} } : null);
-      if (placesChanged || statsChanged || !remote.handle) {
+      if (placesChanged || statsChanged || !remote.handle || Object.keys(fold).length) {
         writes.push((b) => b.set(userRef, {
           ...(placesChanged ? { places } : {}),
-          ...(statsChanged ? { devices: { [me]: { days: mine.days || {}, books: mine.books || {}, at: Date.now() } } } : {}),
+          ...(statsChanged || Object.keys(fold).length ? { devices: { ...(statsChanged ? { [me]: { days: mine.days || {}, books: mine.books || {}, at: Date.now() } } : {}), ...fold } } : {}),
           updated: Date.now(),
         }, { merge: true }));
       }
