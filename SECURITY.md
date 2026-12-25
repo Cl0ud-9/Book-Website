@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please do not open a public issue for a security problem. Report it privately through GitHub: open the
-[Security tab](https://github.com/Cl0ud-9/Book-Website/security) and choose **Report a vulnerability**. Only the
+[Security tab](https://github.com/Cl0ud-9/The-Bookshelf/security) and choose **Report a vulnerability**. Only the
 maintainer sees what you send. The maintainer aims to answer within a week.
 
 ## What counts

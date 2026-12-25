@@ -26,7 +26,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "pipeline" / ".library-cache"
 SE = "https://standardebooks.org/ebooks/"
-AGENT = "Mozilla/5.0 (The Bookshelf library builder; https://github.com/Cl0ud-9/Book-Website)"
+AGENT = "Mozilla/5.0 (The Bookshelf library builder; https://github.com/Cl0ud-9/The-Bookshelf)"
 PAUSE = 2.5  # seconds between requests to standardebooks.org
 WIDTHS = (360, 720)  # covers are 2:3; each size is one more file on a site that may hold 20,000
 PUBLISHERS = {"Chapman and Hall", "The Modern Library"}

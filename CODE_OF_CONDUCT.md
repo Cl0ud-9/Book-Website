@@ -11,5 +11,5 @@ The Bookshelf is a small project. Be kind, be specific, and assume good faith. D
 The maintainer may edit or remove comments, issues and pull requests that break these rules, and may block people who
 keep doing so. To report behaviour that worries you, contact the maintainer privately through the address on their
 [GitHub profile](https://github.com/Cl0ud-9), or through the
-[security form](https://github.com/Cl0ud-9/Book-Website/security/advisories/new), saying it is a conduct report.
+[security form](https://github.com/Cl0ud-9/The-Bookshelf/security/advisories/new), saying it is a conduct report.
 Reports are handled quietly, and the person who reports is not named.

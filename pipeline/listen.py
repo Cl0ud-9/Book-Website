@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "pipeline" / ".library-cache" / "librivox"
 OUT = ROOT / "data" / "librivox.json"
-AGENT = "TheBookshelf/3 (https://cl0ud-9.github.io/Book-Website/)"
+AGENT = "TheBookshelf/3 (https://the-bookshelf.cl0ud-9.workers.dev/)"
 
 
 def plain(text):

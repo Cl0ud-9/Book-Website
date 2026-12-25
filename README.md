@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Cl0ud-9/Book-Website/actions/workflows/ci.yml"><img src="https://github.com/Cl0ud-9/Book-Website/actions/workflows/ci.yml/badge.svg" alt="Check"></a>
-  <a href="https://github.com/Cl0ud-9/Book-Website/actions/workflows/deploy.yml"><img src="https://github.com/Cl0ud-9/Book-Website/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
+  <a href="https://github.com/Cl0ud-9/The-Bookshelf/actions/workflows/ci.yml"><img src="https://github.com/Cl0ud-9/The-Bookshelf/actions/workflows/ci.yml/badge.svg" alt="Check"></a>
+  <a href="https://github.com/Cl0ud-9/The-Bookshelf/actions/workflows/deploy.yml"><img src="https://github.com/Cl0ud-9/The-Bookshelf/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-source--available-5b4bd5" alt="License: source-available"></a>
   <img src="https://img.shields.io/badge/Astro-7-bc52ee" alt="Astro 7">
   <img src="https://img.shields.io/badge/GSAP-3.15-0ae448" alt="GSAP 3.15">
@@ -158,13 +158,13 @@ npm run dev           # http://localhost:4321, reloading as you edit
 
 The site is built with [Astro](https://astro.build): every page is made ahead of time (`npm run build` writes the
 whole site to `dist/`, and `npm run preview` serves it). The books and covers are not kept in git: they are a few
-archives and a manifest on the repository's [`library-assets`](https://github.com/Cl0ud-9/Book-Website/releases/tag/library-assets)
+archives and a manifest on the repository's [`library-assets`](https://github.com/Cl0ud-9/The-Bookshelf/releases/tag/library-assets)
 release, and `.assets/` is the local copy (`npm run assets:pull`; a push uploads only what is new, as a new archive, so the
 set can grow past the 2 GB a file on a release can hold). `python pipeline/library.py` can also fetch them from Standard
 Ebooks (slowly: it keeps to their limits).
 
 An unfinished port of the original site to Angular, from the same course, is kept on the
-[`angular-port`](https://github.com/Cl0ud-9/Book-Website/tree/angular-port/angular) branch.
+[`angular-port`](https://github.com/Cl0ud-9/The-Bookshelf/tree/angular-port/angular) branch.
 
 ## Using the original fonts
 

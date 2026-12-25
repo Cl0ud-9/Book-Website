@@ -107,6 +107,6 @@ export const FAQ_TOPICS: readonly (readonly [key: string, name: string, colour: 
   ["account", "Your account", "pale-yellow", "sparkles", ACCOUNT_FAQ],
   ["contact", "Contact", "soft-orange", "mail", [
     ["How can I get in touch?", "Through the project on GitHub, where you can report a problem or suggest a book.",
-      ["Open GitHub", "https://github.com/Cl0ud-9/Book-Website/issues"]],
+      ["Open GitHub", "https://github.com/Cl0ud-9/The-Bookshelf/issues"]],
   ]],
 ];

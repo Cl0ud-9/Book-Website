@@ -45,7 +45,7 @@ from PIL import Image  # noqa: E402
 ROOT = L.ROOT
 FEED = ROOT / "data" / "gutenberg.json"
 SKIPPED = ROOT / "pipeline" / "gutenberg-skipped.json"
-AGENT = "TheBookshelf (https://github.com/Cl0ud-9/Book-Website; contact via the repository)"
+AGENT = "TheBookshelf (https://github.com/Cl0ud-9/The-Bookshelf; contact via the repository)"
 RECORDS = "https://gutenberg.pglaf.org/cache/epub/feeds/rdf-files.tar.bz2"  # every book's record, on the same mirror
 MIRROR = "https://gutenberg.pglaf.org/cache/epub/{id}/pg{id}.epub"  # the text-only EPUB, on Project Gutenberg's own mirror
 PAUSE = 3.0  # seconds between requests to Gutenberg's mirror

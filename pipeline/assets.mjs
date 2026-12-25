@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, posix } from "node:path";
 
-const REPO = "Cl0ud-9/Book-Website";
+const REPO = "Cl0ud-9/The-Bookshelf";
 const TAG = process.env.ASSETS_TAG || "library-assets"; // (the overrides are for trying this on a scratch release)
 const DIR = process.env.ASSETS_DIR || ".assets";
 const MANIFEST = "assets-manifest.json";

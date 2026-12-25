@@ -512,7 +512,7 @@
         status.textContent = `${data.name} hasn’t started a book here yet.`;
       }
       const report = $("[data-profile-report]");
-      report.href = `https://github.com/Cl0ud-9/Book-Website/issues/new?title=${encodeURIComponent(`Reader page report: @${data.handle}`)}&body=${encodeURIComponent("What's wrong with this reader page?\n\n")}`;
+      report.href = `https://github.com/Cl0ud-9/The-Bookshelf/issues/new?title=${encodeURIComponent(`Reader page report: @${data.handle}`)}&body=${encodeURIComponent("What's wrong with this reader page?\n\n")}`;
       report.target = "_blank";
       report.rel = "noopener";
       const mine = account.current().profile?.handle === data.handle;

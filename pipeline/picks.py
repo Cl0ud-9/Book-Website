@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "pipeline" / ".picks-cache"
-AGENT = "TheBookshelf/1.0 (book-of-the-month picker; https://github.com/Cl0ud-9/Book-Website)"
+AGENT = "TheBookshelf/1.0 (book-of-the-month picker; https://github.com/Cl0ud-9/The-Bookshelf)"
 WEEK = 7 * 24 * 3600
 SHORT = 240  # minutes: a short book
 WEIGHTS = {"rank": 0.35, "openlibrary": 0.25, "momentum": 0.10}
