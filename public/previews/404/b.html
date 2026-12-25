@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found · The Bookshelf</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Ccircle cx='4' cy='4' r='4' fill='%2369fe6f'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Rubik;src:url(./fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(./fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Gochi;src:url(./fonts/gochi-hand.woff2) format("woff2");font-display:swap}
+:root{--y:#ffd24a;--py:#faed8f;--o:#f9a220;--m:#ff008c;--bm:#e0007a;--pk:#feb6fa;--v:#3b308f;--pw:#9982de;--c:#1ce8ed;--pb:#a4f6f8;--g:#69fe6f;--w:#6b0f37;--u:min(1vw,1.7vh)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--y);color:var(--v);font:600 16px/1.3 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.app{position:fixed;inset:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,1.6vh,16px);padding:clamp(8px,1.8vh,18px) clamp(10px,2.4vw,36px)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:4px solid var(--v);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{display:flex;align-items:center;gap:10px;font:900 clamp(17px,2.4vw,28px)/1 Rubik,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.logo svg{width:clamp(32px,3.2vw,44px);height:auto;aspect-ratio:1;transform:rotate(-6deg)}
+nav{display:flex;gap:8px}
+nav a{background:#fff;border:3px solid var(--v);border-radius:99px;padding:7px clamp(10px,1.4vw,20px);font-weight:700;font-size:clamp(13px,1.2vw,16px);box-shadow:0 4px 0 var(--v);white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s}
+nav a:nth-child(2){background:var(--pb)}
+nav a:hover{transform:translateY(-2px) rotate(-2deg);box-shadow:0 6px 0 var(--v);background:var(--pk)}
+
+.stage{position:relative;min-height:0}
+.sheet{position:absolute;inset:0;border-radius:clamp(22px,3.4vw,46px);border:clamp(4px,.55vw,8px) solid #fff;box-shadow:0 0 0 3px var(--v),0 10px 0 3px var(--v);overflow:hidden;background:var(--v);touch-action:none;cursor:crosshair}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.tray{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(10px,2vw,32px);padding-top:4px}
+.snacks{display:flex;gap:clamp(5px,.8vw,11px)}
+.tile{--s:clamp(40px,min(4.6vw,8vh),64px);width:var(--s);height:var(--s);border-radius:28%;border:3px solid var(--v);box-shadow:0 5px 0 var(--v);font:900 calc(var(--s)*.54)/1 Rubik,sans-serif;background:#fff;touch-action:none;cursor:grab;transition:transform .18s cubic-bezier(.3,2,.5,1),box-shadow .18s}
+.tile:hover{transform:translateY(-5px) rotate(-7deg);box-shadow:0 10px 0 var(--v)}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--v)}
+.tile:nth-child(6n+1){background:var(--c)}.tile:nth-child(6n+2){background:var(--pk)}.tile:nth-child(6n+3){background:var(--g)}.tile:nth-child(6n+4){background:#fff}.tile:nth-child(6n+5){background:var(--o)}.tile:nth-child(6n){background:var(--pw);color:#fff}
+.tile.new{animation:pop .45s cubic-bezier(.3,1.8,.5,1) both}
+.ghost{position:fixed;z-index:8;pointer-events:none;margin:0;transform:translate(-50%,-50%) rotate(10deg) scale(1.15)}
+.tummy{justify-self:center;width:min(100%,420px);min-width:0}
+.tummy p{display:flex;justify-content:space-between;gap:8px;font:400 clamp(16px,1.6vw,22px)/1.1 Gochi,cursive;margin-bottom:5px;white-space:nowrap}
+.meter{display:flex;gap:4px;padding:4px;background:#fff;border:3px solid var(--v);border-radius:99px;height:clamp(22px,3.2vh,30px)}
+.meter i{flex:1;border-radius:99px;background:var(--py);position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0;background:var(--m);border-radius:inherit;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.meter i.on::after{transform:none}
+.acts{display:flex;align-items:center;gap:14px}
+.btn{border-radius:18px;display:inline-flex;gap:4px;align-items:stretch;font-weight:700;font-size:clamp(15px,1.3vw,18px);white-space:nowrap}
+.btn span{display:grid;place-items:center;background:var(--bm);color:#fff;border-radius:16px;padding:0 20px;min-height:clamp(44px,6.4vh,58px);transition:border-radius .25s,transform .25s}
+.btn b{display:grid;place-items:center;aspect-ratio:1;min-width:clamp(44px,6.4vh,58px);background:var(--v);color:#fff;border-radius:16px;font-size:1.3em;transition:border-radius .25s,transform .35s cubic-bezier(.3,2,.5,1),background .25s}
+.btn:hover span{border-radius:99px 16px 16px 99px}
+.btn:hover b{transform:rotate(-45deg);border-radius:50%;background:var(--w)}
+.patch{font:400 clamp(16px,1.4vw,20px)/1 Gochi,cursive;text-decoration:underline wavy var(--m);text-underline-offset:5px;padding:8px 2px;white-space:nowrap}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.say{position:fixed;left:0;top:0;z-index:6;pointer-events:none;max-width:220px;background:#fff;border:3px solid var(--v);border-radius:20px;padding:7px 13px 8px;font:400 clamp(16px,1.5vw,21px)/1.1 Gochi,cursive;text-align:center;box-shadow:0 5px 0 var(--v);opacity:0;scale:.5;transition:opacity .18s,scale .3s cubic-bezier(.3,2,.5,1)}
+.say.on{opacity:1;scale:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.burp{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:14px;background:rgba(59,48,143,.86);visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.burp.on{visibility:visible;opacity:1;transition:opacity .25s}
+.card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(18px,3.4vw,48px);width:min(820px,100%);max-height:100%;background:var(--pk);border:7px solid #fff;border-radius:44px;padding:clamp(18px,4.5vh,48px) clamp(18px,3.4vw,48px);box-shadow:0 14px 0 rgba(0,0,0,.22);transform:scale(.2) rotate(-14deg);transition:transform .25s}
+.burp.on .card{transform:none;transition:transform .75s cubic-bezier(.25,1.6,.4,1)}
+.cover{display:block;height:min(56vh,390px);aspect-ratio:2/3;border-radius:14px;border:5px solid #fff;box-shadow:0 0 0 3px var(--v),12px 14px 0 3px var(--v);background:var(--pw);rotate:-4deg}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.burp.on .cover{animation:wob 1s .25s ease-out both}
+.sticker{position:absolute;top:-22px;left:-10px;background:var(--g);border:4px solid #fff;box-shadow:0 0 0 3px var(--v);border-radius:99px;padding:6px 20px;font:900 clamp(20px,2.6vw,34px)/1 Rubik,sans-serif;letter-spacing:-.04em;rotate:-9deg;z-index:1}
+.info small{font:400 clamp(18px,2vw,26px)/1.1 Gochi,cursive;color:var(--w)}
+.info h2{font:900 clamp(26px,min(4.4vw,7.4vh),56px)/.98 Rubik,sans-serif;letter-spacing:-.045em;margin:8px 0 10px;text-wrap:balance}
+.info .by{font-size:clamp(16px,1.6vw,21px);margin-bottom:clamp(14px,3vh,28px)}
+.info .acts{flex-wrap:wrap}
+@keyframes pop{from{transform:scale(0) rotate(-60deg)}}
+@keyframes wob{0%{rotate:-22deg}45%{rotate:5deg}70%{rotate:-8deg}100%{rotate:-4deg}}
+@keyframes drop{from{transform:translateY(-110vh) rotate(-7deg)}65%{transform:translateY(14px) rotate(1deg)}82%{transform:translateY(-6px) rotate(-.4deg)}}
+@keyframes rise{from{transform:translateY(160%)}}
+@keyframes fall{from{transform:translateY(-200%)}}
+.sheet{animation:drop .85s cubic-bezier(.4,0,.3,1) both}
+header>*{animation:fall .6s .25s cubic-bezier(.3,1.5,.5,1) both}
+.tile,.tummy,.acts>*{animation:rise .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.45s + var(--i,0)*55ms)}
+.ready .tile,.ready .tummy,.ready .acts>*{animation:none}
+.ready .tile.new{animation:pop .45s cubic-bezier(.3,1.8,.5,1) both}
+
+@media (max-width:1050px),(max-aspect-ratio:1/1){
+ .tray{grid-template-columns:1fr;justify-items:center;gap:clamp(7px,1.4vh,14px)}
+ .tile{--s:clamp(40px,min(12vw,7vh),60px)}
+}
+@media (max-width:1050px) and (min-aspect-ratio:1/1){
+ .tray{grid-template-columns:auto 1fr;gap:8px 20px}
+ .tray .acts{grid-column:1/-1}
+}
+@media (max-width:620px){
+ .card{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(14px,3vh,26px);border-radius:32px}
+ .cover{height:min(36vh,330px)}
+ .info .by{margin-bottom:14px}
+ .info .acts{justify-content:center;gap:8px}
+}
+@media (max-width:460px){
+ .logo span{display:none}
+ nav a{padding:6px 11px}
+}
+@media (max-height:600px) and (max-width:620px){.cover{height:30vh}.info h2{font-size:25px;margin:4px 0 6px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <header>
+  <a class="logo" href="https://the-bookshelf.cl0ud-9.workers.dev/" aria-label="The Bookshelf, home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#3b308f"/><g transform="translate(8 8)"><path fill="#ffd24a" d="M24 9.5c-4.2-3.3-10.3-4.4-17-3.5a2 2 0 0 0-1.7 2v27.6a2 2 0 0 0 2.3 2c6.2-.8 11.3.2 15.2 3.1a2 2 0 0 0 2.4 0c3.9-2.9 9-3.9 15.2-3.1a2 2 0 0 0 2.3-2V8a2 2 0 0 0-1.7-2c-6.7-.9-12.8.2-17 3.5Zm-2.2 4.2v20.9c-3.6-1.8-7.9-2.6-12.5-2.4V10c4.9-.4 9.3.8 12.5 3.7Zm4.4 0c3.2-2.9 7.6-4.1 12.5-3.7v22.2c-4.6-.2-8.9.6-12.5 2.4V13.7Z"/><path fill="#ff008c" d="M33 4h5v12l-2.5-2-2.5 2z"/></g></svg><span>The Bookshelf</span></a>
+  <nav aria-label="Library">
+   <a href="https://the-bookshelf.cl0ud-9.workers.dev/books">All books</a>
+   <a href="https://the-bookshelf.cl0ud-9.workers.dev/genres">Genres</a>
+  </nav>
+ </header>
+ <main class="stage">
+  <h1 class="sr">404. A bookworm ate this page.</h1>
+  <p class="sr">Move the bookworm with your pointer or the arrow keys, press space to bite, and type letters to feed it. Five letters earns a book recommendation.</p>
+  <div class="sheet" id="sheet"><canvas id="under" aria-hidden="true"></canvas><canvas id="page" aria-hidden="true"></canvas></div>
+ </main>
+ <footer class="tray">
+  <div class="snacks" id="snacks" role="group" aria-label="Letters to feed the bookworm"></div>
+  <div class="tummy">
+   <p><span id="hint">Feed the worm!</span><span id="count">0 of 5</span></p>
+   <div class="meter" id="meter" role="meter" aria-label="How full the bookworm is" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="acts">
+   <a class="btn" href="https://the-bookshelf.cl0ud-9.workers.dev/"><span>Take me home</span><b aria-hidden="true">→</b></a>
+   <button class="patch" id="patch" type="button">patch the page</button>
+  </div>
+ </footer>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="say" id="say" aria-hidden="true"></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<div class="burp" id="burp" role="dialog" aria-modal="true" aria-labelledby="bt">
+ <div class="card">
+  <div class="sticker" aria-hidden="true">BUUURP!</div>
+  <div class="cover"><img id="bimg" alt=""></div>
+  <div class="info">
+   <small>’Scuse me. This one repeats on me:</small>
+   <h2 id="bt"></h2>
+   <p class="by" id="bby"></p>
+   <div class="acts">
+    <a class="btn" id="bgo" href="#"><span>Read this one</span><b aria-hidden="true">→</b></a>
+    <button class="patch" id="again" type="button">another helping</button>
+   </div>
+  </div>
+ </div>
+</div>
+<script src="books.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const SITE="https://the-bookshelf.cl0ud-9.workers.dev/";
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const C={y:"#ffd24a",py:"#faed8f",o:"#f9a220",m:"#ff008c",pk:"#feb6fa",v:"#3b308f",pw:"#9982de",c:"#1ce8ed",pb:"#a4f6f8",g:"#69fe6f",w:"#6b0f37"};
+const sheet=$("sheet"),page=$("page"),under=$("under"),fx=$("fx"),say=$("say");
+const px=page.getContext("2d"),ux=under.getContext("2d"),f=fx.getContext("2d");
+const rand=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0], clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let W,H,DPR,R,SP,rect,holes=[],ready=false;
+const N=10;
+
+/* ---------- the page and the shelf hiding behind it ---------- */
+function size(cv,ctx,w,h){cv.width=w*DPR|0;cv.height=h*DPR|0;ctx.setTransform(DPR,0,0,DPR,0,0)}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function drawUnder(w,h){
+  ux.fillStyle=C.v;ux.fillRect(0,0,w,h);
+  const cols=[C.m,C.c,C.g,C.o,C.pk,C.y,C.pw,C.pb];
+  const rowH=clamp(h/3,90,190);let k=0,seed=7;
+  const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let y=rowH;y<h+rowH;y+=rowH){
+    ux.fillStyle=C.w;ux.fillRect(0,y-12,w,12);
+    let x=4;
+    while(x<w){
+      const bw=18+r()*22,bh=rowH*(.55+r()*.28),lean=r()<.08?.16:0;
+      ux.save();ux.translate(x,y-12);ux.rotate(lean);
+      ux.fillStyle=cols[(k+=1+(r()*3|0))%cols.length];rr(ux,0,-bh,bw,bh,5);ux.fill();
+      ux.fillStyle="rgba(255,255,255,.75)";ux.fillRect(3,-bh+10,bw-6,4);ux.fillRect(3,-bh+18,bw-6,3);ux.fillRect(3,-16,bw-6,4);
+      ux.restore();x+=bw+3+(lean?18:0);
+    }
+  }
+}
+function fit(c,text,max,font){c.font=font.replace("#",100);return Math.min(max,100*(c.__w)/c.measureText(text).width)}
+function drawPage(w,h){
+  px.globalCompositeOperation="source-over";
+  px.letterSpacing="0px";
+  px.fillStyle=C.py;px.fillRect(0,0,w,h);
+  const gap=clamp(h/16,22,38);
+  px.fillStyle="rgba(153,130,222,.34)";for(let y=gap*1.5;y<h;y+=gap)px.fillRect(0,y,w,2);
+  px.fillStyle="rgba(255,0,140,.4)";const mx=clamp(w*.055,18,80);px.fillRect(mx,0,3,h);
+  px.textAlign="center";px.textBaseline="alphabetic";px.lineJoin="round";
+
+  const tall=w/h<1.05;
+  const lines=tall?["A bookworm","ate this page."]:["A bookworm ate this page."];
+  // headline size from the widest line
+  px.font="900 100px Rubik";px.letterSpacing="-4.5px";
+  const widest=Math.max(...lines.map(t=>px.measureText(t).width));
+  let hs=Math.min(100*(w*(tall?.88:.8))/widest,h*(tall?.11:.13),92);
+  const sub="(it was a really good page)";
+  const ss=clamp(hs*.48,17,36);
+  px.letterSpacing="-6px";px.font="900 100px Rubik";
+  const num=px.measureText("404");
+  let ns=Math.min(100*(w*.82)/num.width,(h-hs*lines.length*1.05-ss*1.5-h*.12)/.76,520);
+  const block=ns*.74+ns*.1+hs*lines.length*1.04+ss*1.6;
+  let y=(h-block)/2+ns*.74;
+  // 404, chunky sticker lettering
+  px.font=`900 ${ns}px Rubik`;px.letterSpacing=`${-ns*.05}px`;
+  const cx=w/2-ns*.025, d=ns*.055;
+  px.lineWidth=ns*.085;px.strokeStyle=C.v;
+  for(let i=d;i>=0;i-=2){px.strokeText("404",cx+i,y+i)}
+  px.fillStyle=C.v;px.fillText("404",cx+d,y+d);
+  px.lineWidth=ns*.05;px.strokeStyle="#fff";px.strokeText("404",cx,y);
+  px.fillStyle=C.m;px.fillText("404",cx,y);
+  y+=ns*.1+hs;
+  px.font=`900 ${hs}px Rubik`;px.letterSpacing=`${-hs*.045}px`;px.fillStyle=C.v;
+  lines.forEach((t,i)=>px.fillText(t,w/2,y+i*hs*1.04));
+  y+=(lines.length-1)*hs*1.04+ss*1.55;
+  px.font=`${ss}px Gochi`;px.letterSpacing="0px";px.fillStyle=C.w;px.fillText(sub,w/2,y);
+  // margin note on roomy pages
+  const side=(w-num.width*ns/100)/2;
+  if(side>270){
+    px.save();px.translate(w-side/2,h*.24);px.rotate(.1);px.font="30px Gochi";px.fillStyle=C.v;
+    ["psst... feed it","letters and see","what comes up!"].forEach((t,i)=>px.fillText(t,0,i*33));px.restore();
+    px.save();px.translate(Math.max(side*.6,150),h*.74);px.rotate(-.09);px.font="30px Gochi";px.fillStyle=C.v;
+    ["wanted: one","missing page"].forEach((t,i)=>px.fillText(t,0,i*33));px.restore();
+  }
+  const spare=h-(y+ss);
+  if(tall&&spare>75){
+    px.save();px.translate(w*.54,y+Math.min(spare*.55,110));px.rotate(-.05);px.font=`${ss}px Gochi`;px.fillStyle=C.v;
+    ["psst... feed it five letters","and see what comes up!"].forEach((t,i)=>px.fillText(t,0,i*ss*1.15));px.restore();
+  }
+  for(const o of holes)cut(o);
+}
+function blob(x,y,r,seed,grow){
+  px.beginPath();px.moveTo(x+r*.82+grow,y);px.arc(x,y,r*.82+grow,0,7);
+  for(let i=0;i<9;i++){const a=seed+i*.698,X=x+Math.cos(a)*r*.8,Y=y+Math.sin(a)*r*.8,q=r*(.27+.08*Math.sin(seed*9+i*5))+grow;px.moveTo(X+q,Y);px.arc(X,Y,q,0,7)}
+  px.fill();
+}
+function cut(o){
+  const x=o.u*(rect.width),y=o.v*(rect.height);
+  px.save();
+  px.globalCompositeOperation="source-atop";px.fillStyle=C.w;blob(x,y,o.r,o.s,5);
+  px.fillStyle=C.o;blob(x,y,o.r,o.s,2.5);
+  px.globalCompositeOperation="destination-out";px.fillStyle="#000";blob(x,y,o.r,o.s,0);
+  px.restore();
+}
+
+/* ---------- sizing ---------- */
+function layout(){
+  DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  size(fx,f,W,H);
+  const w=sheet.clientWidth,h=sheet.clientHeight;
+  rect={left:0,top:0,width:w,height:h};measure();
+  size(under,ux,w,h);size(page,px,w,h);
+  drawUnder(w,h);drawPage(w,h);
+  R=clamp(Math.min(W,H)*.042,17,42);SP=R*.82;
+}
+function measure(){const a=$("app").getBoundingClientRect(),s=sheet.parentNode;
+  rect={left:s.offsetLeft+sheet.clientLeft,top:s.offsetTop+sheet.clientTop,width:sheet.clientWidth,height:sheet.clientHeight}}
+const inPage=(x,y,m=0)=>x>rect.left+m&&x<rect.left+rect.width-m&&y>rect.top+m&&y<rect.top+rect.height-m;
+
+/* ---------- the worm ---------- */
+const worm={seg:[],a:0,mouth:0,chomp:0,happy:0,giggle:0,puff:0,burp:0,blink:0,nextBlink:2,speed:0};
+const target={x:0,y:0};
+let lastInput=-9,held=false,time=0,travel=0,snacks=[],crumbs=[],full=0,open=false,idleT=0,sayT=0,lastBite={x:-999,y:-999};
+function spawn(){
+  const x=rect.left-60,y=rect.top+rect.height*(W>700?.8:.17);
+  worm.seg=Array.from({length:N},(_,i)=>({x:x-i*SP,y,bulge:null}));
+  if(RM)worm.seg.forEach((s,i)=>{s.x=rect.left+R*2+(N-i)*SP*.8;s.y=rect.top+rect.height-R*1.6});
+  target.x=RM?worm.seg[0].x:rect.left+rect.width*(W>700?.2:.16);
+  target.y=RM?worm.seg[0].y:rect.top+rect.height*(W>700?.34:.17);
+}
+function speak(t,ms=1800){say.textContent=t;say.classList.add("on");sayT=time+ms/1000}
+function crumbsAt(x,y,n){if(RM)return;for(let i=0;i<n&&crumbs.length<90;i++)crumbs.push({x,y,vx:rand(-190,190),vy:rand(-260,40),r:rand(3,7),a:rand(0,7),c:pick([C.py,C.py,C.m,C.v,"#fff"]),l:rand(.5,1)})}
+function word(t,x,y,c){if(!RM)crumbs.push({x,y,vx:0,vy:-55,t,c,l:.8,a:rand(-.25,.25)})}
+function bite(x,y,big){
+  if(!inPage(x,y))return false;
+  const o={u:(x-rect.left)/rect.width,v:(y-rect.top)/rect.height,r:R*(big||rand(.78,1)),s:rand(0,7)};
+  if(holes.length<260){holes.push(o);cut(o)}
+  lastBite={x,y};worm.chomp=.28;crumbsAt(x,y,7);return true;
+}
+function eat(s){
+  full=Math.min(5,full+1);worm.happy=.9;worm.chomp=.45;
+  worm.seg[0].bulge={ch:s.ch,c:s.c,t:0};
+  word(pick(["NOM!","CRUNCH!","MMM!","YUM!"]),worm.seg[0].x,worm.seg[0].y-R*2,C.m);
+  crumbsAt(s.x,s.y,9);meter();
+  const lines={1:`A tasty ${s.ch}!`,2:"More, please.",3:"Ooh, well seasoned.",4:"Just one more…",5:"Uh oh. Here it comes…"};
+  speak(lines[full]);$("live").textContent=`The bookworm ate the letter ${s.ch}. ${full} of 5.`;
+  if(full===5){worm.burp=1.5;snacks=[]}
+}
+function meter(){
+  [...$("meter").children].forEach((e,i)=>e.classList.toggle("on",i<full));
+  $("meter").setAttribute("aria-valuenow",full);$("count").textContent=full+" of 5";
+  $("hint").textContent=full>=4?"Nearly bursting!":full?"Keep it coming!":"Feed the worm!";
+}
+
+/* ---------- burp up a book ---------- */
+const books=window.BOOKS||[];let bag=[],nextBook;
+function draw(){if(!bag.length)bag=books.slice().sort(()=>Math.random()-.5);const b=bag.pop();if(b)new Image().src=`covers/${b.slug}.webp`;return b}
+nextBook=draw();
+let lastFocus;
+function showBook(){
+  const b=nextBook;if(!b)return;nextBook=draw();
+  $("bimg").src=`covers/${b.slug}.webp`;$("bimg").alt=`Cover of ${b.title}`;
+  $("bt").textContent=b.title;$("bby").textContent="by "+b.author;$("bgo").href=SITE+"book-"+b.slug;
+  lastFocus=document.activeElement;open=true;say.classList.remove("on");
+  const c=$("burp"),card=c.firstElementChild;
+  card.style.transformOrigin=`${clamp(worm.seg[0].x/W*100,0,100)}% ${clamp(worm.seg[0].y/H*100,0,100)}%`;
+  c.classList.add("on");$("app").inert=true;
+  fx.style.zIndex=11;peek();
+  $("live").textContent=`Burp! The bookworm recommends ${b.title} by ${b.author}.`;
+  setTimeout(()=>$("bgo").focus({preventScroll:true}),60);
+}
+function peek(){const c=$("burp").firstElementChild,w=c.offsetWidth,h=c.offsetHeight;
+  target.x=Math.min((W+w)/2-R*1.5,W-R*1.6);target.y=Math.max((H-h)/2+R*.7,R*2.2)}
+function closeBook(){
+  fx.style.zIndex="";idleT=0;lastInput=time-4;
+  if(!open)return;open=false;$("burp").classList.remove("on");$("app").inert=false;
+  full=0;meter();speak("Room for seconds!");
+  if(lastFocus&&lastFocus!==document.body)lastFocus.focus({preventScroll:true});
+}
+$("again").onclick=closeBook;
+$("burp").addEventListener("click",e=>{if(e.target===$("burp"))closeBook()});
+
+/* ---------- letters ---------- */
+const PANTRY="AAEEIIOOUBCDGHKLMNPRSTWY";
+const tileCols=[C.c,C.pk,C.g,"#fff",C.o,C.pw];
+const count=innerWidth<360?5:6;
+function toss(ch,c,from,to){
+  if(!ready||open||worm.burp>0||snacks.length>7)return;
+  const m=R*1.6;
+  const tx=to?to.x:rand(rect.left+m,rect.left+rect.width-m), ty=to?to.y:rand(rect.top+m,rect.top+rect.height*.85);
+  snacks.push({ch,c,x0:from.x,y0:from.y,x1:clamp(tx,rect.left+m,rect.left+rect.width-m),y1:clamp(ty,rect.top+m,rect.top+rect.height-m),x:from.x,y:from.y,t:RM?1:0});
+  worm.chomp=0;
+}
+[..."WORDYS"].slice(0,count).forEach((ch,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="tile";b.style.setProperty("--i",i);
+  const set=l=>{b.textContent=l;b.setAttribute("aria-label","Feed the letter "+l)};set(ch);
+  const col=tileCols[i];
+  const refill=()=>{set(pick([...PANTRY]));b.classList.remove("new");void b.offsetWidth;b.classList.add("new")};
+  const centre=()=>{const r=b.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}};
+  let start,ghost,dragged=false;
+  b.addEventListener("pointerdown",e=>{if(e.button)return;start={x:e.clientX,y:e.clientY};dragged=false;b.setPointerCapture(e.pointerId)});
+  b.addEventListener("pointermove",e=>{
+    if(!start)return;
+    if(!ghost&&Math.hypot(e.clientX-start.x,e.clientY-start.y)>10){ghost=b.cloneNode(true);ghost.className="tile ghost";ghost.style.background=col;document.body.append(ghost);b.style.opacity=.25;dragged=true;speak("Ooh! Over here!")}
+    if(ghost){ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";aim(e.clientX,e.clientY)}
+  });
+  const end=e=>{
+    start=null;if(!ghost)return;ghost.remove();ghost=null;b.style.opacity="";
+    if(e.type==="pointerup"){const p={x:e.clientX,y:e.clientY};toss(b.textContent,col,p,p);refill()}
+  };
+  b.addEventListener("pointerup",end);b.addEventListener("pointercancel",end);
+  b.addEventListener("click",()=>{if(dragged){dragged=false;return}if(!ready||open||worm.burp>0||snacks.length>7)return;toss(b.textContent,col,centre());refill()});
+  $("snacks").append(b);
+});
+[...document.querySelectorAll(".tray .acts>*")].forEach((e,i)=>e.style.setProperty("--i",7+i));
+
+/* ---------- input ---------- */
+function aim(x,y){target.x=x;target.y=y;lastInput=time}
+addEventListener("pointermove",e=>{if(!open&&(e.pointerType==="mouse"||held))aim(e.clientX,e.clientY)},{passive:true});
+sheet.addEventListener("pointerdown",e=>{
+  if(!ready)return;
+  held=true;const x=e.clientX,y=e.clientY;
+  const h=worm.seg.some(s=>Math.hypot(s.x-x,s.y-y)<R*1.1);
+  if(h){worm.giggle=1.1;speak(pick(["Hee hee! That tickles!","Oi! I’m eating here.","Mind the glasses!"]));word("HEE!",x,y-R,C.v);return}
+  aim(x,y);bite(x,y,1.15);
+});
+addEventListener("pointerup",()=>held=false);addEventListener("pointercancel",()=>held=false);
+addEventListener("keydown",e=>{
+  if(!ready||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(open){
+    if(e.key==="Escape")closeBook();
+    else if(e.key==="Tab"){const a=[$("bgo"),$("again")],i=a.indexOf(document.activeElement);e.preventDefault();a[i===0?1:0].focus()}
+    return;
+  }
+  const h=worm.seg[0];
+  const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(dir){e.preventDefault();const s=R*3.4,bx=inPage(target.x,target.y)?target.x:h.x,by=inPage(target.x,target.y)?target.y:h.y;aim(clamp(bx+dir[0]*s,rect.left+R,rect.left+rect.width-R),clamp(by+dir[1]*s,rect.top+R,rect.top+rect.height-R))}
+  else if(e.key===" "&&!/^(A|BUTTON)$/.test(document.activeElement.tagName)){e.preventDefault();bite(h.x+Math.cos(worm.a)*R,h.y+Math.sin(worm.a)*R,1.15);lastInput=time}
+  else if(/^[a-z]$/i.test(e.key)&&!e.repeat){toss(e.key.toUpperCase(),pick(tileCols),{x:W/2,y:H+30})}
+});
+$("patch").onclick=()=>{if(!ready)return;holes=[];drawPage(rect.width,rect.height);speak("Fresh paper! Delicious.")};
+
+/* ---------- simulation ---------- */
+function step(dt){
+  time+=dt;
+  const s=worm.seg,h=s[0];
+  for(const n of snacks){if(n.t<1){n.t=Math.min(1,n.t+dt*2.1);const t=n.t;n.x=n.x0+(n.x1-n.x0)*t;n.y=n.y0+(n.y1-n.y0)*t-Math.sin(t*Math.PI)*H*.14}}
+  let goal=target,hunting=false;
+  if(snacks.length){goal=snacks[0];hunting=true}
+  else if(!open&&time-lastInput>3.5&&time>3.2&&!RM){
+    if(time>idleT){idleT=time+rand(1.6,3.2);target.x=rect.left+rect.width*rand(.08,.92);target.y=rect.top+rect.height*rand(.12,.88)}
+  }
+  const dx=goal.x-h.x,dy=goal.y-h.y,d=Math.hypot(dx,dy);
+  const idle=!open&&!hunting&&time-lastInput>3.5&&time>3.2;
+  let v=0;
+  if(d>R*.45&&worm.burp<=0){
+    const max=open?Math.max(700,W*.8):hunting?Math.max(520,W*.6):idle?R*3.2:Math.max(440,W*.42);
+    v=Math.min(max,d*5+25);
+    const want=Math.atan2(dy,dx);
+    let diff=Math.atan2(Math.sin(want-worm.a),Math.cos(want-worm.a));
+    worm.a+=diff*Math.min(1,dt*(d<R*4?16:8));
+    const a=worm.a+(RM?0:Math.sin(time*9)*.45*clamp((d-R)/(R*4),0,1));
+    const move=Math.min(d,v*dt);
+    h.x+=Math.cos(a)*move;h.y+=Math.sin(a)*move;travel+=move;
+  }
+  worm.speed=v;
+  for(let i=1;i<N;i++){const p=s[i-1],q=s[i],ex=q.x-p.x,ey=q.y-p.y,l=Math.hypot(ex,ey)||1;if(l>SP){q.x=p.x+ex/l*SP;q.y=p.y+ey/l*SP}}
+  // nibbling as it goes
+  const nose={x:h.x+Math.cos(worm.a)*R*.8,y:h.y+Math.sin(worm.a)*R*.8};
+  if(!open&&!hunting&&v>60&&travel>(idle?R*6:R*3.2)&&Math.hypot(nose.x-lastBite.x,nose.y-lastBite.y)>R*2.2){if(time>2.6&&bite(nose.x,nose.y))travel=0}
+  if(hunting&&snacks[0].t>=1&&Math.hypot(snacks[0].x-h.x,snacks[0].y-h.y)<R*1.25){const n=snacks.shift();bite(n.x,n.y,1.1);eat(n)}
+  // swallowed letters travel down the body
+  for(let i=N-1;i>=0;i--){const b=s[i].bulge;if(!b)continue;b.t+=dt;if(b.t>.16){b.t=0;s[i].bulge=null;if(i<N-2)s[i+1].bulge=b}}
+  for(const k of["chomp","happy","giggle"])worm[k]=Math.max(0,worm[k]-dt);
+  if(worm.burp>0){worm.burp-=dt;worm.puff=Math.min(1,worm.puff+dt*1.6);
+    if(worm.burp<=0){worm.burp=0;word("BURP!",h.x,h.y-R*2.4,C.v);crumbsAt(h.x,h.y,30);showBook()}}
+  else worm.puff=Math.max(0,worm.puff-dt*3);
+  if((worm.nextBlink-=dt)<0){worm.blink=.13;worm.nextBlink=rand(1.5,4)}
+  worm.blink=Math.max(0,worm.blink-dt);
+  const openM=worm.chomp>0?Math.abs(Math.sin(worm.chomp*22)):hunting&&d<R*5?1:worm.burp>0?.15:0;
+  worm.mouth+=(openM-worm.mouth)*Math.min(1,dt*22);
+  for(let i=crumbs.length-1;i>=0;i--){const c=crumbs[i];c.l-=dt;if(c.l<=0){crumbs.splice(i,1);continue}if(!c.t)c.vy+=900*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;if(!c.t)c.a+=dt*8}
+  if(sayT&&time>sayT){sayT=0;say.classList.remove("on")}
+}
+
+/* ---------- drawing ---------- */
+const circle=(x,y,r,fill,line,lw)=>{f.beginPath();f.arc(x,y,r,0,7);if(fill){f.fillStyle=fill;f.fill()}if(line){f.strokeStyle=line;f.lineWidth=lw;f.stroke()}};
+function segR(i){return R*(i===0?1.12:i<N-3?.94-(i%2)*.05:.94-(i-(N-4))*.13)}
+function render(){
+  f.clearRect(0,0,W,H);f.lineCap="round";f.lineJoin="round";
+  for(const n of snacks){
+    const s=R*1.35,bob=n.t>=1?Math.sin(time*6+n.x1)*3:0;
+    f.save();f.translate(n.x,n.y+bob);f.rotate(n.t<1?n.t*6.28:Math.sin(time*4)*.12);
+    rr(f,-s/2,-s/2+4,s,s,s*.28);f.fillStyle=C.v;f.fill();rr(f,-s/2,-s/2,s,s,s*.28);f.fillStyle=n.c;f.fill();f.lineWidth=3;f.strokeStyle=C.v;f.stroke();
+    f.fillStyle=C.v;f.font=`900 ${s*.62}px Rubik`;f.textAlign="center";f.textBaseline="middle";f.fillText(n.ch,0,2);f.restore();
+  }
+  const s=worm.seg,h=s[0];
+  const rad=i=>segR(i)*(s[i].bulge?1.22:1)*(i>0&&i<4?1+worm.puff*.12:1);
+  const bob=i=>RM?0:Math.sin(time*(worm.speed>30?11:3)-i*.9)*R*(worm.speed>30?.09:.05);
+  const shake=worm.burp>0&&!RM?Math.sin(time*60)*3*worm.puff:0;
+  // soft shadow
+  f.fillStyle="rgba(59,48,143,.18)";f.beginPath();for(let i=N-1;i>=0;i--){const r=rad(i);f.moveTo(s[i].x+r+6,s[i].y+R*.45);f.arc(s[i].x+6,s[i].y+R*.45,r,0,7)}f.fill();
+  // feet
+  for(let i=1;i<N-1;i++){
+    const p=s[i-1],q=s[i],a=Math.atan2(p.y-q.y,p.x-q.x),sw=Math.sin(time*(worm.speed>30?14:2)+i*1.7)*.35;
+    for(const side of[-1,1]){const an=a+side*(1.57+sw),r=rad(i);circle(q.x+Math.cos(an)*r,q.y+Math.sin(an)*r+bob(i),R*.22,C.o,C.v,3)}
+  }
+  // white sticker rim, then outline, then body
+  for(let i=N-1;i>=0;i--)circle(s[i].x,s[i].y+bob(i),rad(i)+7,"#fff");
+  for(let i=N-1;i>0;i--){
+    const r=rad(i),x=s[i].x+shake,y=s[i].y+bob(i);
+    circle(x,y,r,i%2?"#35d96a":C.g,C.v,3.5);
+    circle(x-r*.3,y-r*.34,r*.2,"rgba(255,255,255,.7)");
+    if(i%2===0)circle(x+r*.22,y+r*.2,r*.17,C.y);
+    const b=s[i].bulge;if(b){circle(x,y,r*.56,b.c,C.v,2.5);f.fillStyle=C.v;f.font=`900 ${r*.72}px Rubik`;f.textAlign="center";f.textBaseline="middle";f.fillText(b.ch,x,y+1)}
+  }
+  face(h.x+shake,h.y+bob(0));
+  // crumbs and comic words
+  for(const c of crumbs){
+    f.save();f.translate(c.x,c.y);f.rotate(c.a);
+    if(c.t){f.globalAlpha=Math.min(1,c.l*3);f.font=`900 ${R*1.05}px Rubik`;f.textAlign="center";f.lineWidth=R*.3;f.strokeStyle="#fff";f.strokeText(c.t,0,0);f.fillStyle=c.c;f.fillText(c.t,0,0)}
+    else{f.fillStyle=c.c;f.fillRect(-c.r,-c.r*.6,c.r*2,c.r*1.2)}
+    f.restore();
+  }
+  if(sayT){
+    const w=say.offsetWidth,hh=say.offsetHeight;
+    let y=h.y-R*2.7-hh;let x=h.x-w/2;
+    if(y<rect.top+4){if(h.x+R*1.8+w<W-8){x=h.x+R*1.8;y=Math.max(rect.top+6,h.y-hh/2)}else y=h.y+R*2}
+    say.style.translate=`${clamp(x,8,W-w-8)}px ${clamp(y,8,H-hh-8)}px`;
+  }
+}
+function face(x,y){
+  const r=segR(0)*(1+worm.puff*.1),h=worm.seg[0];
+  // the face stays upright and leans with the direction of travel
+  const lx=Math.cos(worm.a),ly=Math.sin(worm.a);
+  f.save();f.translate(x,y);f.rotate(clamp(ly*lx*.32,-.3,.3)+(worm.giggle&&!RM?Math.sin(time*30)*.16:0));
+  // antennae
+  for(const k of[-1,1]){const w=RM?0:Math.sin(time*5+k)*r*.09,tx=k*r*.72+w-lx*r*.3,ty=-r*1.62;
+    f.strokeStyle=C.v;f.lineWidth=4;f.beginPath();f.moveTo(k*r*.3,-r*.8);f.quadraticCurveTo(k*r*.35,-r*1.5,tx,ty);f.stroke();circle(tx,ty,r*.19,C.m,C.v,3)}
+  circle(0,0,r,C.g,C.v,3.5);
+  circle(-r*.5,-r*.62,r*.13,"rgba(255,255,255,.75)");
+  const ox=lx*r*.16,oy=ly*r*.1;
+  const cheek=r*(.19+worm.puff*.24);
+  for(const k of[-1,1])circle(ox+k*r*.66,oy+r*.34,cheek,worm.puff>.3?C.m:C.pk,worm.puff>.3?C.v:null,3);
+  // eyes and glasses
+  const er=r*.37,ey=oy-r*.2;
+  const g=snacks[0]||target,dx=g.x-h.x,dy=g.y-h.y,dl=Math.hypot(dx,dy)||1;
+  for(const k of[-1,1]){
+    const ex=ox+k*r*.43;
+    circle(ex,ey,er,"#fff");
+    f.strokeStyle=C.v;f.lineWidth=r*.11;
+    if(worm.happy>0||worm.giggle>0){f.beginPath();f.arc(ex,ey+er*.2,er*.5,3.5,5.95);f.stroke()}
+    else if(worm.burp>0){f.beginPath();f.moveTo(ex+k*er*.45,ey-er*.35);f.lineTo(ex-k*er*.3,ey);f.lineTo(ex+k*er*.45,ey+er*.35);f.stroke()}
+    else if(worm.blink>0){f.beginPath();f.moveTo(ex-er*.55,ey);f.lineTo(ex+er*.55,ey);f.stroke()}
+    else{const px_=ex+dx/dl*er*.36,py_=ey+dy/dl*er*.36;circle(px_,py_,er*.52,C.v);circle(px_-er*.16,py_-er*.18,er*.18,"#fff")}
+    circle(ex,ey,er*1.08,null,C.w,r*.13);
+  }
+  f.strokeStyle=C.w;f.lineWidth=r*.12;f.beginPath();f.moveTo(ox-r*.05,ey-r*.04);f.quadraticCurveTo(ox,ey-r*.14,ox+r*.05,ey-r*.04);f.stroke();
+  // mouth
+  const m=worm.mouth,my=oy+r*.47;
+  if(m>.12){
+    f.beginPath();f.ellipse(ox,my,r*(.22+.12*m),r*.34*m+r*.03,0,0,7);f.fillStyle=C.w;f.fill();f.strokeStyle=C.v;f.lineWidth=3;f.stroke();
+    f.fillStyle="#fff";rr(f,ox-r*.13,my-r*.34*m-r*.02,r*.12,r*.14*m+2,2);f.fill();rr(f,ox+r*.01,my-r*.34*m-r*.02,r*.12,r*.14*m+2,2);f.fill();
+    circle(ox,my+r*.16*m,r*.11*m,C.m);
+  }else if(worm.burp>0){circle(ox,my,r*.11,C.w,C.v,3)}
+  else{f.strokeStyle=C.v;f.lineWidth=r*.1;f.beginPath();f.arc(ox,my-r*.16,r*.27,.45,2.7);f.stroke()}
+  f.restore();
+}
+
+/* ---------- leaving: the worm eats the whole screen ---------- */
+let leaving=null;
+function drawExit(dt){
+  leaving.t+=dt;
+  for(const b of leaving.blobs){
+    const k=clamp((leaving.t-b.d)/.28,0,1);if(!k)continue;
+    const r=b.r*(1-Math.pow(1-k,3));
+    f.fillStyle=C.v;f.beginPath();
+    f.arc(b.x,b.y,r,0,7);
+    for(let i=0;i<9;i++){const a=b.s+i*.698,X=b.x+Math.cos(a)*r*.9,Y=b.y+Math.sin(a)*r*.9;f.moveTo(X+r*.3,Y);f.arc(X,Y,r*.3,0,7)}
+    f.fill();
+  }
+  if(leaving.t>.45){
+    const k=clamp((leaving.t-.45)/.2,0,1);f.save();f.translate(W/2,H/2);f.scale(k,k);f.rotate(-.06);
+    f.fillStyle=C.y;f.textAlign="center";f.textBaseline="middle";f.font=`900 ${Math.min(110,W*.17)}px Rubik`;const fs=Math.min(110,W*.17);f.fillText("CHOMP!",0,Math.min(W,H)*.1+fs*.75);
+    const k2=Math.min(W,H)*.13/R;f.translate(0,-Math.min(W,H)*.12);f.scale(k2,k2);worm.happy=1;worm.mouth=0;worm.puff=0;circle(0,-R*.4,R*2.05,C.pk,"#fff",R*.2);face(0,0);f.restore();
+  }
+}
+function leave(url,from){
+  const cell=Math.max(W,H)/5,blobs=[];
+  for(let y=0;y<H+cell;y+=cell)for(let x=0;x<W+cell;x+=cell)blobs.push({x:x+rand(-20,20),y:y+rand(-20,20),r:cell*.85,s:rand(0,7),d:Math.hypot(x-from.x,y-from.y)/Math.hypot(W,H)*.4});
+  leaving={t:0,blobs};fx.style.zIndex=20;say.classList.remove("on");
+  setTimeout(()=>location.assign(url),800);
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]");
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button||RM)return;
+  e.preventDefault();if(leaving)return;
+  const r=a.getBoundingClientRect();leave(a.href,{x:r.x+r.width/2,y:r.y+r.height/2});
+});
+addEventListener("pageshow",e=>{if(e.persisted){leaving=null;fx.style.zIndex=""}});
+
+/* ---------- go ---------- */
+let last;
+function loop(t){
+  const dt=Math.min(.034,(t-(last??t))/1000);last=t;
+  step(dt);render();if(leaving)drawExit(dt);
+  requestAnimationFrame(loop);
+}
+let rz;
+addEventListener("resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{if(!ready)return;layout();
+  const h=worm.seg[0];aim(clamp(h.x,rect.left+R,rect.left+rect.width-R),clamp(h.y,rect.top+R,rect.top+rect.height-R));
+  worm.seg.forEach(s=>{s.x=clamp(s.x,0,W);s.y=clamp(s.y,0,H)});if(open)peek()})});
+Promise.race([Promise.all(["900 40px Rubik","40px Gochi","700 16px Figtree"].map(x=>document.fonts.load(x))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{
+  layout();spawn();ready=true;requestAnimationFrame(loop);
+  setTimeout(()=>speak("Oh! A visitor. Sorry about the mess.",2600),1400);
+  // the opening bite out of the 404
+  setTimeout(()=>{const x=rect.left+rect.width*(W>700?.2:.16),y=rect.top+rect.height*(W>700?.34:.17);
+    if(holes.length<3){bite(x,y,1.5);bite(x+R*1.3,y-R*.4,1.1);word("CHOMP!",x,y-R*2,C.m)}},RM?0:1650);
+  setTimeout(()=>document.body.classList.add("ready"),1600);
+});
+})();
+</script>
+</body>
+</html>
