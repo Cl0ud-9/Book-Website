@@ -384,6 +384,20 @@
    }
   ]
  },
+ "a-pickle-for-the-knowing-ones": {
+  "free": true,
+  "people": [
+   {
+    "died": 1806,
+    "free": true,
+    "name": "Timothy Dexter",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "a-portrait-of-the-artist-as-a-young-man": {
   "free": true,
   "people": [
@@ -427,6 +441,29 @@
      "cover painting"
     ],
     "why": "not used: the book has its own cover"
+   }
+  ]
+ },
+ "a-selection-from-the-discourses-of-epictetus-with-the-encheiridion": {
+  "free": true,
+  "people": [
+   {
+    "died": 135,
+    "free": true,
+    "name": "Epictetus",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1879,
+    "free": true,
+    "name": "George Long",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -777,6 +814,20 @@
    }
   ]
  },
+ "all-in-the-days-work-an-autobiography": {
+  "free": true,
+  "people": [
+   {
+    "died": 1944,
+    "free": true,
+    "name": "Ida M. Tarbell",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "alls-well-that-ends-well": {
   "free": true,
   "people": [
@@ -963,6 +1014,29 @@
    }
   ]
  },
+ "anabasis": {
+  "free": true,
+  "people": [
+   {
+    "died": -355,
+    "free": true,
+    "name": "Xenophon",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1911,
+    "free": true,
+    "name": "Henry Graham Dakyns",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "analects": {
   "free": true,
   "people": [
@@ -992,6 +1066,20 @@
      "cover painting"
     ],
     "wikidata": "Q208993"
+   }
+  ]
+ },
+ "anarchism-and-other-essays": {
+  "free": true,
+  "people": [
+   {
+    "died": 1940,
+    "free": true,
+    "name": "Emma Goldman",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -1025,6 +1113,34 @@
     "died": 1881,
     "free": true,
     "name": "Lewis Henry Morgan",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "andersens-fairy-tales": {
+  "free": true,
+  "people": [
+   {
+    "died": 1875,
+    "free": true,
+    "name": "H. C. Andersen",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "ann-veronica-a-modern-love-story": {
+  "free": true,
+  "people": [
+   {
+    "died": 1946,
+    "free": true,
+    "name": "H. G. Wells",
     "roles": [
      "author"
     ],
@@ -2148,6 +2264,20 @@
    }
   ]
  },
+ "catriona": {
+  "free": true,
+  "people": [
+   {
+    "died": 1894,
+    "free": true,
+    "name": "Robert Louis Stevenson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "changeling-and-other-stories": {
   "free": true,
   "people": [
@@ -2716,6 +2846,20 @@
      "cover painting"
     ],
     "wikidata": "Q1917139"
+   }
+  ]
+ },
+ "daughters-of-nijo-a-romance-of-japan": {
+  "free": true,
+  "people": [
+   {
+    "died": 1954,
+    "free": true,
+    "name": "Onoto Watanna",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -3794,6 +3938,43 @@
    }
   ]
  },
+ "faust-part-1-translated-into-english-in-the-original-metres": {
+  "free": true,
+  "people": [
+   {
+    "died": 1832,
+    "free": true,
+    "name": "Goethe",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1878,
+    "free": true,
+    "name": "Bayard Taylor",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "fifty-years-in-wall-street": {
+  "free": true,
+  "people": [
+   {
+    "died": 1923,
+    "free": true,
+    "name": "Henry Clews",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "fishing-from-the-earliest-times": {
   "free": true,
   "people": [
@@ -3928,6 +4109,29 @@
     "name": "A. Alfred Thayer Mahan",
     "roles": [
      "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "fundamental-principles-of-the-metaphysic-of-morals": {
+  "free": true,
+  "people": [
+   {
+    "died": 1804,
+    "free": true,
+    "name": "Immanuel Kant",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1913,
+    "free": true,
+    "name": "Thomas Kingsmill Abbott",
+    "roles": [
+     "translator"
     ],
     "why": "Project Gutenberg's catalogue"
    }
@@ -4885,6 +5089,20 @@
    }
   ]
  },
+ "how-we-think": {
+  "free": true,
+  "people": [
+   {
+    "died": 1952,
+    "free": true,
+    "name": "John Dewey",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "human-nature-and-conduct-an-introduction-to-social-psychology": {
   "free": true,
   "people": [
@@ -5051,6 +5269,20 @@
      "cover painting"
     ],
     "wikidata": "Q8019587"
+   }
+  ]
+ },
+ "incidents-in-the-life-of-a-slave-girl-written-by-herself": {
+  "free": true,
+  "people": [
+   {
+    "died": 1897,
+    "free": true,
+    "name": "Harriet A. Jacobs",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -6104,6 +6336,20 @@
    }
   ]
  },
+ "life-on-the-mississippi": {
+  "free": true,
+  "people": [
+   {
+    "died": 1910,
+    "free": true,
+    "name": "Mark Twain",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "lilith": {
   "free": true,
   "people": [
@@ -6486,6 +6732,20 @@
      "notes"
     ],
     "why": "a volunteer, whose work is given to the public domain"
+   }
+  ]
+ },
+ "manon-lescaut": {
+  "free": true,
+  "people": [
+   {
+    "died": 1763,
+    "free": true,
+    "name": "Prévost",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -7258,6 +7518,20 @@
    }
   ]
  },
+ "my-bondage-and-my-freedom": {
+  "free": true,
+  "people": [
+   {
+    "died": 1895,
+    "free": true,
+    "name": "Frederick Douglass",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "my-first-summer-in-the-sierra": {
   "free": true,
   "people": [
@@ -7391,6 +7665,20 @@
    }
   ]
  },
+ "narrative-of-the-captivity-and-restoration-of-mrs-mary-rowlandson": {
+  "free": true,
+  "people": [
+   {
+    "died": 1711,
+    "free": true,
+    "name": "Mary White Rowlandson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "narrative-of-the-life-of-frederick-douglass": {
   "free": true,
   "people": [
@@ -7421,6 +7709,20 @@
      "introduction"
     ],
     "wikidata": "Q530310"
+   }
+  ]
+ },
+ "nature": {
+  "free": true,
+  "people": [
+   {
+    "died": 1882,
+    "free": true,
+    "name": "Ralph Waldo Emerson",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -7739,6 +8041,29 @@
    }
   ]
  },
+ "oedipus-king-of-thebes-translated-into-english-rhyming-verse-with-explanatory-notes": {
+  "free": true,
+  "people": [
+   {
+    "died": -406,
+    "free": true,
+    "name": "Sophocles",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1957,
+    "free": true,
+    "name": "Gilbert Murray",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "oedipus-rex": {
   "free": true,
   "people": [
@@ -7926,6 +8251,20 @@
     "died": 1896,
     "free": true,
     "name": "William Carpenter",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "one-woman-being-the-second-part-of-a-romance-of-sussex": {
+  "free": true,
+  "people": [
+   {
+    "died": 1927,
+    "free": true,
+    "name": "Alfred Ollivant",
     "roles": [
      "author"
     ],
@@ -8165,6 +8504,20 @@
    }
   ]
  },
+ "pascals-pensees": {
+  "free": true,
+  "people": [
+   {
+    "died": 1662,
+    "free": true,
+    "name": "Blaise Pascal",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "personal-memoirs-of-ulysses-s-grant": {
   "free": true,
   "people": [
@@ -8275,6 +8628,29 @@
    }
   ]
  },
+ "phaedo": {
+  "free": true,
+  "people": [
+   {
+    "died": -348,
+    "free": true,
+    "name": "Plato",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1893,
+    "free": true,
+    "name": "Benjamin Jowett",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "phaedra": {
   "free": true,
   "people": [
@@ -8291,6 +8667,29 @@
     "died": 1933,
     "free": true,
     "name": "Robert Bruce Boswell",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "phaedrus": {
+  "free": true,
+  "people": [
+   {
+    "died": -348,
+    "free": true,
+    "name": "Plato",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1893,
+    "free": true,
+    "name": "Benjamin Jowett",
     "roles": [
      "translator"
     ],
@@ -8442,6 +8841,20 @@
      "cover painting"
     ],
     "wikidata": "Q1395469"
+   }
+  ]
+ },
+ "plutarch-lives-of-the-noble-grecians-and-romans": {
+  "free": true,
+  "people": [
+   {
+    "died": 119,
+    "free": true,
+    "name": "Plutarch",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -8893,6 +9306,20 @@
    }
   ]
  },
+ "reminiscences-of-a-stock-operator": {
+  "free": true,
+  "people": [
+   {
+    "died": 1943,
+    "free": true,
+    "name": "Edwin Lefevre",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "representative-men-seven-lectures": {
   "free": true,
   "people": [
@@ -8983,6 +9410,20 @@
      "cover painting"
     ],
     "wikidata": "Q259538"
+   }
+  ]
+ },
+ "rizals-own-story-of-his-life": {
+  "free": true,
+  "people": [
+   {
+    "died": 1896,
+    "free": true,
+    "name": "José Rizal",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -10518,6 +10959,52 @@
    }
   ]
  },
+ "the-anabasis-of-alexander-b": {
+  "free": true,
+  "people": [
+   {
+    "died": 175,
+    "free": true,
+    "name": "Arrian",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1911,
+    "free": true,
+    "name": "E. J. Chinnock",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-analects-of-confucius-from-the-chinese-classics": {
+  "free": true,
+  "people": [
+   {
+    "died": -479,
+    "free": true,
+    "name": "Confucius",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1897,
+    "free": true,
+    "name": "James Legge",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-angel-in-the-house": {
   "free": true,
   "people": [
@@ -10818,6 +11305,20 @@
    }
   ]
  },
+ "the-ballad-of-the-white-horse": {
+  "free": true,
+  "people": [
+   {
+    "died": 1936,
+    "free": true,
+    "name": "G. K. Chesterton",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-beautiful-and-damned": {
   "free": true,
   "people": [
@@ -10997,6 +11498,20 @@
      "cover painting"
     ],
     "wikidata": "Q6794620"
+   }
+  ]
+ },
+ "the-blue-lagoon-a-romance": {
+  "free": true,
+  "people": [
+   {
+    "died": 1951,
+    "free": true,
+    "name": "Stacpoole",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -11776,6 +12291,20 @@
    }
   ]
  },
+ "the-countess-of-pembrokes-arcadia": {
+  "free": true,
+  "people": [
+   {
+    "died": 1586,
+    "free": true,
+    "name": "Philip Sidney",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-country-of-the-blind-and-other-stories": {
   "free": true,
   "people": [
@@ -11855,6 +12384,29 @@
     "name": "Edgar Wallace",
     "roles": [
      "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-critique-of-pure-reason": {
+  "free": true,
+  "people": [
+   {
+    "died": 1804,
+    "free": true,
+    "name": "Immanuel Kant",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1902,
+    "free": true,
+    "name": "J. M. D. Meiklejohn",
+    "roles": [
+     "translator"
     ],
     "why": "Project Gutenberg's catalogue"
    }
@@ -12283,6 +12835,29 @@
    }
   ]
  },
+ "the-enchiridion": {
+  "free": true,
+  "people": [
+   {
+    "died": 135,
+    "free": true,
+    "name": "Epictetus",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1911,
+    "free": true,
+    "name": "Thomas Wentworth Higginson",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-essays": {
   "free": true,
   "people": [
@@ -12468,6 +13043,20 @@
     "died": 1771,
     "free": true,
     "name": "Tobias Smollett",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-extraordinary-adventures-of-arsene-lupin-gentleman-burglar": {
+  "free": true,
+  "people": [
+   {
+    "died": 1941,
+    "free": true,
+    "name": "Maurice Leblanc",
     "roles": [
      "author"
     ],
@@ -12966,6 +13555,20 @@
      "cover painting"
     ],
     "why": "not used: the book has its own cover"
+   }
+  ]
+ },
+ "the-great-god-pan": {
+  "free": true,
+  "people": [
+   {
+    "died": 1947,
+    "free": true,
+    "name": "Arthur Machen",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -13594,6 +14197,20 @@
    }
   ]
  },
+ "the-interesting-narrative-of-the-life-of-olaudah-equiano-or-gustavus-vassa-the-african-written": {
+  "free": true,
+  "people": [
+   {
+    "died": 1797,
+    "free": true,
+    "name": "Olaudah Equiano",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-invisible-man": {
   "free": true,
   "people": [
@@ -14195,6 +14812,20 @@
    }
   ]
  },
+ "the-love-story-of-aliette-brunton": {
+  "free": true,
+  "people": [
+   {
+    "died": 1952,
+    "free": true,
+    "name": "Gilbert Frankau",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-luck-of-roaring-camp-and-other-tales-with-condensed-novels-spanish-and-american-legends-and": {
   "free": true,
   "people": [
@@ -14714,6 +15345,29 @@
    }
   ]
  },
+ "the-metamorphoses-of-ovid-books-i-vii": {
+  "free": true,
+  "people": [
+   {
+    "died": 17,
+    "free": true,
+    "name": "Ovid",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1878,
+    "free": true,
+    "name": "Henry T. Riley",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-mill-on-the-floss": {
   "free": true,
   "people": [
@@ -15066,6 +15720,20 @@
    }
   ]
  },
+ "the-nicomachean-ethics-of-aristotle": {
+  "free": true,
+  "people": [
+   {
+    "died": -322,
+    "free": true,
+    "name": "Aristotle",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-nigger-of-the-narcissus-b-a-tale-of-the-forecastle": {
   "free": true,
   "people": [
@@ -15101,6 +15769,29 @@
      "cover painting"
     ],
     "wikidata": "Q559559"
+   }
+  ]
+ },
+ "the-notebooks-of-leonardo-da-vinci": {
+  "free": true,
+  "people": [
+   {
+    "died": 1519,
+    "free": true,
+    "name": "Leonardo",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1937,
+    "free": true,
+    "name": "Jean Paul Richter",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -15293,6 +15984,20 @@
    }
   ]
  },
+ "the-part-borne-by-the-dutch-in-the-discovery-of-australia-1606-1765": {
+  "free": true,
+  "people": [
+   {
+    "died": 1932,
+    "free": true,
+    "name": "J. E. Heeres",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-pearl": {
   "free": true,
   "people": [
@@ -15400,6 +16105,29 @@
      "cover painting"
     ],
     "wikidata": "Q967073"
+   }
+  ]
+ },
+ "the-philippines-a-century-hence": {
+  "free": true,
+  "people": [
+   {
+    "died": 1896,
+    "free": true,
+    "name": "José Rizal",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1933,
+    "free": true,
+    "name": "Charles E. Derbyshire",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -15611,6 +16339,29 @@
     "name": "Mrs. Hemans",
     "roles": [
      "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-poetics-of-aristotle": {
+  "free": true,
+  "people": [
+   {
+    "died": -322,
+    "free": true,
+    "name": "Aristotle",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1910,
+    "free": true,
+    "name": "S. H. Butcher",
+    "roles": [
+     "translator"
     ],
     "why": "Project Gutenberg's catalogue"
    }
@@ -16015,6 +16766,29 @@
      "cover painting"
     ],
     "wikidata": "Q2017560"
+   }
+  ]
+ },
+ "the-reign-of-greed": {
+  "free": true,
+  "people": [
+   {
+    "died": 1896,
+    "free": true,
+    "name": "José Rizal",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   },
+   {
+    "died": 1933,
+    "free": true,
+    "name": "Charles E. Derbyshire",
+    "roles": [
+     "translator"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -16922,6 +17696,20 @@
     "died": 1918,
     "free": true,
     "name": "Edmund Francis Sellar",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "the-story-of-the-great-fire-in-st-john-n-b-june-20th-1877": {
+  "free": true,
+  "people": [
+   {
+    "died": 1906,
+    "free": true,
+    "name": "George Stewart",
     "roles": [
      "author"
     ],
@@ -17933,6 +18721,20 @@
    }
   ]
  },
+ "the-will-to-believe-and-other-essays-in-popular-philosophy": {
+  "free": true,
+  "people": [
+   {
+    "died": 1910,
+    "free": true,
+    "name": "William James",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "the-willows": {
   "free": true,
   "people": [
@@ -18227,6 +19029,20 @@
      "cover painting"
     ],
     "wikidata": "Q104884"
+   }
+  ]
+ },
+ "the-yellow-crayon": {
+  "free": true,
+  "people": [
+   {
+    "died": 1946,
+    "free": true,
+    "name": "E. Phillips Oppenheim",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
    }
   ]
  },
@@ -19178,6 +19994,20 @@
    }
   ]
  },
+ "unnatural-death": {
+  "free": true,
+  "people": [
+   {
+    "died": 1957,
+    "free": true,
+    "name": "Dorothy L. Sayers",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
  "up-from-slavery": {
   "free": true,
   "people": [
@@ -19219,6 +20049,20 @@
     "died": 1921,
     "free": true,
     "name": "J. John Augustine Zahm",
+    "roles": [
+     "author"
+    ],
+    "why": "Project Gutenberg's catalogue"
+   }
+  ]
+ },
+ "utilitarianism": {
+  "free": true,
+  "people": [
+   {
+    "died": 1873,
+    "free": true,
+    "name": "John Stuart Mill",
     "roles": [
      "author"
     ],
