@@ -16,7 +16,7 @@ Its cover is drawn here (pipeline/covers.py's shapes and the site's own type, in
 Gutenberg's own are plain.
 
 usage: python pipeline/gutenberg_feed.py [N]    adds up to N books (default 10), printing one "added <slug>: <title>" line each.
-       Exit codes: 0 added something, 3 nothing new was found, 4 Gutendex or Gutenberg could not be reached.
+       Exit codes: 0 added something, 3 nothing new was found, 4 Gutenberg could not be reached.
        Run pipeline/library.py --keep next: it turns the entries added here into books.json.
 """
 import hashlib
@@ -24,11 +24,14 @@ import http.client
 import io
 import json
 import re
+import shutil
 import sys
+import tarfile
 import time
 import urllib.error
 import urllib.request
 import zipfile
+from xml.etree import ElementTree
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -42,15 +45,12 @@ from PIL import Image  # noqa: E402
 ROOT = L.ROOT
 FEED = ROOT / "data" / "gutenberg.json"
 SKIPPED = ROOT / "pipeline" / "gutenberg-skipped.json"
-CURSOR = ROOT / "pipeline" / "gutenberg-cursor.json"
-PAGES = L.CACHE / "gutendex"
 AGENT = "TheBookshelf (https://github.com/Cl0ud-9/Book-Website; contact via the repository)"
-LIST = "https://gutendex.com/books/?languages=en&page={page}"
+RECORDS = "https://gutenberg.pglaf.org/cache/epub/feeds/rdf-files.tar.bz2"  # every book's record, on the same mirror
 MIRROR = "https://gutenberg.pglaf.org/cache/epub/{id}/pg{id}.epub"  # the text-only EPUB, on Project Gutenberg's own mirror
 PAUSE = 3.0  # seconds between requests to Gutenberg's mirror
 MAX_FAILURES = 4  # downloads failing in a row before the run gives up for the day
 EPUBS = L.CACHE / "pg"  # the files fetched, so the same book is never fetched twice
-PER_PAGE = 32
 MIN_WORDS = 5000
 GENERIC = {"Poetry", "Short Fiction", "Short Stories", "Essays", "Letters", "Poems", "Plays", "Works", "Selected Poems"}
 
@@ -90,7 +90,7 @@ LATIN = re.compile(r"^[\u0000-ɏ‘’“”–—…•· ]*$")
 
 
 SLUG_WORDS = 100  # most characters of a title that go into a book's address
-BUDGET = 35 * 60  # seconds a run may take: past that it stops and keeps what it has (a slow Gutendex or Gutenberg must not run the job to its limit, losing everything)
+BUDGET = 35 * 60  # seconds a run may take: past that it stops and keeps what it has (a slow Gutenberg must not run the job to its limit, losing everything)
 
 
 def pause():
@@ -104,22 +104,72 @@ def get(url, binary=False, timeout=25):
     return data if binary else data.decode("utf-8")
 
 
-def page_of(number):
-    """Gutendex's list of English books, most downloaded first: 32 to a page; kept, so a page is asked for once"""
-    PAGES.mkdir(parents=True, exist_ok=True)
-    kept = PAGES / f"en-{number:03}.json"
-    if kept.exists():
-        return json.loads(kept.read_text(encoding="utf-8"))["results"]
+NS = {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "dcterms": "http://purl.org/dc/terms/",
+      "pgterms": "http://www.gutenberg.org/2009/pgterms/", "marcrel": "http://id.loc.gov/vocabulary/relators/",
+      "dcam": "http://purl.org/dc/dcam/"}
+
+
+def book_of(number, xml):
+    """What Gutenberg's record of one book says, or None for a record with no book in it"""
+    ebook = ElementTree.fromstring(xml).find("pgterms:ebook", NS)
+    if ebook is None:
+        return None
+
+    def texts(path):
+        return [e.text.strip() for e in ebook.findall(path, NS) if e.text and e.text.strip()]
+
+    def people(path):
+        out = []
+        for agent in ebook.findall(f"{path}/pgterms:agent", NS):
+            died = agent.findtext("pgterms:deathdate", None, NS)
+            out.append({"name": agent.findtext("pgterms:name", "", NS), "death_year": int(died) if died else None})
+        return out
+
+    subjects = [d.findtext("rdf:value", "", NS) for d in ebook.findall("dcterms:subject/rdf:Description", NS)
+                if "LCSH" in str([m.attrib for m in d.findall("dcam:memberOf", NS)])]
+    return {
+        "id": number,
+        "title": re.sub(r"\s*\n\s*", ": ", (ebook.findtext("dcterms:title", "", NS) or "").strip()),
+        "authors": people("dcterms:creator"),
+        "translators": people("marcrel:trl"),
+        "languages": texts("dcterms:language/rdf:Description/rdf:value"),
+        "copyright": False if ebook.findtext("dcterms:rights", "", NS).startswith("Public domain") else None,
+        "media_type": ebook.findtext("dcterms:type/rdf:Description/rdf:value", "", NS),
+        "subjects": subjects,
+        "bookshelves": texts("pgterms:bookshelf/rdf:Description/rdf:value"),
+        "summaries": texts("pgterms:marc520"),
+        "downloads": int(ebook.findtext("pgterms:downloads", "0", NS)),
+    }
+
+
+def catalogue():
+    """Every English book in Gutenberg's catalogue, most downloaded first, from the file of records Gutenberg publishes (one
+    download of about 130 MB, kept, in place of thousands of requests). None when it cannot be had."""
+    L.CACHE.mkdir(parents=True, exist_ok=True)
+    kept = L.CACHE / "rdf-files.tar.bz2"
     for attempt in range(3):
         try:
-            data = get(LIST.format(page=number), timeout=20)
-            results = json.loads(data)["results"]
-            kept.write_text(data, encoding="utf-8")
-            time.sleep(2.5)
-            return results
-        except Exception as error:  # Gutendex stalls on some pages for a while
-            print(f"gutendex page {number}: {str(error)[:60]} (try {attempt + 1})", flush=True)
-            time.sleep(4 * (attempt + 1))
+            if not kept.exists():
+                part = kept.with_suffix(".part")
+                request = urllib.request.Request(RECORDS, headers={"User-Agent": AGENT})
+                with urllib.request.urlopen(request, timeout=60) as r, open(part, "wb") as f:
+                    shutil.copyfileobj(r, f, 1 << 20)
+                    if f.tell() != int(r.headers.get("Content-Length", f.tell())):
+                        raise OSError("the download was cut short")
+                part.replace(kept)
+            books = []
+            with tarfile.open(kept, "r|bz2") as archive:
+                for member in archive:
+                    found = re.search(r"/pg(\d+)\.rdf$", member.name)
+                    if found:
+                        book = book_of(int(found.group(1)), archive.extractfile(member).read())
+                        if book and "en" in book["languages"]:
+                            books.append(book)
+            return sorted(books, key=lambda b: (-b["downloads"], b["id"]))
+        except (OSError, EOFError, http.client.HTTPException, tarfile.TarError, ElementTree.ParseError) as error:
+            print(f"Gutenberg's catalogue: {str(error)[:80]} (try {attempt + 1})", flush=True)
+            kept.unlink(missing_ok=True)
+            time.sleep(20 * (attempt + 1))
     return None
 
 
@@ -147,7 +197,7 @@ def free(book):
     people = [*book["authors"], *book["translators"]]
     if not book["authors"] or any(re.match(r"(various|anonymous|unknown)", a["name"].lower()) for a in book["authors"]):
         return False, "no author named"
-    if re.search(r"\bvol(ume)?s?\.? ?[0-9ivx]|\[vol|complete works|works of |collected (works|poems|plays)|\bseries\b|\bpart [0-9ivx]+ of\b",
+    if re.search(r"\bvol(ume)?s?\.? ?[0-9ivx]|\[vol|complete works|works of |collected (works|poems|plays)|\bseries\b|\bpart [0-9ivx]+ of\b|table of contents|\bvolumes\)",
                  book["title"].lower()):
         return False, "one volume of a set, or a whole set"
     for p in people:
@@ -298,128 +348,115 @@ def main():
     wanted = int(sys.argv[1]) if len(sys.argv) > 1 else 10
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     skipped = json.loads(SKIPPED.read_text(encoding="utf-8")) if SKIPPED.exists() else {}
-    cursor = json.loads(CURSOR.read_text(encoding="utf-8")) if CURSOR.exists() else {"page": 1}
     shelf = json.loads((ROOT / "data" / "books.json").read_text(encoding="utf-8"))
     taken = {b["slug"] for b in shelf} | {e["slug"] for e in feed if e.get("slug")}
     have_ids = {e["id"] for e in feed} | {int(k) for k in skipped}
     have_titles = {pair(b["title"], b["author"]) for b in shelf}
     queue = ROOT / "pipeline" / "queue.json"  # the hand-chosen books still to come from Standard Ebooks: those editions are better
     have_titles |= {pair_of_path(e["path"]) for e in (json.loads(queue.read_text(encoding="utf-8")) if queue.exists() else [])}
-    added, unreachable, scanned, failures, halted = [], 0, 0, 0, False
+    added, unreachable, scanned, failures = [], 0, 0, 0
     started = time.monotonic()
     late = lambda: time.monotonic() - started > BUDGET
     (ROOT / ".assets" / "books").mkdir(parents=True, exist_ok=True)
     (ROOT / ".assets" / "image" / "covers").mkdir(parents=True, exist_ok=True)
 
+    books = catalogue()
+    if books is None:
+        sys.exit(4)
+
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = None
-        number = cursor["page"]
-        while len(added) < wanted and number < 400 and not halted and not late():
-            results = page_of(number)
-            if results is None:
-                unreachable += 1
-                number += 1
-                if unreachable >= 5 and not added:
-                    break
-                continue
-            if not results:
+        for rank, book in enumerate(books, 1):
+            if len(added) >= wanted:
                 break
-            for rank, book in enumerate(results, (number - 1) * PER_PAGE + 1):
-                if len(added) >= wanted:
-                    break
-                if late():
-                    print(f"{BUDGET // 60} minutes are up: the run stops here and keeps the {len(added)} it has", flush=True)
-                    halted = True
-                    break
-                if book["id"] in have_ids:
-                    continue
-                scanned += 1
-                ok, why = free(book)
-                genres = None
-                if ok:
-                    genres, why = genres_of(book)
-                    ok = genres is not None
-                title = short_title(book["title"])
-                author = " and ".join(person(a["name"]) for a in book["authors"]) if book["authors"] else ""
-                if ok and on_the_shelf(title, book["authors"][0]["name"], have_titles):
-                    ok, why = False, "already on the shelf"
-                if ok and not LATIN.match(title + author):
-                    ok, why = False, "letters the site's fonts do not have"
-                if not ok:
-                    skipped[str(book["id"])] = why
-                    have_ids.add(book["id"])
-                    continue
-                # the file: kept once fetched (a book is asked of Gutenberg once), and after a few failures in a row the run stops:
-                # a server that is refusing is not asked again by the next hundred books
-                kept = EPUBS / f"{book['id']}.epub"
-                if kept.exists():
-                    data = kept.read_bytes()
-                else:
-                    try:
-                        data = get(MIRROR.format(id=book["id"]), binary=True, timeout=60)
-                    except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as error:
-                        print(f"#{book['id']} {title}: {error}", flush=True)
-                        unreachable += 1
-                        failures += 1
-                        if failures >= MAX_FAILURES:
-                            print(f"{failures} failures in a row: Project Gutenberg is not answering, so the run stops here", flush=True)
-                            halted = True
-                            break
-                        pause()
-                        continue
-                    failures = 0
-                    EPUBS.mkdir(parents=True, exist_ok=True)
-                    kept.write_bytes(data)
-                    pause()
-                words, problem = read_epub(data)
-                if problem or len(data) > L.MAX_EPUB:
-                    skipped[str(book["id"])] = problem or "too heavy"
-                    have_ids.add(book["id"])
-                    continue
-                name = f"{author} {title}" if title in GENERIC else title
-                # A very long title ("Letters from a Self-Made Merchant to His Son: Being the Letters Written by...") would make a file name
-                # past what the disk allows (255 characters, with "-360.webp" after it): the address uses the first words
-                if len(name) > SLUG_WORDS:
-                    name = name[:SLUG_WORDS].rsplit(" ", 1)[0]
-                slug = L.slug_of(name, taken)
-                if browser is None:
-                    browser = p.chromium.launch(channel="chrome")
-                    cover_page = browser.new_page(viewport={"width": 1080, "height": 1620})
-                im = draw_cover(cover_page, slug, title, author)
-                for w in L.WIDTHS:
-                    im.resize((w, w * 3 // 2), Image.LANCZOS).save(ROOT / ".assets" / "image" / "covers" / f"{slug}-{w}.webp", "WEBP",
-                                                                  quality=82 if w < 720 else 78, method=6)
-                data = prepare_epub(data, im)
-                (ROOT / ".assets" / "books" / f"{slug}.epub").write_bytes(data)
-                abstract, description, automatic = describe(book, title, author)
-                moods = list(dict.fromkeys(m for g in genres for m in MOODS[g]))[:3]
-                if any("humo" in s.lower() for s in [*book["bookshelves"], *book["subjects"]]):
-                    moods = list(dict.fromkeys(["Funny", *moods]))[:3]
-                entry = {
-                    "id": book["id"], "title": title, "author": author, "slug": slug, "rank": rank,
-                    "translator": " and ".join(person(t["name"]) for t in book["translators"]) or None,
-                    "genres": genres, "collections": [], "abstract": abstract,
-                    # said plainly where a machine wrote it
-                    "description": [*description, "This description comes from Project Gutenberg’s catalogue, where an automatic tool wrote it."] if automatic else description,
-                    "words": words, "spine": L.spine_colour(im), "size": len(data), "auto": True,
-                    "moods": moods, "age": age_of(genres), "notes": list(dict.fromkeys(n for g in genres for n in NOTES.get(g, []))),
-                    "people": [{"name": person(a["name"]), "roles": ["author"], "died": a["death_year"]} for a in book["authors"]]
-                              + [{"name": person(t["name"]), "roles": ["translator"], "died": t["death_year"]} for t in book["translators"]],
-                }
-                feed.append(entry)
-                taken.add(slug)
+            if late():
+                print(f"{BUDGET // 60} minutes are up: the run stops here and keeps the {len(added)} it has", flush=True)
+                break
+            if book["id"] in have_ids:
+                continue
+            scanned += 1
+            ok, why = free(book)
+            genres = None
+            if ok:
+                genres, why = genres_of(book)
+                ok = genres is not None
+            title = short_title(book["title"])
+            author = " and ".join(person(a["name"]) for a in book["authors"]) if book["authors"] else ""
+            if ok and on_the_shelf(title, book["authors"][0]["name"], have_titles):
+                ok, why = False, "already on the shelf"
+            if ok and not LATIN.match(title + author):
+                ok, why = False, "letters the site's fonts do not have"
+            if not ok:
+                skipped[str(book["id"])] = why
                 have_ids.add(book["id"])
-                have_titles.add(pair(title, book["authors"][0]["name"]))
-                added.append(entry)
-                print(f"added {slug}: {title} by {author} (Project Gutenberg #{book['id']}, rank {rank})", flush=True)
-            cursor["page"] = max(1, number)
-            number += 1
+                continue
+            # the file: kept once fetched (a book is asked of Gutenberg once), and after a few failures in a row the run stops:
+            # a server that is refusing is not asked again by the next hundred books
+            kept = EPUBS / f"{book['id']}.epub"
+            if kept.exists():
+                data = kept.read_bytes()
+            else:
+                try:
+                    data = get(MIRROR.format(id=book["id"]), binary=True, timeout=60)
+                except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as error:
+                    print(f"#{book['id']} {title}: {error}", flush=True)
+                    unreachable += 1
+                    failures += 1
+                    if failures >= MAX_FAILURES:
+                        print(f"{failures} failures in a row: Project Gutenberg is not answering, so the run stops here", flush=True)
+                        break
+                    pause()
+                    continue
+                failures = 0
+                EPUBS.mkdir(parents=True, exist_ok=True)
+                kept.write_bytes(data)
+                pause()
+            words, problem = read_epub(data)
+            if problem or len(data) > L.MAX_EPUB:
+                skipped[str(book["id"])] = problem or "too heavy"
+                have_ids.add(book["id"])
+                continue
+            name = f"{author} {title}" if title in GENERIC else title
+            # A very long title ("Letters from a Self-Made Merchant to His Son: Being the Letters Written by...") would make a file name
+            # past what the disk allows (255 characters, with "-360.webp" after it): the address uses the first words
+            if len(name) > SLUG_WORDS:
+                name = name[:SLUG_WORDS].rsplit(" ", 1)[0]
+            slug = L.slug_of(name, taken)
+            if browser is None:
+                browser = p.chromium.launch(channel="chrome")
+                cover_page = browser.new_page(viewport={"width": 1080, "height": 1620})
+            im = draw_cover(cover_page, slug, title, author)
+            for w in L.WIDTHS:
+                im.resize((w, w * 3 // 2), Image.LANCZOS).save(ROOT / ".assets" / "image" / "covers" / f"{slug}-{w}.webp", "WEBP",
+                                                              quality=82 if w < 720 else 78, method=6)
+            data = prepare_epub(data, im)
+            (ROOT / ".assets" / "books" / f"{slug}.epub").write_bytes(data)
+            abstract, description, automatic = describe(book, title, author)
+            moods = list(dict.fromkeys(m for g in genres for m in MOODS[g]))[:3]
+            if any("humo" in s.lower() for s in [*book["bookshelves"], *book["subjects"]]):
+                moods = list(dict.fromkeys(["Funny", *moods]))[:3]
+            entry = {
+                "id": book["id"], "title": title, "author": author, "slug": slug, "rank": rank,
+                "translator": " and ".join(person(t["name"]) for t in book["translators"]) or None,
+                "genres": genres, "collections": [], "abstract": abstract,
+                # said plainly where a machine wrote it
+                "description": [*description, "This description comes from Project Gutenberg’s catalogue, where an automatic tool wrote it."] if automatic else description,
+                "words": words, "spine": L.spine_colour(im), "size": len(data), "auto": True,
+                "moods": moods, "age": age_of(genres), "notes": list(dict.fromkeys(n for g in genres for n in NOTES.get(g, []))),
+                "people": [{"name": person(a["name"]), "roles": ["author"], "died": a["death_year"]} for a in book["authors"]]
+                          + [{"name": person(t["name"]), "roles": ["translator"], "died": t["death_year"]} for t in book["translators"]],
+            }
+            feed.append(entry)
+            taken.add(slug)
+            have_ids.add(book["id"])
+            have_titles.add(pair(title, book["authors"][0]["name"]))
+            added.append(entry)
+            print(f"added {slug}: {title} by {author} (Project Gutenberg #{book['id']}, rank {rank})", flush=True)
         if browser:
             browser.close()
     FEED.write_text(json.dumps(feed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     SKIPPED.write_text(json.dumps(dict(sorted(skipped.items(), key=lambda kv: int(kv[0]))), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    CURSOR.write_text(json.dumps(cursor) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(added)} added from Project Gutenberg ({scanned} looked at, {len(skipped)} set aside in all)", flush=True)
     if not added:
         sys.exit(4 if unreachable else 3)

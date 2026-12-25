@@ -12,7 +12,8 @@ def person(name):
     "Marcus Aurelius, Emperor of Rome", whose second part is a title and not a given name, as "Marcus Aurelius" """
     parts = [p.strip() for p in name.split(",")]
     if len(parts) >= 2 and parts[1] and not TITLES.search(parts[1]) and parts[1][0].isupper():
-        given = re.sub(r"\b[A-Z]\.? ?\(([^)]+)\)", r"\1", parts[1])  # "T. (Tobias)" is Tobias
+        given = re.sub(r"^[A-Z]\.? ?\(([^)]+)\)", r"\1", parts[1])  # "T. (Tobias)" is Tobias
+        given = re.sub(r"\s*\([^)]*\)", "", given)  # "Dorothy L. (Dorothy Leigh)" stays Dorothy L.
         return f"{given} {parts[0]}".strip()
     return parts[0].strip()
 

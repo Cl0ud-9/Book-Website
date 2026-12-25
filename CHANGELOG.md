@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and the versi
 
 ### Fixed
 
+- The daily run added nothing when the book list it read (Gutendex) stopped answering: it now reads Project
+  Gutenberg's own catalogue.
+- The daily run failed when a new "Funny" book was close to three hours long: the check used another reading pace than
+  the site.
+- Author names with their full form in brackets are no longer doubled, and a table of contents is no longer added as
+  a book.
 - Deleting an account no longer leaves a half-deleted one behind: the sign-in is checked first, and the login goes last.
 - An account no longer stops keeping its reading after 50 devices or browsers: the oldest are added into one total.
 - Names such as Shital, Nazir, Nazia and Faggiano are no longer refused: the list of words not allowed matches whole words only.

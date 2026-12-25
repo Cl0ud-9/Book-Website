@@ -85,7 +85,7 @@ jobs:
           code=${PIPESTATUS[0]}
           set -e
           echo "failed=0" >> "$GITHUB_OUTPUT"
-          if [ "$code" = 3 ] || [ "$code" = 4 ]; then
+          if [ "$code" = 3 ]; then
             echo "nothing from Project Gutenberg today (code $code)"
           elif [ "$code" != 0 ]; then
             echo "::error::pipeline/gutenberg_feed.py failed (exit $code); the rest of the run carries on without it"

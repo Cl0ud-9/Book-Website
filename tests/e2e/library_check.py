@@ -20,7 +20,9 @@ moods = json.load(open(ROOT / "data" / "moods.json", encoding="utf-8"))
 moods.update({b["slug"]: b["moods"] for b in L if b.get("moods")})  # (the books added automatically carry their own)
 n_non = sum(1 for b in L if b["genres"][0] in NONFIC)
 n_india = sum(1 for b in L if "india" in b.get("collections", []))
-n_funny_short = sum(1 for b in L if "Funny" in moods[b["slug"]] and round(b["words"] / 275) < 180)
+# reading time as the site works it out (READING_PACE in src/lib/library.ts, rounded as JavaScript rounds)
+minutes = lambda b: int(b["words"] / (238 if b["genres"][0] in NONFIC else 260) + 0.5)
+n_funny_short = sum(1 for b in L if "Funny" in moods[b["slug"]] and minutes(b) < 180)
 
 
 bad = 0
