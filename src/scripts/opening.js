@@ -21,9 +21,9 @@ export function opening(header) {
   const gsap = window.gsap;
   const stage = make("div", "opening", document.body);
   stage.setAttribute("aria-hidden", "true");
-  const logo = header.querySelector(".header__logo").cloneNode(true);
-  logo.className = "header__logo opening__logo";
-  logo.removeAttribute("href");
+  // a copy of the header's logo, not as a link: one with no address counts against the page with search engines
+  const logo = make("div", "header__logo opening__logo");
+  logo.append(...header.querySelector(".header__logo").cloneNode(true).childNodes);
   const word = logo.querySelector(".header__logo-text");
   word.replaceChildren(...[..."Bookshelf"].map((letter) => Object.assign(document.createElement("span"), { textContent: letter })));
   stage.append(logo);

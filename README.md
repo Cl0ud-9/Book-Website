@@ -283,8 +283,7 @@ Lighthouse in its phone mode on seven pages (three runs each, budgets in [`.ligh
 publishes `dist/` to Cloudflare Workers as static files ([`wrangler.jsonc`](wrangler.jsonc); no Worker code runs). A
 broken link, or a page that falls below its speed or accessibility budget, stops the deploy. It also runs on the first
 of every month. `public/_headers` sets how long browsers keep each kind of file. Pages have clean addresses (`/books`
-serves `books.html`), and an old link ending in `.html` is sent on to the clean one. The old GitHub Pages address sends
-its visitors here ([`.github/workflows/old-site.yml`](.github/workflows/old-site.yml)).
+serves `books.html`), and an old link ending in `.html` is sent on to the clean one.
 
 **Setting up Cloudflare (free).** A deploy by hand, from your own computer, needs only `npx wrangler@4.152.0 login`
 once, then `npm run build` and `npx wrangler@4.152.0 deploy`. For the workflow:
