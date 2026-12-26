@@ -27,7 +27,6 @@ QUEUE = ROOT / "pipeline" / "queue.json"
 SKIPPED = ROOT / "pipeline" / "queue-skipped.json"
 MARK = '    # pipeline/grow.py adds the next books from pipeline/queue.json above this line\n'
 GENERIC = {"Short Fiction", "Poetry", "Short Science Fiction", "Short Works", "Dialogues", "Essays"}
-LOW = 10  # with fewer than this many books left, the workflow opens an issue asking for a refill
 
 
 def read_keep_newlines(path):
@@ -115,8 +114,6 @@ def main():
     if skipped:
         SKIPPED.write_text(json.dumps(skipped, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(added)} added, {len(queue)} waiting in the queue", flush=True)
-    if len(queue) < LOW:
-        print(f"QUEUE LOW: {len(queue)} left", flush=True)
     if not added:
         sys.exit(4 if capped else 3)
 

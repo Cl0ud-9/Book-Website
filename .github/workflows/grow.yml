@@ -6,8 +6,8 @@ name: Grow
 #     and ages worked out from Gutenberg's own details (see its notes).
 # Each book is checked to be free in India (pipeline/rights.py's rule) before it is added. Then the library data is rebuilt,
 # the site is built and checked, the books and covers go onto the library-assets release, the change is committed to main,
-# and the site is published. When the hand-chosen queue runs low, an issue asks for a refill. On a day with nothing new, or when
-# a source cannot be reached, the run ends quietly and the next one carries on.
+# and the site is published. On a day with nothing new, or when a source cannot be reached, the run ends
+# quietly and the next one carries on.
 #
 # How many each day: the repository variables GROW_BOOKS (hand-chosen, 10 if not set) and GROW_GUTENBERG (50 if not set), under
 # Settings, Secrets and variables, Actions, Variables. Or by hand, from the Actions page, for one run.
@@ -28,7 +28,6 @@ on:
     - cron: "30 3 * * *" # 9:00 in India, every morning (GitHub often starts it a few hours later)
 permissions:
   contents: write
-  issues: write
 concurrency:
   group: grow
   cancel-in-progress: false
@@ -154,23 +153,6 @@ jobs:
           name: grow-test-results
           path: test-results
           if-no-files-found: ignore
-      - name: Ask for a refill when the queue runs low
-        if: always() && hashFiles('grow.log') != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if grep -q '^QUEUE LOW' grow.log; then
-            open=$(gh issue list --state open --search "The book queue is low in:title" --json number --jq 'length')
-            if [ "$open" = 0 ]; then
-              {
-                grep 'waiting in the queue' grow.log | tail -1
-                echo
-                echo "Refill pipeline/queue.json: the next of Standard Ebooks' most read books, each with genres, moods, a suggested age and notes, in the queue's format."
-                echo "Books set aside, with the reason, are in pipeline/queue-skipped.json."
-              } > issue.md
-              gh issue create --title "The book queue is low" --body-file issue.md
-            fi
-          fi
       - name: Say so, if a source failed
         if: steps.grow.outputs.failed == '1' || steps.gutenberg.outputs.failed == '1'
         run: |
