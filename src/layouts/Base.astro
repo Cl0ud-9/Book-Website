@@ -49,7 +49,9 @@ const cover = name === "home"
   ? "if(!r.classList.contains('is-loading')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){var o;"
     + "try{o=sessionStorage.getItem('bookshelf:opened')}catch(e){}"
     + "if(o!=='1'){r.classList.add('is-loading');"
-    + "setTimeout(function(){if(!window.bookshelfReady)r.classList.remove('is-loading')},4000)}}"
+    // the richer first opening (opening.js) is for someone who has never had it; without storage, nobody gets it
+    + "var w=1;try{w=localStorage.getItem('bookshelf:welcomed')}catch(e){}if(!w)r.classList.add('is-welcome');"
+    + "setTimeout(function(){if(!window.bookshelfReady)r.classList.remove('is-loading','is-welcome')},4000)}}"
   : "";
 const accounts = ACCOUNTS
   ? `window.bookshelfAccounts=${JSON.stringify(ACCOUNTS)};`

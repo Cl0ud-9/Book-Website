@@ -2423,3 +2423,40 @@ html[data-kids="13"] main[data-age="16"] > .for-older {
 body:has(main[data-no-header]) > :is(.header, .menu, .skip-link) { display: none; }
 .lost-plain { display: grid; justify-items: center; align-content: center; gap: 1em; min-height: 100svh; padding: 24px; text-align: center; }
 .lost-plain[hidden] { display: none; }
+
+/* The first opening (src/scripts/opening.js): it plays over the squiggle while that still covers the screen */
+.opening { position: fixed; inset: 0; z-index: 210; overflow: hidden; }
+.opening .opening__logo { position: absolute; z-index: 2; color: var(--white); width: max-content; pointer-events: none; transition: none; }
+.opening__logo .header__logo-text { display: flex; }
+.opening__logo .header__logo-sub { display: block; }
+.opening__book { position: absolute; z-index: 1; font-family: var(--font-heading); font-weight: 900; line-height: 1; letter-spacing: -.035em; }
+.opening__book i { position: absolute; inset: 0; border-radius: .08em .08em .03em .03em; box-shadow: inset .04em 0 0 rgba(255, 255, 255, .35), inset -.04em 0 0 rgba(0, 0, 0, .22); }
+.opening__book i::before, .opening__book i::after { content: ""; position: absolute; left: 0; right: 0; height: .045em; background: rgba(255, 255, 255, .65); }
+.opening__book i::before { top: 7%; }
+.opening__book i::after { bottom: 7%; }
+.opening__book b { position: absolute; left: 0; right: 0; height: 1em; margin-top: -.5em; text-align: center; font-weight: inherit; }
+/* the shelf: a plank with a scalloped paper edging and two curled brackets, and who lives on it */
+.opening__shelf { position: absolute; }
+.opening__plank { position: absolute; inset: 0; border-radius: 99px; background: var(--wine); box-shadow: inset 0 .04em 0 rgba(255, 255, 255, .25); }
+.opening__plank::after { content: ""; position: absolute; left: .12em; right: .12em; top: 100%; height: .13em; background: radial-gradient(circle at 50% 0, var(--yellow) .115em, transparent .123em) 50% 0 / .25em 100% repeat-x; }
+.opening__plank::before { content: ""; position: absolute; left: 14%; right: 14%; top: 100%; height: .5em; background: radial-gradient(circle at 100% 0, transparent .2em, var(--periwinkle) .21em .29em, transparent .3em) left / .5em .5em no-repeat, radial-gradient(circle at 0 0, transparent .2em, var(--periwinkle) .21em .29em, transparent .3em) right / .5em .5em no-repeat; }
+.opening__end { position: absolute; z-index: 1; background: var(--periwinkle); box-shadow: inset .03em 0 0 rgba(255, 255, 255, .35), inset 0 -.06em 0 rgba(0, 0, 0, .18); }
+.opening__end.is-l { border-radius: 99px 4px 4px 4px; }
+.opening__end.is-r { border-radius: 4px 99px 4px 4px; }
+.opening__lights { position: absolute; }
+.opening__lights svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 1.5px; }
+/* a bulb in its socket, glowing its own colour */
+.opening__lights i { position: absolute; width: .11em; height: .14em; margin: .02em 0 0 -.055em; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; background: currentColor; box-shadow: 0 0 calc(.16em * var(--lit, 1)) calc(.035em * var(--lit, 1)) currentColor, 0 0 calc(.6em * var(--lit, 1)) calc(.12em * var(--lit, 1)) color-mix(in srgb, currentColor 35%, transparent); opacity: calc(.35 + .65 * var(--lit, 1)); }
+.opening__lights i::before { content: ""; position: absolute; left: 28%; right: 28%; bottom: 88%; height: .035em; background: var(--white); opacity: .6; }
+/* the bookmark, as the logo's book wears it */
+.opening__tome > .opening__ribbon { inset: -4% 17% auto auto; z-index: 9; width: 8%; height: 27%; background: var(--yellow); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); translate: 0 0 3px; }
+/* the big book: its spine is its left edge, and it opens about it */
+.opening__tome { position: absolute; perspective: 900px; transform-style: preserve-3d; transform-origin: 0 50%; }
+.opening__tome > i { position: absolute; inset: 0; transform-origin: 0 50%; }
+.opening__board { border-radius: 4px 12px 12px 4px; background: var(--magenta); box-shadow: 0 18px 30px rgba(0, 0, 0, .3); }
+.opening__tome > .opening__sheet { inset: 5% 7% 5% 0; border-radius: 2px 8px 8px 2px; background: repeating-linear-gradient(transparent 0 10%, rgba(59, 48, 143, .18) 10% 11.5%) 50% 50% / 68% 74% no-repeat var(--white); box-shadow: inset 6px 0 10px rgba(59, 48, 143, .16); backface-visibility: visible; }
+.opening__tome > .is--still { z-index: 1; }
+.opening__tome > .opening__cover { z-index: 8; transform-style: preserve-3d; }
+.opening__cover span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 4px 12px 12px 4px; background: var(--magenta); color: var(--white); backface-visibility: hidden; }
+.opening__cover span + span { transform: rotateY(180deg); background: var(--pale-pink); border-radius: 12px 4px 4px 12px; }
+.opening__cover svg { width: 56%; height: auto; }

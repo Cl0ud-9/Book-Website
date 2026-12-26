@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and the versi
 
 ## [Unreleased]
 
+### Added
+
+- A first opening: on a first visit, little books spring from a big one and turn into the Bookshelf logo, which flies to
+  its place in the header. A tap or a key skips it.
+
 ### Changed
 
 - Every Project Gutenberg book without old artwork has a cover of its own, with drawings for what the book is about,

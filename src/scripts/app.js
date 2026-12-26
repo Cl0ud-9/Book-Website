@@ -1,6 +1,8 @@
 /* The Bookshelf: page transitions, smooth scrolling and every animation on the site.
    Built on GSAP (with ScrollTrigger, SplitText, CustomEase, Inertia and DrawSVG), Lenis, Barba and Smooothy.
    Each page's effects are created inside a gsap.context, so leaving a page reverts all of them in one call. */
+import { opening } from "./opening.js";
+
 (() => {
   "use strict";
 
@@ -312,7 +314,16 @@
       showPage();
       return reducedMotion() ? Promise.resolve() : firstLoadReady(container);
     }
-    gsap.set(header, { yPercent: -100 });
+    // On a visitor's first ever opening (the boot script again decides), little books make the logo first, while the
+    // squiggle still covers the screen
+    const books = root.classList.contains("is-welcome");
+    const logo = header.querySelector(".header__logo");
+    if (books) {
+      try { localStorage.setItem("bookshelf:welcomed", "1"); } catch { /* no storage */ }
+      logo.style.visibility = "hidden";
+    }
+    root.classList.remove("is-welcome");
+    gsap.set(header, { yPercent: books ? 0 : -100 });
     const play = pageIntro(container);
     root.classList.add("is-ready");
     root.classList.remove("is-loading");
@@ -320,20 +331,35 @@
     if (carried) {
       hideLogo(tl, 0, 0.1);
       uncover(tl, 0, 0.1);
+    } else if (books) {
+      uncover(tl, 0, 0.1);
     } else {
       uncover(tl, 0, 0.65);
       showLogo(tl, 0);
       hideLogo(tl, 0);
     }
-    tl.call(() => showPage(), null, 1.3);
+    tl.call(() => showPage(), null, books ? 0.85 : 1.3);
     // The text and the header carry on by themselves: Barba treats the transition as finished when this promise
     // resolves, and while one is running it answers the back button with a full page reload
     const intro = gsap.timeline({ paused: true });
-    intro.to(header, { yPercent: 0, duration: 0.5, ease: "energy" }, 1.6);
-    play(intro, 1.1);
+    if (books) intro.from(header.querySelectorAll(":scope > :not(.header__logo)"), { yPercent: -250, duration: 0.5, ease: "energy" }, 1.1);
+    else intro.to(header, { yPercent: 0, duration: 0.5, ease: "energy" }, 1.6);
+    play(intro, books ? 0.6 : 1.1);
     // The heavy first-load work (fonts, measuring every scroll trigger, decoding the hero's covers) is done while the
     // squiggle still covers a still screen: done during the animation, it made the opening stutter
-    return firstLoadReady(container).then(() => {
+    // (the books start once that is done, and once the logo's type is in)
+    return firstLoadReady(container).then(async () => {
+      if (books) {
+        try {
+          const made = opening(header);
+          await made.done;
+          made.land(tl, 0.1);
+        } catch (error) { // the page matters more than its welcome
+          console.error(error);
+          document.querySelector(".opening")?.remove();
+          logo.style.visibility = "";
+        }
+      }
       tl.play();
       intro.play();
       return tl.then();
