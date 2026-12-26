@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and the versi
 
 ### Fixed
 
+- The reader: held or rapid arrow keys no longer skip pages, the place is kept through resizing and rotating, pages are
+  no longer cut off on an upright tablet, a swipe no longer leaves the book, and an unknown book address says so.
+- The footer's last line is no longer hidden behind the large wordmark on the Genres page.
+- Covers of books further down All books are fetched before they reach the screen.
+- Words searched for on All books are still there after Back.
+- Some Project Gutenberg books showed a catalogue mark in their title ("Ancient Society : $b").
 - The daily run added nothing when the book list it read (Gutendex) stopped answering: it now reads Project
   Gutenberg's own catalogue.
 - The daily run failed when a new "Funny" book was close to three hours long: the check used another reading pace than
@@ -24,6 +30,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and the versi
 
 ### Changed
 
+- The "page not found" page is now one of four to play with (a collapsed shelf, a bookworm, a blind date with a book
+  and a pop-up book), never the same one twice running. Each opens a book its own way.
+- Books from Project Gutenberg have new covers: a design for the genre or, where the artist is long out of copyright,
+  the book's own old artwork.
 - The database rules keep a username to the account that names it, and check colours, marks and reading time on reader pages.
 - Accounts are for readers aged 18 and over (a parent or guardian can make one for a younger reader): said when signing up and on
   the privacy page, which also no longer promises a clean-up of old accounts that nothing carries out.

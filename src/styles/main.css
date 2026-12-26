@@ -1388,11 +1388,6 @@ html.is-signed-in [data-when="out"], html:not(.is-signed-in) [data-when="in"] { 
   .search__field { font-size: 1.1em; }
 }
 
-/* ---------- 404 ---------- */
-
-.not-found .hero-xs { min-height: 100svh; align-content: center; border-radius: 0 0 var(--radius) var(--radius); }
-.not-found__code { font-family: var(--font-heading); font-weight: 900; font-size: 18em; letter-spacing: -.03em; line-height: .8; color: var(--orange); }
-
 /* ---------- Your reading (reading.html, src/scripts/your-reading.js) ---------- */
 
 .mine { display: grid; gap: 1em; max-width: 72em; margin: 0 auto; padding: 4em 2.5em 7em; }
@@ -1801,7 +1796,7 @@ body:has(.reader) .header { display: none; }
 .reader {
   --r-bg: #fffdf6; --r-fg: #1d1b16; --r-soft: #efe7d6; --r-line: rgba(0, 0, 0, .12);
   --r-desk: #ebe3d0; --r-edge: #e9e2d0; --r-edge-2: #d9d0bb;
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); overflow: hidden;
   background: var(--r-desk); color: var(--r-fg); transition: background-color .4s, color .4s;
 }
 /* Pinned to the whole screen: sized to 100svh it stopped short when a phone hid its address bar, and the page's white
@@ -1982,7 +1977,8 @@ body:has(.reader) .header { display: none; }
   border-radius: 10em; background: var(--r-fg); color: var(--r-bg); font-weight: 600; white-space: nowrap;
   box-shadow: 0 .75em 1.5em -.75em rgba(0, 0, 0, .5); transition: scale .15s var(--ease-click);
 }
-.reader__return span { overflow: hidden; text-overflow: ellipsis; }
+/* (a Gutenberg book can name a chapter with a whole paragraph: the label is cut short, not the page made wider) */
+.reader__return span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .reader__return .icon { width: 1.1em; height: 1.1em; flex: none; }
 .reader__return:active { scale: .96; }
 .reader__return[hidden] { display: none; }
@@ -2020,6 +2016,9 @@ body:has(.reader) .header { display: none; }
 .reader__choice:is(.is--paper, .is--sepia, .is--night) { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
 .reader__choice:is(.is--paper, .is--sepia, .is--night)[aria-pressed="true"] { box-shadow: 0 0 0 .14em var(--r-bg), 0 0 0 .28em var(--r-fg); }
 .reader.is--missing .reader__stage > :not(.reader__message), .reader.is--missing .reader__foot, .reader.is--missing .reader__tools { visibility: hidden; }
+
+/* (and on the desk around the page: see reader-content.css) */
+.reader:not(.is--scrolled) .reader__stage { touch-action: pan-y pinch-zoom; }
 
 /* Highlights and notes (src/scripts/reader-notes.js) */
 .reader__select {
@@ -2202,6 +2201,14 @@ body:has(.reader) .header { display: none; }
 .reader:is(.is--scrolled, .is--phone-pages) .reader__foot { bottom: 0; border-top: 1px solid var(--r-line); }
 .reader.is--immersive .reader__bar { translate: 0 -105%; }
 .reader.is--immersive .reader__foot { translate: 0 105%; }
+
+/* A tablet held upright has no room for each tool's name beside its icon (the bar made the whole reader wider than the
+   screen, and the pages were cut off): the name goes under it */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .reader__tools { gap: .35em; }
+  .reader__tool { flex-direction: column; justify-content: center; gap: .15em; height: 3.25em; min-width: 4.5em; padding: 0 .5em; border-radius: .9em; }
+  .reader__tool-label { font-size: .72em; font-weight: 700; line-height: 1; }
+}
 
 @media (max-width: 767px) {
   .reader__bar { gap: .5em; padding: .6em .75em; }
@@ -2410,3 +2417,9 @@ html[data-kids="13"] main[data-age="16"] > .for-older {
 /* cards are added below what is on screen: the browser must not move the page to keep the end marker where it was (that pinned the
    page to the bottom, and built the whole shelf) */
 .catalogue, .catalogue__grid, .catalogue__more { overflow-anchor: none; }
+
+/* A page that stands alone (Base.astro withHeader={false}): no header or menu while it is the page showing. They stay in
+   the document, so they are back as soon as the next page's container replaces it */
+body:has(main[data-no-header]) > :is(.header, .menu, .skip-link) { display: none; }
+.lost-plain { display: grid; justify-items: center; align-content: center; gap: 1em; min-height: 100svh; padding: 24px; text-align: center; }
+.lost-plain[hidden] { display: none; }

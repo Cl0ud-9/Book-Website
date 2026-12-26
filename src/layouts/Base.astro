@@ -24,9 +24,13 @@ interface Props {
   /** a book's page: its link preview shows the book */
   book?: string;
   withFooter?: boolean;
+  /** false on a page that stands alone (page not found): the header and menu are put away while it shows */
+  withHeader?: boolean;
+  /** the page is served at whatever address was asked for (404.html), so its links are read from the site's root */
+  rooted?: boolean;
   index?: boolean;
 }
-const { name, path, title, description, theme = "yellow", book, withFooter = true, index = true, age } = Astro.props;
+const { name, path, title, description, theme = "yellow", book, withFooter = true, withHeader = true, rooted = false, index = true, age } = Astro.props;
 // Link previews: a 1200 x 630 JPEG (made by pipeline/social.py), the size and format every app shows. A book added automatically
 // has none of its own (that is one more file for each of thousands of books): its cover stands in
 const coverPreview = Boolean(book && BOOK[book].auto);
@@ -58,6 +62,7 @@ const boot = `${accounts}(function(d){var r=d.documentElement;r.classList.add('j
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+{rooted && <base href="/">}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
@@ -89,7 +94,7 @@ const boot = `${accounts}(function(d){var r=d.documentElement;r.classList.add('j
 <Fragment set:html={SPRITE} />
 <Transition />
 <Header />
-<main id="main" class="page" data-barba="container" data-barba-namespace={name} data-page-theme={theme} data-age={age}>
+<main id="main" class="page" data-barba="container" data-barba-namespace={name} data-page-theme={theme} data-age={age} data-no-header={withHeader ? undefined : ""}>
 <slot />
 {withFooter && <Footer />}
 </main>

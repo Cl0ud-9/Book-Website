@@ -82,17 +82,22 @@ import readerContentCss from "../styles/reader-content.css?url";
     const slug = params.get("book");
     const info = library[slug];
     const message = $("[data-reader-message]");
-    if (!info) {
-      root.classList.add("is--missing");
-      message.textContent = "That book isn’t on the shelf.";
-      return () => {};
-    }
-    if (window.BookshelfKids?.allows(info.age) === false) {
+    // No book to open: say so where the title and the pages would be, with the way to one
+    const away = (heading, why) => {
       root.classList.add("is--missing");
       root.classList.remove("is--opening", "is--early");
-      message.textContent = "This one’s for older readers. Kids mode is on, so it’s put away for now.";
+      $("[data-reader-title]").textContent = heading;
+      document.title = `${heading} | The Bookshelf`;
+      const link = document.createElement("a");
+      link.href = "books";
+      link.textContent = "See all books";
+      const words = document.createElement("span");
+      words.append(`${why} `, link, ".");
+      message.replaceChildren(words);
       return () => {};
-    }
+    };
+    if (!info) return away("Not on the shelf", "That book isn’t on the shelf.");
+    if (window.BookshelfKids?.allows(info.age) === false) return away("For older readers", "This one’s for older readers. Kids mode is on, so it’s put away for now.");
 
     const view = $("[data-reader-view]");
     const pages = $("[data-reader-book]");
@@ -288,7 +293,8 @@ import readerContentCss from "../styles/reader-content.css?url";
       await Promise.race([frame.contentDocument?.fonts?.ready, new Promise((resolve) => setTimeout(resolve, 1200))]);
       // epub.js misses some of that growing (its frame stayed narrower than its words, and the last pages could not
       // be reached until a turn woke it), so the chapter is measured again until it holds still
-      const measure = () => rendition?.manager?.views?.all?.().forEach((v) => v.expand?.());
+      // (a chapter the book has since left has no contents to measure)
+      const measure = () => rendition?.manager?.views?.all?.().forEach((v) => v.contents && v.expand?.());
       measure();
       let width = frame.offsetWidth;
       let still = 0;
@@ -385,10 +391,18 @@ import readerContentCss from "../styles/reader-content.css?url";
         return result;
       });
     };
-    // where you are, held while the page you are on reflows (the type changed)
+    // Where you are, held while the book is laid out again (the type changed, the window resized, a phone turned). The
+    // page that shows it then starts a little before it, so taking each new page's start as the place went back a little
+    // every time, pages after a few turns of a phone. The same spot is kept until you turn, scroll or jump.
+    let anchor = null; // { at, moves, scrolled }
+    const stayAt = () => {
+      if (!anchor || anchor.moves !== moves || anchor.scrolled !== scrolledAt) anchor = { at: current?.start?.cfi, moves, scrolled: scrolledAt };
+      return anchor.at;
+    };
     const holdPlace = async () => {
-      const at = current?.start?.cfi;
-      if (!at || layout === "scroll") return;
+      if (layout === "scroll") return;
+      const at = stayAt();
+      if (!at) return;
       await moment();
       await settle();
       if (closed || !rendition) return;
@@ -541,6 +555,7 @@ import readerContentCss from "../styles/reader-content.css?url";
         peekMoves = 0;
       }
       scrolledSinceJump = 0;
+      anchor = null;
       forcedLabel = label;
       quietUntil = performance.now() + 1500;
       root.classList.remove("is--immersive");
@@ -551,6 +566,7 @@ import readerContentCss from "../styles/reader-content.css?url";
       if (!peek) return;
       const { cfi } = peek;
       peek = null;
+      anchor = null;
       forcedLabel = "";
       quietUntil = performance.now() + 1500;
       showReturn();
@@ -697,13 +713,22 @@ import readerContentCss from "../styles/reader-content.css?url";
     };
 
     let resizeTimer = 0;
+    let shownWidth = innerWidth;
     const onResize = (force) => {
       clearTimeout(resizeTimer);
+      if (current) stayAt(); // noted at once, before epub.js lays the page out afresh and moves to its new start
       resizeTimer = setTimeout(() => {
         mirrorKey = "";
         const wanted = layoutNow(prefs.flow);
-        if ((wanted === layout && force !== true) || !rendition || !current || closed) return;
-        const at = current.start.cfi;
+        if (!rendition || !current || closed) return;
+        const widened = innerWidth !== shownWidth; // (not only a phone's address bar coming or going)
+        shownWidth = innerWidth;
+        if (wanted === layout && force !== true) {
+          if (layout !== "scroll") holdPlace();
+          else if (widened) { quietUntil = performance.now() + 1500; show(stayAt()); }
+          return;
+        }
+        const at = stayAt();
         layout = wanted;
         turning?.kill();
         turning = null;
@@ -1541,7 +1566,10 @@ import readerContentCss from "../styles/reader-content.css?url";
     // waiting, the faster each one turns, so a run of presses (or a key held down) flicks through the pages at the pace
     // it is asked for, rather than playing each curl through at a fixed pace and dropping presses past six
     const hurry = () => Math.min(5, 1.8 + 0.45 * Math.abs(queued));
+    let settling = null; // the chapter a turn has just moved into, until it is laid out
     const turned = () => {
+      // the page is in view, but the next turn waits until the new chapter's pages can be counted
+      if (settling) { const wait = settling; settling = null; return wait.catch(() => {}).then(turned); }
       turning = null;
       takeCopies();
       if (!queued) return;
@@ -1551,16 +1579,27 @@ import readerContentCss from "../styles/reader-content.css?url";
       if (queued) turning?.timeScale(hurry());
     };
     const canTurn = (dir) => Boolean(current) && !(dir > 0 ? current.atEnd : current.atStart);
+    // The book moved a page on or back, without a copy to show meanwhile. A page in another chapter is not there until
+    // that chapter is laid out: a turn asked for before then counted it as one page long and went past the rest of it.
+    const move = (dir) => {
+      const before = frameNow();
+      return Promise.resolve(dir > 0 ? rendition.next() : rendition.prev()).then(() => { if (frameNow() !== before) settling = settle(); });
+    };
     function turn(dir, y) {
       if (dir > 0 && !endShown && layout !== "scroll" && atStoryEnd()) { showEnd(); return undefined; }
       moves += 1;
       // back into the chapter before: its last page, once it has settled
       const into = dir < 0 && !near(-1);
-      const go = () => (dir > 0 ? rendition.next() : rendition.prev().then(() => (into ? toEnd() : undefined)));
+      const go = () => move(dir).then(() => (into ? toEnd() : undefined));
       if (!rendition || layout === "scroll") return undefined;
       readOn();
-      if (!gsap) return go();
       if (!canTurn(dir)) return undefined;
+      // with reduced motion the pages simply change, but still one at a time
+      if (!gsap) {
+        if (turning) { queued = Math.max(-10, Math.min(10, queued + dir)); return undefined; }
+        turning = { timeScale: () => {}, kill: () => {} };
+        return go().catch(() => {}).then(turned);
+      }
       // pressed again mid-turn: this one hurries and the next follows straight on
       if (turning) { queued = Math.max(-10, Math.min(10, queued + dir)); turning.timeScale(hurry()); return undefined; }
       hoverBack?.kill();
@@ -1657,7 +1696,7 @@ import readerContentCss from "../styles/reader-content.css?url";
       const s = { t: d.t };
       const to = (d.dir > 0) === goes ? 1 : 0;
       const tl = gsap.timeline({
-        onComplete: () => (goes ? Promise.resolve(d.dir > 0 ? rendition.next() : rendition.prev()).catch(() => {}) : Promise.resolve())
+        onComplete: () => (goes ? move(d.dir).catch(() => {}) : Promise.resolve())
           .then(() => { hideLeaves(); if (goes) readOn(); turned(); }),
       });
       tl.to(s, { t: to, duration: 0.2 + 0.45 * Math.abs(to - d.t), ease: "power2.out", onUpdate: () => bend(d.c, s.t) });
@@ -1730,7 +1769,8 @@ import readerContentCss from "../styles/reader-content.css?url";
     $("[data-reader-next]").addEventListener("click", next);
     function keys(event) {
       if (event.key === "Escape") { closePanels(); ctx.emit("escape"); }
-      if (layout === "scroll" || event.target.closest?.("input, textarea, [contenteditable]")) return;
+      // (Alt with an arrow is the browser's Back and Forward, not a page turn)
+      if (layout === "scroll" || event.altKey || event.ctrlKey || event.metaKey || event.target.closest?.("input, textarea, [contenteditable]")) return;
       if (event.key === "ArrowLeft") prev();
       if (event.key === "ArrowRight") next();
     }

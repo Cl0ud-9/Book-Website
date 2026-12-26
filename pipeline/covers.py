@@ -7,8 +7,10 @@ of their own. pipeline/library.py uses data/covers/<book>.png in place of the pa
 usage: python pipeline/covers.py      (needs Playwright and Google Chrome) then python pipeline/library.py and npm run build
 """
 import base64
+import hashlib
 import json
 import re
+from html import escape
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -79,6 +81,78 @@ p {{ margin: 0; font: 700 50px/1.1 Figtree, sans-serif; letter-spacing: .01em; o
 
 # The site's fonts, inlined: a page made from a string cannot load files from the disk
 FONTS = {name: base64.b64encode((ROOT / "src" / "assets" / "fonts" / f"{name}.woff2").read_bytes()).decode() for name in ("rubik", "figtree")}
+
+
+# ---- the covers of Project Gutenberg's books: a motif for the genre, or the book's own old artwork in a frame ----
+
+# genre: (background, motif, second colour, ink)
+GENRES = {"Mystery":[("#14213d","#f4b942","#24365e","#fdf3da"),("#2b2140","#ff6b6b","#43325f","#fdeee6")],
+"Romance":[("#7d1f45","#ff9fb2","#a02f5c","#fff0ee"),("#c2476a","#ffd6c9","#d96a86","#fff8f2")],
+"Adventure":[("#0f5257","#ffb347","#17757a","#fff4dc"),("#a8431f","#ffd07a","#c85f33","#fff3df")],
+"Science fiction":[("#0d0f2b","#5ee7df","#242a5c","#eafcff")],"Horror":[("#17121c","#b8f2a0","#2d2338","#f1f7e8")],
+"Fantasy":[("#3b308f","#ffd24a","#5446b5","#fff6d6")],"Children’s":[("#1f8fb3","#ffd24a","#ff6fa5","#ffffff"),("#f08a24","#3b308f","#1ce8ed","#2a1b05")],
+"Poetry":[("#f4e7d3","#c0456b","#e7c9a0","#3a1f2b")],"Plays":[("#5c0f1c","#f2c14e","#86202f","#fff1d8")],
+"Philosophy":[("#e9e2d0","#2f5d62","#cfc3a4","#17302f")],"History and politics":[("#33443a","#d9b26f","#4a6052","#f8efdb")],
+"Lives and memoirs":[("#6b4a3a","#f0c9a0","#8a6450","#fff3e6")],"Science and nature":[("#20543a","#c9e265","#2f7350","#f3fbe2")],
+"Essays and letters":[("#e8dcc8","#b5462e","#d5c2a0","#35190f")],"Literary fiction":[("#24476b","#e8a87c","#33618f","#fbf1e6"),("#4a5d23","#f2cc8f","#647a35","#fdf8e6"),("#8c3b2e","#f4d58d","#a9503f","#fff4e0")]}
+# for a book with its original artwork: (background, ink)
+MOUNTS = [("#1d2b3a", "#f7ead2"), ("#4a1f24", "#f9e6cf"), ("#23392e", "#f3ecd6"), ("#2e2347", "#f4ecff")]
+
+def motif(genre, a, c, h):
+    W=1080; r=lambda i,n: h[i]%n
+    if genre=="Mystery": return f'<circle cx="540" cy="560" r="330" fill="{c}"/><circle cx="540" cy="500" r="125" fill="{a}"/><path d="M482 590h116l52 220H430z" fill="{a}"/>'
+    if genre=="Romance": return "".join(f'<circle cx="{540+d}" cy="560" r="{250}" fill="none" stroke="{a}" stroke-width="26"/>' for d in (-130,130))+f'<path d="M540 640c-90-60-100-170-30-170 20 0 30 15 30 30 0-15 10-30 30-30 70 0 60 110-30 170z" fill="{a}"/>'
+    if genre=="Adventure": return f'<circle cx="{700+r(1,120)-60}" cy="380" r="120" fill="{a}"/><path d="M0 900L300 460l190 290 140-190 450 340z" fill="{c}"/>'+"".join(f'<path d="M-40 {y}q135-60 270 0t270 0t270 0t270 0t270 0" fill="none" stroke="{a}" stroke-width="16" opacity=".8"/>' for y in (940,1000))
+    if genre=="Science fiction": return f'<circle cx="540" cy="580" r="230" fill="{c}"/><circle cx="480" cy="520" r="60" fill="{a}" opacity=".35"/><ellipse cx="540" cy="580" rx="430" ry="110" fill="none" stroke="{a}" stroke-width="18" transform="rotate(-18 540 580)"/>'+"".join(f'<circle cx="{80+h[i]*3.6}" cy="{220+h[i+7]*3}" r="{4+h[i]%6}" fill="{a}"/>' for i in range(2,14))
+    if genre=="Horror": return f'<circle cx="540" cy="520" r="260" fill="{a}"/><path d="M430 1060V760L300 610l30-20 100 110V520l40-30v230l110-110 30 25-140 170v255z" fill="{c}"/><path d="M0 1010q540-120 1080 0v80H0z" fill="{c}"/>'
+    if genre=="Fantasy": return f'<circle cx="540" cy="560" r="300" fill="{c}"/><path d="M600 330a240 240 0 1 0 130 400 200 200 0 1 1-130-400z" fill="{a}"/>'+"".join(f'<path d="M{x} {y}l14 36 36 14-36 14-14 36-14-36-36-14 36-14z" fill="{a}"/>' for x,y in ((250,330),(820,420),(780,800),(230,760)))
+    if genre=="Children’s": return "".join(f'<path d="M{x} {y+150}q-40 120 20 260" fill="none" stroke="#fff" stroke-width="7"/><ellipse cx="{x}" cy="{y}" rx="125" ry="155" fill="{f}"/>' for x,y,f in ((320,560,a),(760,480,c),(560,700,"#fff")))
+    if genre=="Poetry": return "".join(f'<path d="M120 {y}C340 {y-190} 700 {y+170} 960 {y-60}" fill="none" stroke="{a if i%2 else c}" stroke-width="{34-i*4}" stroke-linecap="round"/>' for i,y in enumerate(range(380,900,100)))
+    if genre=="Plays": return f'<path d="M0 0h300q-20 560-300 900z M1080 0H780q20 560 300 900z" fill="{c}"/><ellipse cx="540" cy="900" rx="330" ry="80" fill="{a}" opacity=".35"/><path d="M540 0L300 900h480z" fill="{a}" opacity=".2"/><circle cx="540" cy="560" r="130" fill="{a}"/>'
+    if genre=="Philosophy": return "".join(f'<path d="M{540-w} 960V{560}a{w} {w} 0 0 1 {2*w} 0v400" fill="none" stroke="{a if i%2==0 else c}" stroke-width="34"/>' for i,w in enumerate((340,260,180,100)))+f'<circle cx="540" cy="580" r="42" fill="{a}"/>'
+    if genre in ("History and politics","Lives and memoirs"):
+        if genre=="Lives and memoirs": return f'<ellipse cx="540" cy="580" rx="260" ry="330" fill="{c}" stroke="{a}" stroke-width="22"/><circle cx="540" cy="500" r="105" fill="{a}"/><path d="M370 790q20-170 170-170t170 170q-170 140-340 0z" fill="{a}"/>'
+        return f'<path d="M180 420L540 250l360 170v40H180z" fill="{a}"/>'+"".join(f'<rect x="{x}" y="500" width="78" height="370" rx="10" fill="{a}"/>' for x in (230,410,592,772))+f'<rect x="170" y="890" width="740" height="44" fill="{c}"/>'
+    if genre=="Science and nature": return "".join(f'<ellipse cx="540" cy="580" rx="340" ry="120" fill="none" stroke="{a}" stroke-width="12" transform="rotate({t} 540 580)"/>' for t in (0,60,120))+f'<circle cx="540" cy="580" r="70" fill="{a}"/>'
+    if genre=="Essays and letters": return f'<rect x="230" y="370" width="620" height="420" rx="20" fill="{c}" transform="rotate(-6 540 580)"/><path d="M240 380l300 240 300-240" fill="none" stroke="{a}" stroke-width="20" transform="rotate(-6 540 580)"/><circle cx="540" cy="610" r="62" fill="{a}"/>'
+    k=r(0,3)
+    if k==0: return f'<path d="M270 960V520a270 270 0 0 1 540 0v440z" fill="{c}"/><circle cx="540" cy="540" r="120" fill="{a}"/><path d="M270 800q270-130 540 0v160H270z" fill="{a}" opacity=".55"/>'
+    if k==1: return "".join(f'<circle cx="540" cy="760" r="{n}" fill="none" stroke="{a if i%2==0 else c}" stroke-width="44"/>' for i,n in enumerate((380,300,220,140)))+f'<rect x="0" y="760" width="1080" height="440" fill="BG"/>'
+    return f'<rect x="230" y="300" width="620" height="660" fill="{c}"/><path d="M540 300v660M230 630h620" stroke="BG" stroke-width="26"/><circle cx="700" cy="460" r="90" fill="{a}"/>'
+
+
+FRAMED = """<!DOCTYPE html><meta charset=utf-8><style>
+@font-face {{ font-family: Rubik; font-weight: 700 900; src: url(data:font/woff2;base64,{rubik}) format("woff2"); }}
+@font-face {{ font-family: Figtree; font-weight: 500 700; src: url(data:font/woff2;base64,{figtree}) format("woff2"); }}
+html, body {{ margin: 0; }}
+.cover {{ position: relative; width: 1080px; height: 1620px; overflow: hidden; background: {bg}; color: {ink}; text-align: center; }}
+svg {{ position: absolute; left: 0; top: 40px; width: 1080px; height: 1200px; }}
+.frame {{ position: absolute; inset: 38px; border: 5px solid {ink}; border-radius: 26px; opacity: .45; }}
+.art {{ position: absolute; left: 110px; right: 110px; top: 160px; height: 930px; display: flex; align-items: center; justify-content: center; }}
+.art img {{ height: 930px; max-width: 830px; object-fit: contain; border: 14px solid #f6efe0; box-shadow: 0 22px 40px #0007; }}
+.text {{ position: absolute; left: 90px; right: 90px; bottom: 100px; display: grid; gap: 30px; justify-items: center; }}
+h1 {{ margin: 0; font: 900 {size}px/.96 Rubik, sans-serif; letter-spacing: -.035em; text-wrap: balance; }}
+p {{ margin: 0; font: 700 46px/1.15 Figtree, sans-serif; text-wrap: balance; }}
+.text i {{ width: 110px; height: 8px; border-radius: 9px; background: currentColor; opacity: .6; }}
+.mark {{ position: absolute; top: 84px; left: 0; right: 0; font: 700 30px Figtree, sans-serif; letter-spacing: .3em; opacity: .7; }}
+</style><div class=cover>{picture}<div class=frame></div><div class=mark>THE BOOKSHELF</div><div class=text><h1>{title}</h1><i></i><p>{author}</p></div></div>"""
+
+
+def design(slug, title, author, genres, art=None):
+    """The page to photograph: art is the book's own old picture (JPEG or PNG bytes), if it has one that may be used"""
+    h = hashlib.sha256(slug.encode()).digest()
+    # the cover carries the short title (a subtitle or Gutenberg's "$b" would not fit)
+    short = title.split(":")[0].split("[")[0].strip(" .")
+    size = 140 if len(short) <= 14 else 116 if len(short) <= 26 else 90 if len(short) <= 48 else 70
+    if art:
+        bg, ink = MOUNTS[h[5] % len(MOUNTS)]
+        picture = f'<div class=art><img src="data:image/jpeg;base64,{base64.b64encode(art).decode()}"></div>'
+    else:
+        genre = next((g for g in genres if g in GENRES), "Literary fiction")
+        bg, shape, second, ink = GENRES[genre][h[5] % len(GENRES[genre])]
+        picture = f'<svg viewBox="0 0 1080 1200">{motif(genre, shape, second, h).replace("BG", bg)}</svg>'
+    return FRAMED.format(rubik=FONTS["rubik"], figtree=FONTS["figtree"], bg=bg, ink=ink, size=size, picture=picture,
+                         title=escape(short), author=escape(author))
 
 
 def main():

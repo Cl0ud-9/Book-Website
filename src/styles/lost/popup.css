@@ -1,0 +1,266 @@
+/* "This page was torn out" (components/lost/Popup.astro, scripts/lost/popup.js): one window, the logo, a pop-up book
+   and a panel of words and buttons. Type and logo are the site's */
+.p4 {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh; height: 100dvh; width: 100%; background: var(--yellow);
+  user-select: none; -webkit-user-select: none;
+}
+.p4 [hidden] { display: none !important; }
+.p4__rays {
+  position: absolute; z-index: -1; left: 50%; top: 52%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax;
+  border-radius: 50%; background: repeating-conic-gradient(var(--pale-yellow) 0 7deg, var(--yellow) 7deg 15deg);
+  animation: p4-spin 140s linear infinite;
+}
+@keyframes p4-spin { to { transform: rotate(1turn); } }
+.p4__top { z-index: 2; display: flex; padding: 14px clamp(10px, 2.4vw, 34px); animation: p4-drop .7s .2s var(--ease-bounce) backwards; }
+.p4__top .header__logo { color: var(--black); }
+@keyframes p4-drop { from { opacity: 0; translate: 0 -150%; } }
+@keyframes p4-rise { from { opacity: 0; translate: 0 130%; } }
+.p4__stage { position: relative; min-height: 0; touch-action: none; cursor: grab; }
+.p4__stage.is-dragging { cursor: grabbing; }
+.p4__fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.p4__view { position: absolute; left: 50%; top: 50%; width: 0; height: 0; perspective: 1900px; perspective-origin: 0 0; }
+.p4__book { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+
+/* the words and buttons under the book */
+.p4__panel {
+  position: relative; z-index: 2; justify-self: center; width: min(1180px, 100% - 24px);
+  display: flex; align-items: center; gap: 18px;
+  margin-bottom: max(14px, env(safe-area-inset-bottom)); padding: 14px 18px 18px 26px;
+  background: var(--white); border-radius: 30px; box-shadow: 0 8px 0 var(--violet);
+  animation: p4-rise .7s .1s var(--ease-soft-bounce) backwards;
+}
+.p4__words { flex: 1; min-width: 0; }
+.p4__title { margin: 0; color: #3b308f; font: 900 clamp(22px, 2.5vw, 34px)/1 var(--font-heading); letter-spacing: -.035em; }
+.p4__note { margin-top: 2px; color: #6b0f37; font: 400 19px/1.15 var(--font-hand); }
+.p4__words .is-new { animation: p4-new .5s var(--ease-bounce); }
+@keyframes p4-new { from { opacity: 0; transform: translateY(.6em) rotate(1.5deg); } }
+.p4__turner, .p4__actions { display: flex; align-items: center; gap: 8px; }
+.p4__dots { display: flex; }
+.p4__dot { width: 16px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.p4__dot::after { content: ""; width: 11px; height: 11px; border-radius: 12px; background: var(--periwinkle); transition: height .35s var(--ease-bounce), background .2s; }
+.p4__dot[aria-current="true"]::after { height: 28px; background: var(--magenta); }
+.p4__found { white-space: nowrap; }
+/* the arrows: the turned-up corners of a page */
+.p4__arrow { width: 44px; height: 46px; padding: 0; border: 0; border-radius: 6px 20px 6px 6px; background: #a4f6f8; color: #000; box-shadow: 0 4px 0 #3b308f; font: 900 20px var(--font-heading); cursor: pointer; transition: transform .2s var(--ease-bounce), border-radius .2s; }
+.p4__arrow.is--back { border-radius: 20px 6px 6px 6px; }
+.p4__arrow:hover:not(:disabled) { transform: translateY(-3px) rotate(6deg); border-radius: 22px; }
+.p4__arrow.is--back:hover:not(:disabled) { transform: translateY(-3px) rotate(-6deg); }
+.p4__arrow:disabled { opacity: .3; cursor: default; }
+
+/* the buttons, each cut from paper its own way */
+.p4__btn { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: #000; white-space: nowrap; text-decoration: none; cursor: pointer; font: 900 17px/1 var(--font-heading); letter-spacing: -.02em; }
+.p4__btn > span, .p4__btn > i { display: flex; align-items: center; justify-content: center; height: 52px; background: var(--bg); font-style: normal; transition: transform .25s var(--ease-bounce); }
+.p4__btn > span { padding: 0 22px; }
+.p4__btn:hover > span { transform: translateY(-3px) rotate(-1.5deg); }
+.p4__btn:active > span, .p4__btn:active > i { transform: translateY(2px); }
+.p4__btn:focus-visible { outline: 3px dashed #3b308f; outline-offset: 5px; }
+.p4__btn > span, .p4__btn.is--shuffle > i { box-shadow: 0 4px 0 rgba(0, 0, 0, .25); }
+/* Turn the page, Read this book: a leaf with its corner folded down */
+.p4__btn:is(.is--turn, .is--read) { --bg: #e0007a; color: #fff; }
+.p4__btn:is(.is--turn, .is--read) > span { position: relative; padding: 0 34px 0 24px; border-radius: 8px; background: linear-gradient(225deg, transparent 17px, var(--bg) 17px); }
+.p4__btn:is(.is--turn, .is--read) > span::after { content: ""; position: absolute; top: 0; right: 0; width: 24px; height: 24px; background: linear-gradient(225deg, transparent 50%, #ffa6d0 50%); border-radius: 0 0 0 8px; transition: width .25s var(--ease-bounce), height .25s var(--ease-bounce); }
+.p4__btn:is(.is--turn, .is--read):hover > span::after { width: 30px; height: 30px; }
+/* Shuffle, Another one: a pill and a die-round knob that spins */
+.p4__btn.is--shuffle { --bg: #ffd24a; }
+.p4__btn.is--shuffle > span { border-radius: 99px; }
+.p4__btn.is--shuffle > i { width: 52px; border-radius: 50%; font-size: 24px; }
+.p4__btn.is--shuffle:hover > i { transform: rotate(180deg) scale(1.08); }
+/* Take me home: a little house and its name plate */
+.p4__btn.is--home { --bg: #1ce8ed; }
+.p4__btn.is--home > i { width: 52px; height: 58px; margin-top: -6px; clip-path: polygon(50% 0, 100% 36%, 100% 100%, 0 100%, 0 36%); background: linear-gradient(#000, #000) 50% 100% / 14px 20px no-repeat, var(--bg); }
+.p4__btn.is--home:hover > i { transform: translateY(-4px) rotate(-6deg); }
+.p4__btn.is--home > span { border-radius: 6px 26px 26px 6px; }
+
+.p4__bubble {
+  position: absolute; z-index: 3; left: 0; top: 0; width: max-content; max-width: min(15em, 100% - 1em);
+  padding: .45em .85em .55em; background: var(--white); border: 4px solid var(--violet); border-radius: 22px;
+  font: 400 19px/1.15 var(--font-hand); text-align: center; pointer-events: none;
+  opacity: 0; scale: .4; translate: -50% -100%; transition: opacity .2s, scale .35s var(--ease-bounce);
+}
+.p4__bubble.is-on { opacity: 1; scale: 1; }
+
+/* ---------- The book ---------- */
+.p4-abs { position: absolute; }
+/* the paper under the scenery never takes a click: in 3D, browsers sometimes hand it one meant for what stands on it */
+.p4-board, .p4-stack, .p4-page, .p4-shadow, .p4-cast { pointer-events: none; }
+.p4-curl, .p4-ribbon { pointer-events: auto; }
+.p4-board { border-radius: 30px; background: var(--violet); border: 6px solid var(--white); }
+.p4-stack { border-radius: 16px; background: repeating-linear-gradient(90deg, #fff 0 3px, #e7ddb0 3px 5px); }
+.p4-page { position: absolute; overflow: hidden; background: #fffdf0; }
+.p4-page.is-l { border-radius: 18px 0 0 18px; }
+.p4-page.is-r { border-radius: 0 18px 18px 0; }
+.p4-page::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.p4-page.is-l::after { background: linear-gradient(270deg, #6b0f3740, #6b0f3712 8%, transparent 20%); }
+.p4-page.is-r::after { background: linear-gradient(90deg, #6b0f3740, #6b0f3712 8%, transparent 20%); }
+.p4-ground { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.p4-hand { position: absolute; font: 400 30px/1.05 var(--font-hand); color: var(--violet); text-align: center; }
+.p4-num { position: absolute; bottom: 16px; font: 900 24px var(--font-heading); color: var(--periwinkle); }
+.is-l > .p4-num { left: 92px; }
+.is-r > .p4-num { right: 92px; }
+.p4-curl { position: absolute; bottom: 0; width: 78px; height: 78px; background: var(--magenta); }
+.p4-curl::before { content: ""; position: absolute; inset: 0; background: var(--pale-pink); }
+.is-l > .p4-curl { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); transform-origin: 0 100%; animation: p4-curl 2.4s ease-in-out infinite; }
+.is-r > .p4-curl { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); transform-origin: 100% 100%; animation: p4-curl 2.4s ease-in-out infinite; }
+.is-l > .p4-curl::before { clip-path: polygon(0 0, 100% 100%, 100% 0); }
+.is-r > .p4-curl::before { clip-path: polygon(0 0, 100% 0, 0 100%); }
+@keyframes p4-curl { 50% { scale: 1.3; } }
+.p4-cast { position: absolute; transform-origin: 0 50%; pointer-events: none; background: linear-gradient(90deg, #3b308f00, #3b308f55 70%, #3b308f00); }
+
+/* a turning leaf is a row of strips, each hinged to the one before, so the paper bends */
+.p4-strip { position: absolute; top: 0; height: 100%; transform-style: preserve-3d; transform-origin: 0 50%; }
+.p4-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.p4-face.is-back { transform: rotateY(180deg); }
+.p4-face > .p4-page { top: 0; height: 100%; border-radius: 0; }
+.p4-face.is-end.is-front { border-radius: 0 18px 18px 0; }
+.p4-face.is-end.is-back { border-radius: 18px 0 0 18px; }
+.p4-shade, .p4-glint { position: absolute; inset: 0; }
+/* the free edge of the sheet */
+.p4-face.is-end.is-front { border-right: 4px solid #e7ddb0; }
+.p4-face.is-end.is-back { border-left: 4px solid #e7ddb0; }
+
+.p4-front {
+  position: absolute; inset: 0; background: var(--violet); border: 7px solid var(--white); border-radius: 6px 30px 30px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: var(--white); text-align: center;
+  font: 900 68px/.92 var(--font-heading); letter-spacing: -.05em;
+}
+.p4-front b { color: var(--yellow); font-size: 2em; }
+.p4-front i { font: 400 36px var(--font-hand); color: var(--cyan); letter-spacing: 0; }
+.p4.is-tall .p4-front { font-size: 48px; }
+
+.p4-ribbon { position: absolute; padding: 0; transform-origin: 50% 0; }
+.p4-ribbon::before {
+  content: ""; position: absolute; inset: 0 14px; background: var(--magenta);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); transition: transform .35s var(--ease-big-bounce); transform-origin: 50% 0;
+}
+.p4-ribbon:is(:hover, :focus-visible)::before { transform: scale(1.25, 1.2); }
+
+.p4-shadow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, #3b308f66, transparent); }
+.p4-pop { position: absolute; transform-origin: 50% 100%; transform-style: preserve-3d; pointer-events: none; }
+.p4-pop > .p4-in { width: 100%; height: 100%; transform-origin: 50% 100%; }
+.p4-pop svg { display: block; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.p4-pop.is-poke svg *, .p4-pop a, .p4-pop a * { pointer-events: auto; cursor: pointer; }
+.p4-pop.is-poke:focus-visible { outline: none; }
+.p4-pop.is-poke:focus-visible svg { filter: drop-shadow(0 0 8px var(--violet)) drop-shadow(0 0 2px var(--violet)); }
+.p4-pop.is-idle > .p4-in { animation: p4-sway 4s ease-in-out infinite alternate; }
+.p4-pop.is-float > .p4-in { animation: p4-float 3.2s ease-in-out infinite alternate; }
+.p4-pop > .p4-in.is-hit { animation: p4-hit .8s var(--ease-soft-bounce); }
+/* at rest the big numbers breathe and the sea rocks */
+.p4-pop.is-bob > .p4-in { animation: p4-bob 2.8s ease-in-out infinite alternate; }
+.p4-pop.is-drift > .p4-in { animation: p4-drift 3.6s ease-in-out infinite alternate; }
+@keyframes p4-bob { to { transform: scale(1.025, 1.05) rotate(1deg); } }
+@keyframes p4-drift { from { transform: translateX(-16px); } to { transform: translateX(16px); } }
+@keyframes p4-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes p4-float { from { transform: translateY(4px) rotate(-3deg); } to { transform: translateY(-18px) rotate(3deg); } }
+@keyframes p4-hit { 20% { transform: scale(1.14, .84); } 45% { transform: translateY(-34px) scale(.93, 1.1) rotate(7deg); } 70% { transform: scale(1.08, .93) rotate(-4deg); } }
+.p4-eye { transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform .15s ease-out; }
+.p4 .p4-cover { display: block; width: 100%; height: 100%; border: 6px solid var(--white); border-radius: 14px; overflow: hidden; background: var(--periwinkle); box-shadow: 0 0 0 3px var(--violet); transition: transform .25s var(--ease-bounce), box-shadow .2s; }
+.p4 .p4-cover img { width: 100%; height: 100%; max-width: none; object-fit: cover; pointer-events: none; }
+.p4 .p4-cover:is(:hover, :focus-visible) { transform: translateY(-20px) scale(1.09) rotate(-3deg); box-shadow: 0 0 0 7px var(--magenta); outline: none; }
+.p4-win { transition: fill .25s; }
+.is-lit .p4-win { fill: var(--yellow); }
+.p4-door { transition: transform .5s var(--ease-bounce); transform-box: fill-box; transform-origin: 0 50%; }
+.is-lit .p4-door { transform: scaleX(.18); }
+
+.p4-mark { position: absolute; width: 0; height: 0; }
+
+/* ---------- the card a cover lifts into ---------- */
+.p4c { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--black); overflow: hidden; }
+.p4c::backdrop { background: transparent; }
+.p4c[open] { display: grid; place-items: center; }
+.p4c__veil { position: absolute; inset: 0; background: rgba(59, 48, 143, .78); }
+.p4c__sheet {
+  position: relative; box-sizing: border-box; width: min(900px, 100% - 24px); max-height: calc(100% - 28px); overflow: auto;
+  display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); gap: 46px; align-items: center; padding: 32px;
+  background: linear-gradient(90deg, transparent 40%, rgba(107, 15, 55, .14) 45%, transparent 52%), #fffdf0;
+  border: 7px solid var(--white); border-radius: 30px; box-shadow: 0 0 0 5px var(--violet), 0 14px 0 5px var(--violet);
+  transform-origin: 50% 100%;
+}
+.p4c__slot { justify-self: center; width: min(100%, 290px); aspect-ratio: 2 / 3; border-radius: 16px; background: rgba(59, 48, 143, .12); }
+.p4 .p4c__fly { position: fixed; z-index: 2; left: 0; top: 0; box-sizing: border-box; margin: 0; transform-origin: 0 0; transition: box-shadow .3s; }
+.p4 .p4c__fly:is(:hover, :focus-visible) { box-shadow: 0 0 0 6px var(--magenta); }
+.p4c__info { display: grid; gap: 10px; min-width: 0; }
+.p4c__line { color: #6b0f37; font: 400 23px/1.1 var(--font-hand); }
+.p4c__name { margin: 0; color: #3b308f; font: 900 clamp(24px, 3.4vw, 44px)/.95 var(--font-heading); letter-spacing: -.035em; text-wrap: balance; }
+.p4c__by { color: #3b308f; font-size: 17px; }
+.p4c__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.p4c__chips span { background: var(--pale-yellow); border-radius: 99px; padding: .3em .9em; font-size: 14px; font-weight: 700; }
+.p4c__about { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font-size: 16px; line-height: 1.4; }
+.p4c__acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.p4c__back { justify-self: start; padding: 6px 0; border: 0; background: none; cursor: pointer; font: 400 20px var(--font-hand); color: #3b308f; text-decoration: underline wavy var(--magenta); text-underline-offset: 5px; }
+
+/* ---------- "Read this book": the great book shutting ---------- */
+.p4-go, .p4-go__shade, .p4-go__cover { position: fixed; pointer-events: none; }
+.p4-go__shade { inset: 0; z-index: 399; background: rgba(59, 48, 143, .78); }
+.p4-go { inset: 0; z-index: 400; perspective: 1600px; }
+.p4-go__leaf { position: absolute; top: 0; bottom: 0; width: 50.2%; backface-visibility: hidden; }
+.p4-go__leaf.is-l { left: 0; transform-origin: 0 50%; background: linear-gradient(90deg, transparent 80%, rgba(0, 0, 0, .22)), var(--c); box-shadow: inset -14px 0 0 -8px #fffdf0; }
+.p4-go__leaf.is-r { right: 0; transform-origin: 100% 50%; background: linear-gradient(270deg, transparent 80%, rgba(0, 0, 0, .22)), var(--c); box-shadow: inset 14px 0 0 -8px #fffdf0; }
+.p4-go__cover { z-index: 401; box-sizing: border-box; border: 8px solid var(--white); border-radius: 14px; transform-style: preserve-3d; }
+.p4-go__cover img, .p4-go__back { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border-radius: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.p4-go__back { background: var(--violet); transform: rotateY(180deg); }
+
+/* ---------- narrower, taller, shorter ---------- */
+/* the panel keeps one height whatever it says, or the book would move as pages turn */
+@media (max-width: 1199px) and (min-width: 760px) and (min-height: 541px) {
+  .p4__panel { flex-wrap: wrap; justify-content: space-between; row-gap: 10px; }
+  .p4__words { flex: 0 0 100%; }
+}
+@media (max-width: 759px) {
+  .p4__top { padding: 10px; }
+  .p4__panel { flex-wrap: wrap; justify-content: center; gap: 10px 8px; padding: 12px 10px 16px; text-align: center; border-radius: 24px; }
+  .p4__words { flex: 0 0 100%; }
+  .p4__title { font-size: clamp(21px, 7vw, 32px); }
+  .p4__note { min-height: 2.3em; font-size: 17px; }
+  .p4__turner, .p4__actions { gap: 6px; }
+  .p4__arrow { width: 38px; }
+  .p4__dot { width: 13px; }
+  .p4__panel [data-found] { display: none; }
+  .p4__btn { font-size: 14px; }
+  .p4__btn > span, .p4__btn > i { height: 44px; }
+  .p4__btn > span { padding: 0 14px; }
+  .p4__btn.is--shuffle > i { width: 40px; font-size: 20px; }
+  .p4__btn.is--home > i { width: 40px; height: 50px; background-size: 10px 16px; }
+  .p4c__sheet { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 12px; padding: 18px 16px; }
+  .p4c__slot { width: min(46vw, 25vh); }
+  .p4c__info { justify-items: center; gap: 8px; }
+  .p4c__acts { justify-content: center; gap: 8px; }
+  .p4c__back { justify-self: center; }
+  .p4c__about { -webkit-line-clamp: 3; }
+}
+@media (max-width: 379px) {
+  .p4__btn { font-size: 13px; }
+  .p4__panel .p4__btn:not(.is--turn) > span { padding: 0 10px; }
+  .p4__panel .p4__btn.is--turn > span { padding: 0 24px 0 14px; }
+  .p4__panel .p4__btn.is--home > i { width: 34px; }
+}
+@media (max-width: 759px) and (max-height: 660px) { .p4__note, .p4c__about { display: none; } }
+@media (max-width: 439px) { .p4__long { display: none; } }
+/* a phone on its side: the words move beside the book, which gets the whole height */
+@media (orientation: landscape) and (max-height: 540px) {
+  .p4 { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .p4__top { grid-column: 1; grid-row: 1; padding-block: 8px; }
+  .p4__stage { grid-column: 2; grid-row: 1 / 3; }
+  .p4__panel { grid-column: 1; grid-row: 2; align-self: center; justify-self: stretch; width: auto; margin: 0 0 8px 12px; flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 12px 14px; }
+  .p4__words { flex: none; }
+  .p4__title { font-size: 22px; }
+  .p4__note { font-size: 16px; }
+  .p4__actions { flex-wrap: wrap; row-gap: 10px; }
+  .p4__panel .p4__long, .p4__panel [data-found] { display: none; }
+  .p4__panel .p4__btn { font-size: 14px; }
+  .p4__panel .p4__btn > span, .p4__panel .p4__btn > i, .p4__arrow { height: 40px; }
+  .p4__panel .p4__btn:not(.is--turn) > span { padding: 0 14px; }
+  .p4__panel .p4__btn.is--home > i { width: 36px; height: 46px; background-size: 9px 14px; }
+}
+@media (min-width: 760px) and (max-height: 540px) {
+  .p4c__sheet { padding: 18px 26px; gap: 34px; }
+  .p4c__slot { width: auto; height: 68vh; }
+  .p4c__info { gap: 6px; }
+  .p4c__about { -webkit-line-clamp: 2; }
+  .p4c__line, .p4c__by { font-size: 16px; }
+  .p4c__acts .p4__btn > span, .p4c__acts .p4__btn > i { height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p4 *, .p4 *::before, .p4 *::after { animation: none !important; transition: none !important; }
+}

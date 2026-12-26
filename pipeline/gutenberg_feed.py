@@ -12,7 +12,7 @@ A book is added only if all of these hold:
   - its genre shelves give it at least one of this site's genres, and none is of a kind the site leaves out,
   - the file is Gutenberg's text-only EPUB (so there are no illustrations whose artists could not be checked), it is
     a book (at least 5,000 words) and it reads.
-Its cover is drawn here (pipeline/covers.py's shapes and the site's own type, in colours chosen from its address), since
+Its cover is drawn here (pipeline/covers.py's design for its genre, in the site's own type), since
 Gutenberg's own are plain.
 
 usage: python pipeline/gutenberg_feed.py [N]    adds up to N books (default 10), printing one "added <slug>: <title>" line each.
@@ -109,6 +109,12 @@ NS = {"rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "dcterms": "http://p
       "dcam": "http://purl.org/dc/dcam/"}
 
 
+def catalogue_title(raw):
+    """One line: the catalogue puts a subtitle on a line of its own, or behind its own mark for one ("Claribel : $b")"""
+    one = re.sub(r"\s*\n\s*", ": ", raw.strip())
+    return re.sub(r"\s*:?\s*\$b\s*", ": ", one).replace(": [", " [").strip(" :")
+
+
 def book_of(number, xml):
     """What Gutenberg's record of one book says, or None for a record with no book in it"""
     ebook = ElementTree.fromstring(xml).find("pgterms:ebook", NS)
@@ -129,7 +135,7 @@ def book_of(number, xml):
                 if "LCSH" in str([m.attrib for m in d.findall("dcam:memberOf", NS)])]
     return {
         "id": number,
-        "title": re.sub(r"\s*\n\s*", ": ", (ebook.findtext("dcterms:title", "", NS) or "").strip()),
+        "title": catalogue_title(ebook.findtext("dcterms:title", "", NS) or ""),
         "authors": people("dcterms:creator"),
         "translators": people("marcrel:trl"),
         "languages": texts("dcterms:language/rdf:Description/rdf:value"),
@@ -266,23 +272,9 @@ def age_of(genres):
     return 16
 
 
-PALETTES = [
-    ("#7a1f3d", "#d9a441", "#fff1d6"), ("#1f3a5f", "#3f6fa3", "#fdf1d8"), ("#2d5a3d", "#7fb069", "#fff6e0"), ("#2b1d4e", "#7e5bd6", "#ffe9a8"),
-    ("#b63a1a", "#e2702f", "#fff3dc"), ("#0f5e63", "#1c8f8a", "#eafff7"), ("#13294b", "#2b4f86", "#f5e9c8"), ("#3b308f", "#5f50c4", "#ffd24a"),
-    ("#5b6b1e", "#8fa133", "#fdf8df"), ("#1b1f3b", "#c7c9d9", "#fff7d6"), ("#6e1414", "#b5301f", "#fbe6c9"), ("#123c3a", "#2f7f73", "#e9fff6"),
-    ("#3a2e2a", "#8a6f5a", "#f7ead8"), ("#7a5a1c", "#c49a3a", "#fff5d9"), ("#2c2233", "#6b4f7a", "#f3e6d0"), ("#12343f", "#2a6f7f", "#f1ead6"),
-]
-
-
-def draw_cover(page, slug, title, author):
-    """The cover, as pipeline/covers.py draws the hand-made ones, in colours and a motif chosen from the book's address"""
-    h = int(hashlib.sha256(slug.encode()).hexdigest(), 16)
-    bg, shape, ink = PALETTES[h % len(PALETTES)]
-    kind = list(C.SHAPES)[(h // len(PALETTES)) % len(C.SHAPES)]
-    size = 150 if len(title) <= 14 else 124 if len(title) <= 26 else 104 if len(title) <= 44 else 84
-    html = C.PAGE.format(rubik=C.FONTS["rubik"], figtree=C.FONTS["figtree"], bg=bg, ink=ink, size=size, title=title, author=author,
-                         shapes=C.SHAPES[kind].format(shape=shape, bg=bg))
-    page.set_content(html)
+def draw_cover(page, slug, title, author, genres, art=None):
+    """The cover pipeline/covers.py designs for the book, photographed"""
+    page.set_content(C.design(slug, title, author, genres, art))
     page.evaluate("document.fonts.ready.then(() => 1)")
     page.wait_for_timeout(150)
     return Image.open(io.BytesIO(page.locator(".cover").screenshot())).convert("RGB")
@@ -426,7 +418,7 @@ def main():
             if browser is None:
                 browser = p.chromium.launch(channel="chrome")
                 cover_page = browser.new_page(viewport={"width": 1080, "height": 1620})
-            im = draw_cover(cover_page, slug, title, author)
+            im = draw_cover(cover_page, slug, title, author, genres)
             for w in L.WIDTHS:
                 im.resize((w, w * 3 // 2), Image.LANCZOS).save(ROOT / ".assets" / "image" / "covers" / f"{slug}-{w}.webp", "WEBP",
                                                               quality=82 if w < 720 else 78, method=6)

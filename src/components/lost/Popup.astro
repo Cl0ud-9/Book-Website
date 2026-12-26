@@ -1,0 +1,57 @@
+---
+// "This page was torn out", one of the page-not-found designs: a pop-up book. The book itself is made by
+// scripts/lost/popup.js; the list below is what its last page can show.
+import { LIBRARY, bookUrl } from "../../lib/library";
+
+// The most read books, and enough for younger readers to fill the page in Kids mode
+const pool = new Set([...LIBRARY.slice(0, 40), ...LIBRARY.filter((b) => b.age === 0).slice(0, 24), ...LIBRARY.filter((b) => b.age === 10).slice(0, 12)]);
+const books = [...pool].map((b) => ({
+  slug: b.slug, href: bookUrl(b.slug), title: b.title, author: b.author, age: b.age, colour: b.colour, about: b.abstract, genre: b.genres[0], minutes: b.minutes,
+}));
+---
+<section class="p4" aria-labelledby="p4-title">
+  <div class="p4__rays" aria-hidden="true"></div>
+  <div class="p4__top"><a class="header__logo" href="./" aria-label="The Bookshelf, home"><svg class="header__logo-icon" aria-hidden="true"><use href="#i-logo"></use></svg><span class="header__logo-text">Bookshelf</span><span class="header__logo-sub" aria-hidden="true">The<br>library</span></a></div>
+  <div class="p4__stage" data-stage>
+    <canvas class="p4__fx" data-fx aria-hidden="true"></canvas>
+    <div class="p4__view" data-view><div class="p4__book" data-book></div></div>
+  </div>
+  <p class="p4__bubble" data-bubble role="status"></p>
+  <div class="p4__panel">
+    <div class="p4__words" aria-live="polite">
+      <h1 class="p4__title" id="p4-title" data-title>This page was torn out.</h1>
+      <p class="p4__note" data-note>Error 404. Poke the scenery, or drag the page to turn it.</p>
+    </div>
+    <div class="p4__turner">
+      <button class="p4__arrow is--back" type="button" aria-label="Previous page" data-prev>←</button>
+      <span class="p4__dots" data-dots></span>
+      <button class="p4__arrow" type="button" aria-label="Next page" data-next>→</button>
+      <span class="tag p4__found" data-found aria-live="polite" hidden></span>
+    </div>
+    <div class="p4__actions">
+      <button class="p4__btn is--turn" type="button" data-turn><span>Turn the page</span></button>
+      <button class="p4__btn is--shuffle" type="button" data-shuffle hidden><span>Shuffle<span class="p4__long">&nbsp;the books</span></span><i aria-hidden="true">↻</i></button>
+      <a class="p4__btn is--home" href="./"><i aria-hidden="true"></i><span>Take me home</span></a>
+    </div>
+  </div>
+  <script type="application/json" data-p4-books set:html={JSON.stringify(books).replace(/</g, "\\u003c")} />
+  <dialog class="p4c" data-card aria-labelledby="p4c-title">
+    <div class="p4c__veil" data-card-veil></div>
+    <div class="p4c__sheet" data-card-sheet>
+      <div class="p4c__slot" data-card-slot></div>
+      <div class="p4c__info" data-card-info>
+        <p class="p4c__line" data-card-line></p>
+        <h2 class="p4c__name" id="p4c-title" data-card-title></h2>
+        <p class="p4c__by" data-card-by></p>
+        <p class="p4c__chips"><span data-card-genre></span><span data-card-time></span></p>
+        <p class="p4c__about" data-card-about></p>
+        <div class="p4c__acts">
+          <a class="p4__btn is--read" data-card-read data-own-turn><span>Read this book</span></a>
+          <button class="p4__btn is--shuffle" type="button" data-card-next><span>Another one</span><i aria-hidden="true">↻</i></button>
+        </div>
+        <button class="p4c__back" type="button" data-card-back>fold it back in</button>
+      </div>
+    </div>
+    <p class="sr-only" role="status" data-card-live></p>
+  </dialog>
+</section>

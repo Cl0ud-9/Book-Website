@@ -64,3 +64,7 @@ a { color: var(--bookshelf-accent, currentColor) !important; text-decoration-thi
   content: ""; display: block; width: 2.7em; height: .5em; margin: 3em auto 0; opacity: .4;
   background: radial-gradient(circle, currentColor 0 .09em, transparent .1em) center / .9em .5em repeat-x;
 }
+
+/* Turning pages, a finger moving sideways is the reader's: left to the browser, a swipe to the right could leave the
+   book (its swipe to go back) */
+:root:not(.bookshelf-scroll) { touch-action: pan-y pinch-zoom; }

@@ -70,8 +70,16 @@ with sync_playwright() as p:
         # a chapter loaded after the switch takes the theme too
         page.keyboard.press("ArrowRight"); page.keyboard.press("ArrowRight"); page.keyboard.press("ArrowRight")
         page.mouse.wheel(0, 6000); page.wait_for_timeout(1500)
-        got = page.evaluate("""() => [...document.querySelectorAll('.epub-container iframe')].map(f => getComputedStyle(f.contentDocument.body).color)""")
-        say(all(c == WANT[ORDER[-1]][0] for c in got), f"{label}: later chapters keep {ORDER[-1]}: {got}")
+        # (a chapter still loading has no body to read a colour from: wait for it)
+        page.wait_for_function("() => { const f = [...document.querySelectorAll('.epub-container iframe')]; return f.length && f.every(x => x.contentDocument?.body?.querySelector('*')); }")
+        page.wait_for_timeout(500)
+        # (the colour fades in over .4s on a new chapter: give it time to arrive, then read it)
+        try:
+            page.wait_for_function("c => [...document.querySelectorAll('.epub-container iframe')].every(f => f.contentDocument?.body && getComputedStyle(f.contentDocument.body).color === c)", arg=WANT[ORDER[-1]][0], timeout=5000)
+        except Exception:
+            pass  # (the check below says what was there instead)
+        got = page.evaluate("""() => [...document.querySelectorAll('.epub-container iframe')].filter(f => f.contentDocument?.body).map(f => getComputedStyle(f.contentDocument.body).color)""")
+        say(got and all(c == WANT[ORDER[-1]][0] for c in got), f"{label}: later chapters keep {ORDER[-1]}: {got}")
 
     br = b
     # ---------- highlighting ----------

@@ -216,6 +216,7 @@ python pipeline/picks.py     # chooses the books of the month for the year ahead
 python pipeline/rights.py    # checks every author, translator, illustrator and cover painter is free in India too
 python pipeline/quotes.py    # finds each line in data/quotes.json in its book, for "Open at this line"
 python pipeline/covers.py    # draws covers for books whose painting is not yet free in India
+python pipeline/redraw.py    # draws the Gutenberg books' covers again (redraw.yml runs it when their design changes)
 python pipeline/listen.py    # finds each book's free LibriVox audiobook (data/librivox.json)
 python pipeline/fonts.py     # rebuilds the fonts from their sources (needs fonttools and brotli)
 python pipeline/social.py    # with npm run preview running: redraws the link previews and the home-screen icon
@@ -233,7 +234,7 @@ npm run test:e2e      # the browser checks below, against the built site (Python
 
 `npm run test:e2e -- check effects` runs only the suites named. They are in `tests/e2e`: `check` uses the site like a
 visitor, `effects` checks every hover effect after links, Back and Forward, `reader_check` the page colours and
-highlighting on a phone and a laptop, and `library_check` the filters, the shelves, lines and guides. Screenshots go
+highlighting on a phone and a laptop, `lost_check` the page-not-found designs, and `library_check` the filters, the shelves, lines and guides. Screenshots go
 to `test-results/`.
 
 `check` drags the shelf, hovers the genres, opens the questions, checks the feed, the account and privacy

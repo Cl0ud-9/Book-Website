@@ -1,22 +1,22 @@
 ---
-// A page that is not there. It stands alone (no scripts), linked from the site's root so it works at any address.
-import "../styles/main.css";
+// A page that is not there: one of the designs below, picked by app.js, never the one shown last time. Cloudflare serves
+// this file at whatever address was asked for, so its links are read from the site's root (`rooted`).
+import Heap from "../components/lost/Heap.astro";
+import Machine from "../components/lost/Machine.astro";
+import Popup from "../components/lost/Popup.astro";
+import Worm from "../components/lost/Worm.astro";
+import Base from "../layouts/Base.astro";
 ---
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | The Bookshelf</title>
-<meta name="description" content="This page of The Bookshelf does not exist.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="/image/logo.svg" type="image/svg+xml">
-</head>
-<body class="not-found">
-<main class="hero-xs is--yellow is--404">
-  <p class="not-found__code" aria-hidden="true">404</p>
-  <h1 class="hero-xs__title heading-l">This page wandered off</h1>
-  <p class="hero-xs__text">There is no book on this shelf. It may have been borrowed, or the address is wrong.</p>
-  <a class="button-alt is--magenta" href="/"><span class="button-alt__text-wrap"><span class="button-alt__bg"></span><span class="button-alt__text" data-button-alt-text>Back to the shelf</span></span><span class="button-alt__icon-wrap" aria-hidden="true"><span class="button-alt__bg"></span><svg class="button-alt__icon" viewBox="0 0 24 24"><path d="M4 12h15m-6-6.5L19.5 12 13 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span></a>
-</main>
-</body>
-</html>
+<Base name="not-found" path="404" title="Page not found | The Bookshelf" description="This page of The Bookshelf does not exist." withFooter={false} withHeader={false} rooted index={false}>
+<div data-lost>
+  <template data-kind="heap"><Heap /></template>
+  <template data-kind="machine"><Machine /></template>
+  <template data-kind="popup"><Popup /></template>
+  <template data-kind="worm"><Worm /></template>
+  <div class="lost-plain" data-lost-plain hidden>
+    <h1 class="heading-l">This page is not on the shelf</h1>
+    <p><a href="./">Go to the home page</a> or <a href="books">see all the books</a>.</p>
+  </div>
+  <noscript><div class="lost-plain"><h1 class="heading-l">This page is not on the shelf</h1><p><a href="./">Go to the home page</a> or <a href="books">see all the books</a>.</p></div></noscript>
+</div>
+</Base>

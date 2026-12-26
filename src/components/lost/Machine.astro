@@ -1,0 +1,65 @@
+---
+// "Wrong page. Hot date?", one of the page-not-found designs: a book machine that deals a blind date in wrapping paper.
+// scripts/lost/machine.js runs it; its shelf is machine.json.
+import { SPARKLE } from "../../lib/text";
+
+const REELS = [["4", "lost?"], ["0", "no page"], ["4", "oh dear"]];
+---
+<section class="machine-404" data-machine aria-labelledby="page-title">
+  <div class="m-rays" data-m-rays aria-hidden="true"></div>
+  <div class="m-page" data-m-page>
+    <div class="m-head"><a class="header__logo m-in" href="./" aria-label="The Bookshelf, home"><svg class="header__logo-icon" aria-hidden="true"><use href="#i-logo"></use></svg><span class="header__logo-text">Bookshelf</span><span class="header__logo-sub" aria-hidden="true">The<br>library</span></a><span class="m-stamp accent-note m-in" style="--d:.1s">error 404: page not on the shelf</span></div>
+    <div class="m-copy">
+      <h1 class="m-title heading-l" id="page-title"><span class="m-in" style="--d:.45s">Wrong page.</span><span class="m-in m-hot" style="--d:.6s">Hot date?</span></h1>
+      <p class="m-lede hero-xs__text m-in" style="--d:.75s">That address leads nowhere, but our machine can set you up on a blind date with a book.</p>
+      <p class="m-note accent-note m-in" style="--d:.9s" data-m-note>pull the lever, no strings (just twine) →</p>
+    </div>
+    <div class="m-ways m-in" style="--d:1s"><a class="m-btn is--home" href="./"><span>Take me home</span><i aria-hidden="true">→</i></a></div>
+
+    <div class="m-bay" data-m-bay>
+      {[1, 2, 3, 4, 5].map((n) => <svg class={`m-spark is--${n}`} viewBox="-12 -12 24 24" aria-hidden="true"><path d={SPARKLE} /></svg>)}
+      <div class="m-machine" data-m-machine>
+        <div class="m-shadow"></div>
+        <div class="m-drop" data-m-drop>
+          <div class="m-foot" style="left:58px"></div><div class="m-foot" style="left:352px"></div>
+          <div class="m-top"><svg class="m-marquee" data-m-marquee viewBox="0 0 418 170" role="img" aria-label="404"></svg></div>
+          <div class="m-body">
+            <div class="m-sign" data-m-sign>BLIND DATE BOOKS</div>
+            <div class="m-win" aria-hidden="true">{REELS.map(([d]) => <div class="m-reel"><div class="m-strip"><div class="m-cell"><span class="m-digit">{d}</span></div></div></div>)}</div>
+            <div class="m-caps">{REELS.map(([, word]) => <button type="button" class="m-cap" data-m-cap aria-pressed="false" disabled>{word}</button>)}</div>
+            <button class="m-go" type="button" data-m-go>SPIN!</button>
+            <div class="m-chute" aria-hidden="true"><p data-m-chute>your date<br>drops here</p><div class="m-mini" data-m-mini>psst!</div></div>
+          </div>
+          <button type="button" class="m-lever" data-m-lever aria-label="Pull the lever to get a mystery book"><span class="m-socket"></span><span class="m-stick" data-m-stick></span><span class="m-knob" data-m-knob></span></button>
+          <span class="m-pullme" aria-hidden="true">pull<br>me!<br>↓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="m-stage" data-m-stage role="dialog" aria-modal="true" aria-labelledby="m-heading" inert>
+    <div class="m-rays" aria-hidden="true"></div>
+    <div class="m-parcel" data-m-parcel>
+      <a class="m-book" data-m-link data-own-turn tabindex="-1"><img data-m-cover alt="" width="360" height="540"></a>
+      <div class="m-wrap" data-m-top></div>
+      <div class="m-wrap" data-m-bottom></div>
+      <div class="m-guide" aria-hidden="true"></div>
+    </div>
+    <div class="m-info">
+      <p class="m-kick accent-note" data-m-kicker></p>
+      <h2 class="heading-m" id="m-heading" data-m-heading></h2>
+      <p class="m-by accent-note m-done-only" data-m-by></p>
+      <p class="m-chips m-done-only"><span data-m-genre></span><span data-m-time></span></p>
+      <p class="m-about accent-note m-done-only" data-m-about></p>
+      <div class="m-row" data-m-tearrow>
+        <button class="m-btn is--ticket is--go" type="button" data-m-tear><span>Tear it open</span><i aria-hidden="true">✂</i></button>
+      </div>
+      <div class="m-row m-done-only">
+        <a class="m-btn is--ticket is--go" data-m-read data-own-turn><span>Read this book</span><i aria-hidden="true">→</i></a>
+        <button class="m-btn is--ball" type="button" data-m-again><span>Spin again</span><i aria-hidden="true">↻</i></button>
+      </div>
+      <button class="m-back accent-note" type="button" data-m-close>back to the machine</button>
+    </div>
+  </div>
+  <p class="sr-only" role="status" data-m-say></p>
+</section>
