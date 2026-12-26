@@ -302,11 +302,9 @@ import { opening } from "./opening.js";
     const carried = root.classList.contains("is-carried");
     gsap.set(transitionLogo, carried ? { scale: 1, rotate: 0, autoAlpha: 1 } : { scale: 0, rotate: -64, autoAlpha: 0 });
     root.classList.remove("is-carried");
-    // The page's first script (the boot script in Base.astro) decided whether the squiggle opens this visit: only on
-    // the home page, on the first page of a visit. Everywhere else the page is already showing as it arrived, so
-    // nothing is hidden and played in again.
+    // The page's first script (the boot script in Base.astro) decided whether the opening plays: every load of the home
+    // page. Everywhere else the page is already showing as it arrived, so nothing is hidden and played in again.
     const covered = root.classList.contains("is-loading");
-    try { sessionStorage.setItem("bookshelf:opened", "1"); } catch { /* no storage */ }
     if (reducedMotion() || !covered) {
       hideSnake();
       root.classList.remove("is-loading");
@@ -314,30 +312,17 @@ import { opening } from "./opening.js";
       showPage();
       return reducedMotion() ? Promise.resolve() : firstLoadReady(container);
     }
-    // On a visitor's first ever opening (the boot script again decides), little books make the logo first, while the
-    // squiggle still covers the screen
-    const books = root.classList.contains("is-welcome");
+    // little books make the logo first, while the squiggle still covers the screen
+    const books = !carried;
     const logo = header.querySelector(".header__logo");
-    if (books) {
-      try { localStorage.setItem("bookshelf:welcomed", "1"); } catch { /* no storage */ }
-      logo.style.visibility = "hidden";
-    }
-    root.classList.remove("is-welcome");
+    if (books) logo.style.visibility = "hidden";
     gsap.set(header, { yPercent: books ? 0 : -100 });
     const play = pageIntro(container);
     root.classList.add("is-ready");
     root.classList.remove("is-loading");
     const tl = gsap.timeline({ paused: true });
-    if (carried) {
-      hideLogo(tl, 0, 0.1);
-      uncover(tl, 0, 0.1);
-    } else if (books) {
-      uncover(tl, 0, 0.1);
-    } else {
-      uncover(tl, 0, 0.65);
-      showLogo(tl, 0);
-      hideLogo(tl, 0);
-    }
+    if (carried) hideLogo(tl, 0, 0.1);
+    uncover(tl, 0, 0.1);
     tl.call(() => showPage(), null, books ? 0.85 : 1.3);
     // The text and the header carry on by themselves: Barba treats the transition as finished when this promise
     // resolves, and while one is running it answers the back button with a full page reload

@@ -1,4 +1,4 @@
-/* The first opening, played once to each visitor: a book lands and opens, nine little books spring out of its pages, one letter of
+/* The opening, played whenever the home page is loaded: a book lands and opens, nine little books spring out of its pages, one letter of
    "Bookshelf" on each, they stand in a row and turn over into the word, and the big book becomes the logo's own. app.js
    then flies the logo to its place in the header. A tap, a key or turning the screen skips to the end of it */
 

@@ -9,8 +9,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and the versi
 
 ### Added
 
-- A first opening: on a first visit, little books spring from a big one and turn into the Bookshelf logo, which flies to
-  its place in the header. A tap or a key skips it.
+- A new opening for the home page: little books spring from a big one and turn into the Bookshelf logo, which flies to
+  its place in the header. It plays each time the page is opened or refreshed, and a tap or a key skips it.
 
 ### Changed
 
