@@ -17,7 +17,7 @@
 <br>
 
 <p align="center">
-  <img src="docs/img/tour.webp" alt="The opening: a fat violet squiggle covers the screen, the logo springs in, and the squiggle slithers away to reveal the home page; then All books, a book's page, and the book open in the reader" width="640">
+  <img src="docs/img/tour.webp" alt="The opening: little books spring from a big one, line up on a shelf and turn into the Bookshelf logo, and a violet squiggle slithers away to reveal the home page; then All books, a book's page, and the book open in the reader" width="640">
 </p>
 
 The Bookshelf is a free library of the classics with a loud, warm personality: heavy type, handwritten notes,
@@ -30,14 +30,16 @@ moved to Astro and TypeScript in version 4.
 |---|---|
 | [Home](https://the-bookshelf.cl0ud-9.workers.dev/) | Where to start, on a draggable shelf; the books you are reading; a line of the day; how it works; a book that opens as you scroll; the genres; questions; the book of the month and why it was chosen. |
 | [All books](https://the-bookshelf.cl0ud-9.workers.dev/books) | All 939 books, most read first: fiction or non-fiction, a genre or the From India shelf, a mood and a length, searchable by title, author or genre (accents optional), sorted by title or length. The choice is kept in the address, so it can be shared. |
-| [Genres](https://the-bookshelf.cl0ud-9.workers.dev/genres.html) | A shelf for each genre, fiction and non-fiction, and one of classics from India, its most read books first, to scroll or drag sideways. |
-| [Questions](https://the-bookshelf.cl0ud-9.workers.dev/faq.html) | Every question, by topic, with a list of topics that follows you down the page and marks the one you are reading. |
-| [A book](https://the-bookshelf.cl0ud-9.workers.dev/book-pride-and-prejudice.html) | Every book has its own page: a 3D copy that leans towards the pointer, its description, details and edition, Read now, the EPUB download, Kindle and Kobo editions, a free LibriVox audiobook where there is one, Keep for offline reading, Before you start (who's who and what to know, with no spoilers) and Lines worth knowing for the most read books, and three related books. |
-| [The reader](https://the-bookshelf.cl0ud-9.workers.dev/read.html?book=pride-and-prejudice) | The book itself, in the page: its cover swings open, then pages turn on a laptop and scroll on a phone, with contents, highlights and notes, a word's meaning, text size, three page colours and three typefaces (Literata, made for reading on screens, by default). It remembers your place. |
-| [Your reading](https://the-bookshelf.cl0ud-9.workers.dev/reading.html) | Your week of reading, the books you are reading, your notes, the books kept for offline reading and the ones you finished, with Back up and Restore. |
-| [Your account](https://the-bookshelf.cl0ud-9.workers.dev/account.html) | Optional, and only once accounts are switched on (see below): sign in with Google or an email address, choose a name, a colour and a mark, and your reading is on every device you sign in on. |
-| [A reader's page](https://the-bookshelf.cl0ud-9.workers.dev/profile.html) | For readers who share it: their name and mark, what they are reading and have finished, their reading time and, if they choose, the lines they highlighted. Never their notes. |
-| [Privacy](https://the-bookshelf.cl0ud-9.workers.dev/privacy.html) | What is kept about you, where, and how to remove it. |
+| [Genres](https://the-bookshelf.cl0ud-9.workers.dev/genres) | A shelf for each genre, fiction and non-fiction, and one of classics from India, its most read books first, to scroll or drag sideways. |
+| [Questions](https://the-bookshelf.cl0ud-9.workers.dev/faq) | Every question, by topic, with a list of topics that follows you down the page and marks the one you are reading. |
+| [A book](https://the-bookshelf.cl0ud-9.workers.dev/book-pride-and-prejudice) | Every book has its own page: a 3D copy that leans towards the pointer, its description, details and edition, Read now, the EPUB download, Kindle and Kobo editions, a free LibriVox audiobook where there is one, Keep for offline reading, Before you start (who's who and what to know, with no spoilers) and Lines worth knowing for the most read books, and three related books. |
+| [Find your next book](https://the-bookshelf.cl0ud-9.workers.dev/start) | Tap a few covers, answer three quick questions, and get a shelf picked for you. It is worked out in your browser; your answers stay on your device. |
+| [The reader](https://the-bookshelf.cl0ud-9.workers.dev/read?book=pride-and-prejudice) | The book itself, in the page: its cover swings open, then pages turn on a laptop and scroll on a phone, with contents, highlights and notes, a word's meaning, text size, three page colours and three typefaces (Literata, made for reading on screens, by default). It remembers your place. |
+| [Your reading](https://the-bookshelf.cl0ud-9.workers.dev/reading) | Your week of reading, the books you are reading, your notes, the books kept for offline reading and the ones you finished, with Back up and Restore. |
+| [Your account](https://the-bookshelf.cl0ud-9.workers.dev/account) | Optional, and only once accounts are switched on (see below): sign in with Google or an email address, choose a name, a colour and a mark, and your reading is on every device you sign in on. |
+| [A reader's page](https://the-bookshelf.cl0ud-9.workers.dev/profile) | For readers who share it: their name and mark, what they are reading and have finished, their reading time and, if they choose, the lines they highlighted. Never their notes. |
+| [Privacy](https://the-bookshelf.cl0ud-9.workers.dev/privacy) | What is kept about you, where, and how to remove it. |
+| [Page not found](https://the-bookshelf.cl0ud-9.workers.dev/a-page-that-is-not-there) | Shown at any address with no page: one of four to play with (a collapsed shelf, a bookworm, a blind date with a book, a pop-up book), never the same one twice running. |
 
 ## The details
 
@@ -46,6 +48,9 @@ moved to Astro and TypeScript in version 4.
   <img src="docs/img/genres.jpg" alt="The genre list: Fantasy under the pointer turns handwritten while four covers pop out around it" width="49%">
 </p>
 
+- **The opening.** Loading the home page, a book drops in and opens, nine little books spring out of its pages, line up
+  on a shelf under a string of lights and turn over into the word Bookshelf, and the logo flies to its place in the
+  header. A tap or a key skips to the end.
 - **Page transitions.** A fat violet squiggle draws itself across the screen, the logo springs in, the next page
   loads behind it, and the squiggle slithers off again (Barba, DrawSVG). It is scaled evenly and cropped, so its ends
   stay round on any screen shape. Going back or forward swaps the page at once: phones already animate those moves
@@ -55,12 +60,15 @@ moved to Astro and TypeScript in version 4.
   measured overlap. Books are set in Literata, a serif drawn for long reading on screens. Headings stretch in word by
   word, notes tumble in letter by letter, and button letters dip and spring back; fades never use the springy easing,
   which made things flicker out and back.
-- **A real library.** Almost all the books are Standard Ebooks editions: carefully proofread, beautifully typeset and
-  released into the public domain, with covers made from public-domain paintings. A few classics from India come from
-  Project Gutenberg. Every one is also out of copyright in India (the author's life plus 60 years), and so are its
-  translator, illustrator and cover painter: `pipeline/rights.py` checks each of them, and where a cover painting is still
-  under copyright in India the book gets a cover drawn here (`pipeline/covers.py`). So authors such as Agatha Christie,
-  and Seneca's letters in a translation by a man who died in 1969, are left out.
+- **A real library.** 939 books from two sources. Just over half are Standard Ebooks editions: carefully proofread,
+  beautifully typeset, released into the public domain, with covers made from public-domain paintings. The rest are
+  Project Gutenberg's most downloaded books, with the Indian classics among them. Every one is out of copyright in India
+  (the author's life plus 60 years) as well as the United States, and so are its translator, illustrator and cover
+  painter. So authors such as Agatha Christie, and Seneca's letters in a translation by a man who died in 1969, are left
+  out.
+- **Covers of their own.** A book with no painting that may be used gets a cover drawn for this site: its title and
+  author in the site's type, under drawings chosen for what it is about, in one of many colours and layouts. No two
+  books share their main drawing. Gutenberg books whose old artwork is out of copyright keep that instead.
 - **A reader in the page.** epub.js shows the book itself. It opens with the book's own cover, which swings open on
   the desk. On a wide screen the book lies open on two facing pages with a spine between them, and each turn lifts a
   leaf across the spine; on one page at a time (a phone, a narrow window) a corner curls over like paper, and a swipe
@@ -101,6 +109,8 @@ moved to Astro and TypeScript in version 4.
   covers pop out around it and drift with the pointer.
 - **Books you can open.** Each book page has a 3D copy that follows the pointer, and downloading a book sets off a
   burst of confetti.
+- **For families.** Every book has a suggested age and notes on what is inside (a guide, not a certified rating), and
+  Kids mode hides books for older readers until a PIN is given.
 - **Little things.** Background shapes that breathe, stickers that slap on, a ring of text that turns as you scroll,
   a tagline that runs along a curve, ribbons that reverse when you scroll up, a shower of confetti in the brand
   colours, stickers you can fling with the pointer (Inertia), a footer that slides out from under the page with a
@@ -109,6 +119,10 @@ moved to Astro and TypeScript in version 4.
 <p align="center">
   <img src="docs/img/open-book.jpg" alt="The end of the scroll scene: the book has opened and the page reads Get lost in a good book" width="49%">
   <img src="docs/img/book.jpg" alt="A book page: a 3D copy of Pride and Prejudice beside its title, Read now and Download EPUB" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/img/covers.jpg" alt="Six covers drawn for the site: The Great Gatsby with a cocktail glass, Twenty-Two Goblins, The Mummy, The Wind in the Willows with a frog prince, A Princess of Mars with a sword and Red Harvest with a revolver" width="100%">
 </p>
 
 <p align="center">
@@ -131,20 +145,14 @@ moved to Astro and TypeScript in version 4.
 - **Smooth on a phone.** Measured frame by frame on a real Android phone (Chrome, 60 Hz): scrolling the home page
   drops about one frame in nine, down from one in four, and page changes, the menu and going back hold 60 fps. Text is
   put back together once it has landed, only what moves gets a layer of its own, the background shapes rest while you
-  scroll, and the curved tagline moves letter by letter on the graphics card. The opening does its heavy setup while
-  the squiggle still covers a still screen.
-- **Fast anyway.** Fonts and libraries are served with the site, so it makes no requests to other servers (only
-  signing in talks to Firebase). The site's fonts are cut down to the characters used (50 KB together), the reader's
-  Literata loads only with a book, and the covers are WebP in four widths. Lighthouse on a phone, on the live site:
-
-  | Page | Performance | Accessibility | Best practices | SEO | Downloads |
-  |---|---|---|---|---|---|
-  | Home | 81 to 96 | 100 | 100 | 100 | 687 KB |
-  | All books | 89 to 91 | 100 | 100 | 100 | 545 KB |
-  | A book page | 70 to 98 | 100 | 100 | 100 | 489 KB |
-  | The reader | 70 to 97 | 100 | 100 | 100 | 1,073 KB, most of it the book |
-
-  Measured on GitHub Pages, before the move to Cloudflare; performance swung from run to run there, and the painted covers weigh more than the old flat drawings did.
+  scroll, and the curved tagline moves letter by letter on the graphics card. The opening waits for the page's heavy
+  setup to finish, behind a still screen, before it starts.
+- **Fast anyway.** Fonts and libraries are served with the site, so reading it makes no requests to other servers
+  (only signing in, which talks to Firebase, looking up a word, which asks Wiktionary, and visit counting, if switched on,
+  with GoatCounter). The site's fonts are cut down to
+  the characters used, the reader's Literata loads only with a book, and the covers are WebP in two widths. Each deploy
+  runs Lighthouse in its phone mode on seven pages and stops if performance falls below 80, accessibility or SEO below
+  95, or the largest paint, blocking time or layout shift passes its limit ([`.lighthouserc.json`](.lighthouserc.json)).
 
 ## Run it
 
@@ -163,9 +171,6 @@ release, and `.assets/` is the local copy (`npm run assets:pull`; a push uploads
 set can grow past the 2 GB a file on a release can hold). `python pipeline/library.py` can also fetch them from Standard
 Ebooks (slowly: it keeps to their limits).
 
-An unfinished port of the original site to Angular, from the same course, is kept on the
-[`angular-port`](https://github.com/Cl0ud-9/The-Bookshelf/tree/angular-port/angular) branch.
-
 ## Using the original fonts
 
 The design follows a site set in Champ, Degular and Hello Organichand. Those are paid fonts, licensed to that site,
@@ -180,18 +185,24 @@ script fetches each book's details, cover and EPUB (slowly, and only once: they 
 page from what it fetched (`data/books.json`, checked against a schema in `src/lib/library.ts` on every build). What
 the home page features is `FEATURED` in `src/lib/library.ts`.
 
-**How the shelf grows by itself.** `.github/workflows/grow.yml` runs every morning. It takes the next few books from
-`pipeline/queue.json` (Standard Ebooks' most read, with genres, moods and ages written by hand ahead of time) and the next
-of Project Gutenberg's most downloaded English books (`pipeline/gutenberg_feed.py`, whose genres, moods and ages are worked
-out from Gutenberg's own shelves, subjects and summaries, cautiously, and marked as such on the book's page). Every book is
-checked first: everyone who wrote or translated it must have died in 1965 or before, so it is free in India as well as the
-United States (`pipeline/rights.py`, and for Gutenberg its catalogue's death years; anonymous books and books with a date
-missing are left out), and it must not already be on the shelf (`pipeline/names.py`). Gutenberg's text-only EPUB is kept
-as it is, licence page and all, with a cover drawn for the site. The daily numbers are the repository variables
-`GROW_BOOKS` (10) and `GROW_GUTENBERG` (50). `tests/pipeline_check.py` tests these rules. The All books page builds its
-cards a batch at a time from `catalogue.json`, so the page does not grow with the shelf. Every file on the site counts against
-Cloudflare's free plan (20,000), so a book is kept small: its page, its EPUB and a cover in two sizes (and, for the hand-chosen
-ones, a link-preview picture; an automatic book's cover is its preview). That is 4 or 5 files a book, room for about 4,800 books.
+**How the shelf grows by itself.** `.github/workflows/grow.yml` runs every morning. It adds the next of Project
+Gutenberg's most downloaded English books (`pipeline/gutenberg_feed.py`, whose genres, moods and ages are worked out
+from Gutenberg's own shelves, subjects and summaries, cautiously, and marked as such on the book's page), and any
+Standard Ebooks still waiting in `pipeline/queue.json`, with genres, moods and ages written by hand ahead of time. Every
+book is checked first: everyone who wrote or translated it must have died in 1965 or before, so it is free in India as
+well as the United States (`pipeline/rights.py`, and for Gutenberg its catalogue's death years; anonymous books and
+books with a date missing are left out), and it must not already be on the shelf (`pipeline/names.py`). Gutenberg's
+text-only EPUB keeps its text and licence page, with the site's cover in place of its own. The daily numbers are the
+repository variables `GROW_BOOKS` (10) and `GROW_GUTENBERG` (50). The All books page builds its cards a batch at a time
+from `catalogue.json`, so the page does not grow with the shelf. Every file on the site counts against Cloudflare's free
+plan (20,000), so a book is kept small: its page, its EPUB and a cover in two sizes (and, for the hand-chosen ones, a
+link-preview picture; an automatic book's cover is its preview). That is 4 or 5 files a book, room for about 4,800
+books.
+
+**Covers.** The drawings for each book are listed in `data/cover-scenes.json` (a book added later is given one by its
+title); the old artwork used instead, with its artist, in `data/cover-art.json`. Changing either, or
+`pipeline/covers.py`, and pushing it runs `.github/workflows/redraw.yml`, which draws the covers again, puts them on the
+release and publishes the site.
 
 **How the books are ranked.** Standard Ebooks lists its whole catalogue by how often each book is downloaded there;
 the library script records each book's place in that list (`popularity`), and the site orders by it: All books,
@@ -215,8 +226,8 @@ python pipeline/gutenberg_feed.py   # adds the next of Project Gutenberg's most 
 python pipeline/picks.py     # chooses the books of the month for the year ahead (data/picks.json)
 python pipeline/rights.py    # checks every author, translator, illustrator and cover painter is free in India too
 python pipeline/quotes.py    # finds each line in data/quotes.json in its book, for "Open at this line"
-python pipeline/covers.py    # draws covers for books whose painting is not yet free in India
-python pipeline/redraw.py    # draws the Gutenberg books' covers again (redraw.yml runs it when their design changes)
+python pipeline/covers.py    # draws the hand-chosen books' own covers into data/covers (Playwright, Google Chrome)
+python pipeline/redraw.py    # draws every site cover again into .assets/ (redraw.yml runs it when their design changes)
 python pipeline/listen.py    # finds each book's free LibriVox audiobook (data/librivox.json)
 python pipeline/fonts.py     # rebuilds the fonts from their sources (needs fonttools and brotli)
 python pipeline/social.py    # with npm run preview running: redraws the link previews and the home-screen icon
@@ -229,6 +240,7 @@ Before a change goes in:
 npm run check         # type-checks the pages, components and scripts
 npm run build
 npm run check:links   # every local link, image, font and cover size in dist/ exists
+python tests/pipeline_check.py   # the rules that grow the shelf (needs pillow and playwright)
 npm run test:e2e      # the browser checks below, against the built site (Python, Playwright and Google Chrome)
 ```
 
@@ -264,14 +276,15 @@ out and deletes.
 ## How it is published
 
 Every pull request and push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml): the type check,
-the build, the link check and the browser checks. Every push to `main` also runs
+the build, the link check, the pipeline's rules and the browser checks. Every push to `main` also runs
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): it fetches the books and covers from the
 `library-assets` release, builds the site for the day (for the book of the month), checks every local link, runs
-Lighthouse in its phone mode on six pages (three runs each, budgets in [`.lighthouserc.json`](.lighthouserc.json)), and
+Lighthouse in its phone mode on seven pages (three runs each, budgets in [`.lighthouserc.json`](.lighthouserc.json)), and
 publishes `dist/` to Cloudflare Workers as static files ([`wrangler.jsonc`](wrangler.jsonc); no Worker code runs). A
 broken link, or a page that falls below its speed or accessibility budget, stops the deploy. It also runs on the first
 of every month. `public/_headers` sets how long browsers keep each kind of file. Pages have clean addresses (`/books`
-serves `books.html`), and an old link ending in `.html` is sent on to the clean one.
+serves `books.html`), and an old link ending in `.html` is sent on to the clean one. The old GitHub Pages address sends
+its visitors here ([`.github/workflows/old-site.yml`](.github/workflows/old-site.yml)).
 
 **Setting up Cloudflare (free).** A deploy by hand, from your own computer, needs only `npx wrangler@4.152.0 login`
 once, then `npm run build` and `npx wrangler@4.152.0 deploy`. For the workflow:
@@ -327,20 +340,22 @@ not to be tracked are not counted at all.
   ordinary illustrations only (3.7 and 4.1 MB); the text is untouched. A book whose EPUB the library script has not
   copied yet is read from Standard Ebooks (it limits how many a day it hands out).
 - **The motion takes a moment.** The opening animation runs before the page is fully shown, which costs some time on a
-  slow phone. Reduced motion skips it.
+  slow phone. A tap skips it, and reduced motion leaves it out.
 
 ## Project structure
 
 ```text
-src/pages/          every page (index, books, genres, faq, book-[slug] for each book, read, reading, account, profile,
-                    login, signup, privacy, 404) and feed.xml, sitemap.xml and manifest.webmanifest
+src/pages/          every page (index, books, genres, faq, book-[slug] for each book, start, read, reading, account,
+                    profile, login, signup, privacy, 404), feed.xml, sitemap.xml, the web manifest and the JSON
+                    files pages fetch
 src/layouts/        Base.astro: the head, header, footer and page transition every page shares
 src/components/     the parts pages are made of: covers, cards, the 3D book, buttons, the menu, accordions, ribbons
 src/lib/            the data the pages are built from: the books (checked against a schema), genres, moods, the book
                     of the month, questions, icons, shapes and text helpers
-src/styles/         main.css (every style: tokens, the fluid type scale, components and sections) and
-                    reader-content.css (added inside a book while it is read)
-src/scripts/        app.js (transitions, smooth scrolling and every animation), account.js and account-page.js
+src/styles/         main.css (every style: tokens, the fluid type scale, components and sections), lost/ (one per
+                    page-not-found design) and reader-content.css (added inside a book while it is read)
+src/scripts/        app.js (transitions, smooth scrolling and every animation), opening.js (the home page's
+                    opening), lost/ (the page-not-found designs), taste.js (find your next book), kids.js, account.js and account-page.js
                     (accounts), reader.js and reader-notes.js (the reader, loaded only on read.html), notes-store.js
                     (highlights and notes, in IndexedDB), your-reading.js, firebase.ts (the parts of Firebase used)
 src/assets/fonts/   Rubik, Figtree, Gochi Hand and Literata, Latin subset, built by pipeline/fonts.py
@@ -348,8 +363,9 @@ src/icons/          Lucide icons, inlined in every page
 src/sw.template.js  the service worker; the build fills in the files it keeps
 public/             image/ (the logo and home-screen icons), and _headers (caching, for Cloudflare)
 wrangler.jsonc      how Cloudflare serves the built site
-data/               books.json, picks.json, quotes.json, guides.json, moods.json, librivox.json: written by the pipeline
-pipeline/           the Python scripts that fetch the books and make covers, fonts, lines and link previews
+data/               the shelf (books.json) and what goes with it: picks, quotes, guides, moods, ages, audiobooks and
+                    rights, the Gutenberg list, and the covers' drawings and artwork
+pipeline/           the scripts that fetch the books and make covers, fonts, lines and link previews
 integrations/       build steps: copying .assets/ into the site, and writing the service worker
 tests/              links.mjs, the browser checks (e2e/), and the page-by-page comparison with version 3 (parity/)
 firebase/           firestore.rules: who may read and write what in the accounts database
@@ -362,7 +378,8 @@ firebase/           firestore.rules: who may read and write what in the accounts
 **Source-available**: Copyright 2023-2026 Cloud/9, all rights reserved. You can read the code, run it yourself and
 fork it to contribute back. Redistributing it, hosting copies, using it for a business or using it to train AI models
 is not allowed without written permission. See [LICENSE](LICENSE). The libraries and fonts keep their own licenses,
-listed in [NOTICE](NOTICE). See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and
+listed in [NOTICE](NOTICE). The drawings on the covers are from
+[game-icons.net](https://game-icons.net) by Lorc, Delapouite and contributors (CC BY 3.0). See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and
 [CHANGELOG.md](CHANGELOG.md).
 
 <br>
