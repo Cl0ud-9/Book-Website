@@ -89,6 +89,7 @@ DENY = ("erotic", "pornograph", "sexual", "sexology", "prostitut", "occult", "wi
 LATIN = re.compile(r"^[\u0000-ɏ‘’“”–—…•· ]*$")
 
 
+LONG_TITLE = 50  # past this, a title with a subtitle is shown without it
 SLUG_WORDS = 100  # most characters of a title that go into a book's address
 BUDGET = 35 * 60  # seconds a run may take: past that it stops and keeps what it has (a slow Gutenberg must not run the job to its limit, losing everything)
 
@@ -183,9 +184,14 @@ SMALL = {"a", "an", "the", "of", "in", "on", "and", "or", "but", "for", "to", "a
 
 
 def short_title(title):
-    """"Frankenstein; or, The modern Prometheus" is Frankenstein on the shelf; "…, Complete" is the book; a title Gutenberg set
-    in lower case ("Twenty years after") is capitalised as a title is"""
+    """"Frankenstein; or, The modern Prometheus" is Frankenstein on the shelf; "…, Complete" is the book; "Peter Pan [Peter and
+    Wendy]" is Peter Pan and "Marigold: A Story" is Marigold; a long title loses its subtitle; a title Gutenberg set in lower case
+    ("Twenty years after") is capitalised as a title is"""
     main = re.split(r";| or,? |\s--\s", title)[0].strip()
+    main = re.sub(r"\s*\[[^\]]*\]", "", main)
+    head, colon, tail = main.partition(": ")
+    if colon and (len(main) > LONG_TITLE or re.match(r"(an? |being )", tail.lower())):
+        main = head
     main = re.sub(r",? *\(?\b(complete|illustrated|annotated|unabridged)\b\)?$", "", main, flags=re.I).strip()
     main = re.sub(r"\s+", " ", main).rstrip(".,:;—–- ")
     words = main.split(" ")
@@ -243,8 +249,12 @@ def genres_of(book):
     return ordered[:3], ""
 
 
+# a full stop after an initial ("J. M. Barrie") or a short form ("Dr.") does not end a sentence
+NOT_AN_END = "".join(rf"(?<!\b{w}\.)" for w in ("[A-Z]", "Mr", "Mrs", "Dr", "St", "Jr", "Sr", "Rev", "Capt", "Col", "Gen", "Lt", "Mt", "Prof"))
+
+
 def sentences(text):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z“\"])", re.sub(r"\s+", " ", text).strip()) if s.strip()]
+    return [s.strip() for s in re.split(r"(?<=[.!?])" + NOT_AN_END + r"\s+(?=[A-Z“\"])", re.sub(r"\s+", " ", text).strip()) if s.strip()]
 
 
 def describe(book, title, author):
@@ -258,7 +268,7 @@ def describe(book, title, author):
         return raw[:140], [raw], False
     parts = sentences(raw)
     # the first sentence usually only says what it is and when it was published; the second says what it is about
-    line = parts[1] if len(parts) > 1 and len(parts[0]) < 110 else parts[0]
+    line = parts[1] if len(parts) > 1 and (len(parts[0]) < 110 or re.match(r'".*?" by ', parts[0])) else parts[0]
     if len(line) > 150:
         line = line[:147].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     return line, [raw], automatic

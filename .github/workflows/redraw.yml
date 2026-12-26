@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [pipeline/covers.py, pipeline/redraw.py, data/cover-art.json, .github/workflows/redraw.yml]
+    paths: [pipeline/covers.py, pipeline/redraw.py, data/cover-art.json, data/cover-scenes.json, data/cover-icons.json, "data/covers/**", .github/workflows/redraw.yml]
 permissions:
   contents: write
 concurrency:

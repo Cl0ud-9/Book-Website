@@ -10,6 +10,11 @@ version, to third-party-licenses.md, which is published with the site.
 Rubik, Figtree (upright and italic), Gochi Hand and Literata, in src/assets/fonts (subset to Latin; Literata fixed at
 its text optical size): SIL Open Font License 1.1, https://openfontlicense.org.
 
+The drawings on the covers made for Project Gutenberg's books (data/cover-icons.json, and the cover pictures made from
+them) are icons from game-icons.net by Lorc, Delapouite and its other contributors, under the Creative Commons Attribution
+3.0 License (https://creativecommons.org/licenses/by/3.0/), recoloured and arranged here. The covers' licence does not
+change the books' own.
+
 Lucide icons, in src/icons and inlined in every page: ISC License, https://lucide.dev. See src/icons/LICENSE.
 
 The books in books/ and their covers in image/covers are Standard Ebooks editions (https://standardebooks.org). The

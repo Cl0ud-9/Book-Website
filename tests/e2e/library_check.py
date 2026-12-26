@@ -62,7 +62,7 @@ with sync_playwright() as p:
 
         # a card the browser builds (from catalogue.json, as the list is scrolled) is the card the page was built with
         page.goto(BASE + "books.html"); page.wait_for_selector(".book-card"); page.wait_for_timeout(1500)
-        squash = r"""el => el && el.outerHTML.replace(/>\s+</g, '><').replace(/\s+/g, ' ').replace(' is--waiting', '').replace(' is--rising', '').replace(/ loading="(lazy|eager)"/, '').replace('class="book-card "', 'class="book-card"')"""
+        squash = r"""el => el && el.outerHTML.replace(/>\s+</g, '><').replace(/\s+/g, ' ').replace(' is--waiting', '').replace(' is--rising', '').replace(/ loading="(lazy|eager)"/, '').replace('class="book-card "', 'class="book-card"').replace(/ style="([^"]*)"/g, (_, css) => ' style="' + css.replace(/\s*([:;])\s*/g, '$1').replace(/;$/, '') + '"')"""
         built = [x["slug"] for x in sorted(L, key=lambda x: x["popularity"] or 10_000)[:3]]
         server = [page.evaluate(squash, page.locator(f"#book-{slug}").element_handle()) for slug in built]
         page.goto(BASE + "books.html?sort=title"); page.wait_for_selector(".book-card"); page.wait_for_timeout(1000)

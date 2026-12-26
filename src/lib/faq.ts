@@ -69,7 +69,7 @@ export const FAQ_TOPICS: readonly (readonly [key: string, name: string, colour: 
       "Two places. Most are Standard Ebooks editions: public-domain classics carefully proofread and typeset by volunteers, "
       + "with covers made from public-domain paintings, and chosen by hand. The rest come from Project Gutenberg, the most "
       + "downloaded English books there, which are added automatically a few at a time. Those are Gutenberg's own files, "
-      + "kept as they are (with Gutenberg's licence page at the start), with a cover drawn for this site; their genres, "
+      + "kept as they are (with Gutenberg's licence page at the start), with a cover drawn for this site (using icons from game-icons.net, CC BY 3.0); their genres, "
       + "moods and ages are worked out from Gutenberg's details by a script, so they may be less exact. Every book, from "
       + "either place, is checked to be out of copyright in India as well as the United States: everyone who wrote or "
       + "translated it died in 1965 or before. Each book's page says which edition it is."],

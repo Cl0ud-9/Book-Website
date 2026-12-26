@@ -1,8 +1,9 @@
-"""Draw every Project Gutenberg book's cover again (after the design changes, or data/cover-art.json does).
+"""Draw the Bookshelf's own covers again (after the design changes, or data/cover-art.json does).
 
 The books listed in data/cover-art.json get their own old artwork: the artist is named there and died by 1965, so it is
 free in India too. An "as": "jacket" picture is the old cover itself; a "plate" is an illustration, set in a frame.
-Every other book gets the design for its genre.
+Every other book gets the drawings chosen for it. The covers kept in data/covers (pipeline/covers.py) are put on their
+books too.
 
 usage: python pipeline/redraw.py   (needs .assets/: npm run assets:pull; Playwright and Google Chrome), then npm run build
 """
@@ -13,6 +14,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import covers as C  # noqa: E402
 import gutenberg_feed as F  # noqa: E402
 import library as L  # noqa: E402
 
@@ -41,6 +43,26 @@ def jacket(data):
     return im.crop(((w - wide) // 2, (h - tall) // 2, (w + wide) // 2, (h + tall) // 2)).resize((1080, 1620), Image.LANCZOS)
 
 
+def save(slug, im):
+    for w in L.WIDTHS:
+        im.resize((w, w * 3 // 2), Image.LANCZOS).save(L.ROOT / ".assets" / "image" / "covers" / f"{slug}-{w}.webp", "WEBP",
+                                                      quality=82 if w < 720 else 78, method=6)
+
+
+def kept_cover(book):
+    """A cover kept in data/covers, put on its book. A Standard Ebooks file gets it inside too; a Project Gutenberg file
+    chosen by hand stays exactly as Project Gutenberg made it"""
+    slug = book["slug"]
+    im = Image.open(C.OUT / f"{slug}.png").convert("RGB")
+    save(slug, im)
+    book["spine"] = L.spine_colour(im)
+    epub = L.ROOT / ".assets" / "books" / f"{slug}.epub"
+    if book["standard_ebooks"] and epub.exists():
+        data = L.with_cover(epub.read_bytes(), im)
+        epub.write_bytes(data)
+        book["size"] = len(data)
+
+
 def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
@@ -63,9 +85,7 @@ def main():
                 im = jacket(own)
             else:
                 im = F.draw_cover(page, slug, entry["title"], entry["author"], entry["genres"], own)
-            for w in L.WIDTHS:
-                im.resize((w, w * 3 // 2), Image.LANCZOS).save(L.ROOT / ".assets" / "image" / "covers" / f"{slug}-{w}.webp", "WEBP",
-                                                              quality=82 if w < 720 else 78, method=6)
+            save(slug, im)
             book = L.ROOT / ".assets" / "books" / f"{slug}.epub"
             data = F.prepare_epub(book.read_bytes(), im)
             book.write_bytes(data)
@@ -75,6 +95,10 @@ def main():
             done += 1
             if done % 50 == 0:
                 print(done, flush=True)
+    for slug in C.HAND:
+        if slug in on_shelf:
+            kept_cover(on_shelf[slug])
+            done += 1
     write(F.FEED, feed)
     write(shelf_file, shelf)
     print(f"{done} covers drawn")

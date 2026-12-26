@@ -7,11 +7,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com), and the versi
 
 ## [Unreleased]
 
+### Changed
+
+- Every Project Gutenberg book without old artwork has a cover of its own, with drawings for what the book is about,
+  where books of a genre used to share one picture.
+- The 21 covers made by hand for the site now have drawings of their books too, in the same design.
+- Long catalogue titles are shortened to the book's name (125 books).
+
 ### Fixed
 
 - The reader: held or rapid arrow keys no longer skip pages, the place is kept through resizing and rotating, pages are
   no longer cut off on an upright tablet, a swipe no longer leaves the book, and an unknown book address says so.
 - The footer's last line is no longer hidden behind the large wordmark on the Genres page.
+- Card summaries no longer stop at an initial ("M."), 70 authors' names are written properly ("J. M. Barrie"), and two
+  books without a description have one.
 - Covers of books further down All books are fetched before they reach the screen.
 - Words searched for on All books are still there after Back.
 - Some Project Gutenberg books showed a catalogue mark in their title ("Ancient Society : $b").
